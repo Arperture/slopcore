@@ -33,20 +33,21 @@ export const Turn: React.FC = () => {
   const beat = Math.min(3, Math.floor(p * 4)), thump = Math.exp((-(p * 4 - beat) * (NOM / 4)) / 0.17); // this section's own beat pulse
 
   // ---- the story ----
-  const pop = 0.62 + 0.38 * sp(0, {damping: 11, stiffness: 190});
+  const pop = 0.8 + 0.2 * sp(0, {damping: 9, stiffness: 190});
   const bar = STEPS.reduce((acc, v, i) => acc + (v - (STEPS[i - 1] ?? 0)) * sp(i / 4 - 0.012, {damping: 15, stiffness: 260}), 0);
   const pct = Math.min(100, Math.max(0, Math.round(bar * 100)));
   const done = p >= 0.75 + 0.03, failed = p >= F_FLIP;
   const flip = sp(F_FLIP, {damping: 9, stiffness: 280});
   const crack = seg(F_FLIP, F_TEAR + 0.02, EASE.lin);
   const tear = seg(F_TEAR, 1, (x) => x * x);
-  const ang = pick(4.6, 2.7) * tear;
+  const ang = pick(5.6, 2.8) * tear;
   const shake = (failed ? Math.max(0, 1 - (p - F_FLIP) * 14) * 16 : 0) + [1, 2, 3].reduce((a, i) => a + Math.max(0, 1 - Math.abs(p - i / 4) * 30) * 7, 0);
 
   // ---- window geometry ----
-  const ww = pick(1120, 940) * u, wh = pick(540, 800) * u;
+  const ww = pick(1120, 820) * u, wh = pick(500, 800) * u;
   const wx = (W - ww) / 2, wy = pick(H * 0.5, H * 0.47) - wh / 2;
-  const fsz = pick(250, 290) * u;
+  const fsz = pick(250, 280) * u;
+  const tearX = pick(0.5, 0.69) * W; // vertical: the rip runs beside Oopsie, not through it
   const corners = [{x: 0, y: 0, r: -38}, {x: ww, y: wh, r: -36}, {x: ww, y: 0, r: 40}];
 
   // ---- the tear line (top to bottom through the middle of the window) ----
@@ -55,7 +56,7 @@ export const Turn: React.FC = () => {
     for (let i = 0; i <= N; i++) {
       const f = -0.15 + (i / N) * 1.3 + (i > 0 && i < N ? ((rnd(`${seed}c${i}`) - 0.5) * 0.6) / N : 0);
       const zig = (i % 2 ? 1 : -1) * a * (0.35 + 0.65 * rnd(`${seed}z${i}`));
-      out.push({x: W * 0.5 + W * pick(0.025, 0.035) * (0.5 - f) * 2 + zig + shift, y: f * H});
+      out.push({x: tearX + W * pick(0.025, 0.03) * (0.5 - f) * 2 + zig + shift, y: f * H});
     }
     return out;
   };
@@ -81,10 +82,10 @@ export const Turn: React.FC = () => {
               mouth={failed ? (tear > 0.02 ? 'wobble' : 'o') : done ? 'smile' : 'cat'} wob={Math.sin(t * 16)} tears={failed ? clamp01(tear * 1.5) * 0.6 : 0} />
           </div>
           <div style={{flex: 1, alignSelf: 'stretch', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: pick(16, 18) * u, minWidth: 0, textAlign: V ? 'center' : 'left'}}>
-            <div style={{position: 'relative', height: pick(132, 150) * u}}>
+            <div style={{position: 'relative', height: pick(132, 196) * u}}>
               {!failed && (
                 <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-                  <div style={{fontFamily: F.pixel, fontWeight: 700, fontSize: pick(52, 62) * u, lineHeight: 1.08, color: C.ink}}>
+                  <div style={{fontFamily: F.pixel, fontWeight: 700, fontSize: pick(54, 60) * u, lineHeight: 1.08, color: C.ink}}>
                     installing patch{V ? <br /> : ' '}<span style={{color: C.hot, textShadow: `${3 * u}px ${3 * u}px 0 ${C.ink}`}}>1</span> of 1,252{'.'.repeat(1 + (Math.floor(p * 12) % 3))}
                   </div>
                   <div style={{fontFamily: F.body, fontWeight: 500, fontSize: pick(27, 30) * u, color: C.w95dark, marginTop: 6 * u}}>please do not unplug the internet</div>
@@ -92,7 +93,7 @@ export const Turn: React.FC = () => {
               )}
               {failed && (
                 <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', transformOrigin: V ? '50% 50%' : '0% 50%', transform: `scale(${0.6 + 0.4 * flip}, ${flip}) rotate(${-1.5}deg)`}}>
-                  <div style={{fontFamily: F.pixel, fontWeight: 700, fontSize: pick(64, 76) * u, lineHeight: 1.0, color: C.err, textShadow: `${4 * u}px ${4 * u}px 0 ${C.ink}`}}>
+                  <div style={{fontFamily: F.pixel, fontWeight: 700, fontSize: pick(66, 70) * u, lineHeight: 1.0, color: C.err, textShadow: `${4 * u}px ${4 * u}px 0 ${C.ink}`}}>
                     patch failed<br />successfully :)
                   </div>
                 </div>
@@ -114,7 +115,7 @@ export const Turn: React.FC = () => {
         {corners.map((c, i) => {
           const f = (i + 1) / 4, land = sp(f - 0.03, {damping: 10, stiffness: 240});
           if (p < f - 0.03) return null;
-          const size = pick(230, 220) * u, e = seg(f, f + 0.1);
+          const size = pick(230, 200) * u, e = seg(f, f + 0.1);
           return (
             <React.Fragment key={i}>
               <div style={{position: 'absolute', left: c.x - size / 2, top: c.y - size / 2, opacity: Math.min(1, land * 3), transform: `scale(${1 + (1 - land) * 1.7}) rotate(${(1 - land) * 34}deg)`, filter: `drop-shadow(${5 * u}px ${6 * u}px 0 rgba(18,8,31,.45))`}}>
@@ -148,12 +149,12 @@ export const Turn: React.FC = () => {
     <AbsoluteFill style={{background: C.paper, overflow: 'hidden'}}>
       {paper}
       {[-1, 1].map((s) => {
-        const tf = `translate(${s * 14 * u * tear}px, ${(s > 0 ? 26 : -6) * u * tear}px) rotate(${s * ang}deg) scale(${1 + 0.035 * tear})`;
+        const tf = `translate(${s * 22 * u * tear}px, ${(s > 0 ? 26 : -6) * u * tear}px) rotate(${s * ang}deg) scale(${1 + 0.035 * tear})`;
         const edge = tearPts('cut', amp, s < 0 ? 1.5 : 0), fringe = tearPts(`fr${s}`, amp * 0.9, -s * fr);
         // the crack runs down the seam first (top to bottom), then the halves let go
         const reveal = `inset(0px 0px ${(1 - crack) * 100}% 0px)`;
         return (
-          <AbsoluteFill key={s} style={{transform: tf, transformOrigin: `${W / 2}px ${H * 1.28}px`}}>
+          <AbsoluteFill key={s} style={{transform: tf, transformOrigin: `${tearX}px ${H * 1.28}px`}}>
             <AbsoluteFill style={{clipPath: poly(side(fringe, s)), background: C.ink, opacity: 0.28 * clamp01(tear * 6), transform: `translate(${-s * 6 * u}px, ${16 * u}px)`}} />
             <AbsoluteFill style={{clipPath: reveal}}>
               <AbsoluteFill style={{clipPath: poly(side(fringe, s)), background: C.white}} />

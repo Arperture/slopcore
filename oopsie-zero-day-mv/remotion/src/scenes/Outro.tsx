@@ -17,6 +17,9 @@ const HEAD: [string, string][] = [
   ['> loading remorse ......', '13%'],
   ['> mounting /apology ....', 'ok  (ish)'],
 ];
+/** block caret / round lamp, drawn rather than typed (the fonts are Latin subsets) */
+const Caret: React.FC<{color?: string}> = ({color = C.hot}) => <span style={{display: 'inline-block', width: '0.34em', height: '0.62em', background: color, marginLeft: '0.04em', boxShadow: `0 0 0.2em ${color}`}} />;
+const Lamp: React.FC<{color: string}> = ({color}) => <span style={{display: 'inline-block', width: '0.42em', height: '0.42em', borderRadius: '50%', background: color, marginLeft: '0.3em'}} />;
 const bell = (t: number, c: number, w: number) => { const s = clamp01(1 - Math.abs(t - c) / w); return s * s * (3 - 2 * s); };
 
 /* ---------- shared screen geometry, both formats ---------- */
@@ -25,7 +28,7 @@ const useScreen = () => {
   const pad = pick(110, 70) * u;
   const cells = 6.5; // S o r r y + three half-width dots
   const adv = pick(216 * u, (W * 0.88) / cells), HF = adv / 0.4; // VT323 advances 0.4 em
-  const sy = pick(1.25, 2.2), ph = 0.0625 * HF * sy; // CRT-stretched glyphs; ph = one glyph pixel row
+  const sy = pick(1.25, 1.95), ph = 0.0625 * HF * sy; // CRT-stretched glyphs; ph = one glyph pixel row
   const base = pick(0.835, 0.75) * H, x0 = (W - cells * adv) / 2;
   const fs = pick(44, 38) * u, top = pick(62, 216) * u;
   return {W, H, V, u, pick, pad, cells, adv, HF, sy, ph, base, x0, fs, top};
@@ -73,13 +76,13 @@ const Huge: React.FC<HugeProps> = ({S, t, id, glyphs, deg, calm, dead, dim = 1, 
   const {W, H, u, adv, HF, sy, ph, base, x0, cells, pick} = S;
   const topY = base - 10.5 * ph, botY = base + 3.5 * ph, NS = pick(9, 11), sh = (botY - topY) / NS;
   const landed = glyphs.filter((g) => !g.dot && t >= g.at).length;
-  const amp = (5 + 80 * deg) * u * calm, tk = Math.floor(t * tearRate);
+  const amp = (5 + 46 * deg) * (adv / 216) * calm, tk = Math.floor(t * tearRate);
   const cw = adv / 5, cols = Math.ceil((cells * adv) / cw) + 2, rows = 14;
   const cellsDead: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) {
-    if (rnd(`${id}row${r}-${Math.floor(t * 5)}`) < 0.11 * deg) { cellsDead.push(<rect key={`r${r}`} x={0} y={topY + r * ph} width={W} height={ph} fill="#000" />); continue; }
+    if (rnd(`${id}row${r}-${Math.floor(t * 5)}`) < 0.06 * deg) { cellsDead.push(<rect key={`r${r}`} x={0} y={topY + r * ph} width={W} height={ph} fill="#000" />); continue; }
     for (let c = 0; c < cols; c++) {
-      if (rnd(`dp${c}-${r}`) < dead || rnd(`${id}df${c}-${r}-${Math.floor(t * 10)}`) < 0.07 * deg) cellsDead.push(<rect key={`${c}-${r}`} x={x0 - cw + c * cw} y={topY + r * ph} width={cw + 0.5} height={ph + 0.5} fill="#000" />);
+      if (rnd(`dp${c}-${r}`) < dead || rnd(`${id}df${c}-${r}-${Math.floor(t * 10)}`) < 0.04 * deg) cellsDead.push(<rect key={`${c}-${r}`} x={x0 - cw + c * cw} y={topY + r * ph} width={cw + 0.5} height={ph + 0.5} fill="#000" />);
     }
   }
   const letters = (
@@ -93,13 +96,13 @@ const Huge: React.FC<HugeProps> = ({S, t, id, glyphs, deg, calm, dead, dim = 1, 
         const p = {x: g.x, y: base, fontFamily: F.term, fontSize: HF};
         return (
           <g key={i} transform={`translate(${cx} ${base}) scale(${sc}) translate(${-cx} ${-base})`} opacity={op}>
-            <text {...p} fill="none" stroke={C.hot} strokeWidth={(16 + 22 * flash) * u} strokeLinejoin="round" vectorEffect="non-scaling-stroke" opacity={0.2 + 0.3 * flash}>{g.ch}</text>
+            <text {...p} fill="none" stroke={C.hot} strokeWidth={(16 + 22 * flash) * (adv / 216)} strokeLinejoin="round" vectorEffect="non-scaling-stroke" opacity={0.2 + 0.3 * flash}>{g.ch}</text>
             <text {...p} fill={C.baby}>{g.ch}</text>
             {flash > 0.02 && <text {...p} fill="#fff" opacity={flash}>{g.ch}</text>}
           </g>
         );
       })}
-      {caret !== undefined && Math.floor(t * 3.2) % 2 === 0 && <rect x={x0 + caret * adv + adv * 0.08} y={base - (ph / sy) * 0.2} width={adv * 0.78} height={(ph / sy) * 1.1} fill={C.hot} />}
+      {caret !== undefined && Math.floor(t * 3.2) % 2 === 0 && <rect x={x0 + caret * adv + adv * 0.08} y={base - (ph / sy) * 1.1} width={adv * 0.78} height={(ph / sy) * 1.1} fill={C.hot} />}
     </g>
   );
   return (
@@ -110,7 +113,7 @@ const Huge: React.FC<HugeProps> = ({S, t, id, glyphs, deg, calm, dead, dim = 1, 
       </defs>
       <g mask={`url(#${id}-dead)`}>
         {Array.from({length: NS}).map((_, k) => {
-          const big = rnd(`${id}tb${k}-${tk}`) < 0.2 + 0.55 * deg ? 1 : 0.1;
+          const big = rnd(`${id}tb${k}-${tk}`) < 0.12 + 0.36 * deg ? 1 : 0.1;
           return <g key={k} clipPath={`url(#${id}-sl${k})`}><g transform={`translate(${jit(`${id}tr${k}`, t, 1, tearRate) * amp * big} 0)`}>{letters}</g></g>;
         })}
       </g>
@@ -145,7 +148,7 @@ const Header: React.FC<{S: Scr; t: number; lines: [string, string][]; dim?: numb
 const OutroScene: React.FC = () => {
   const t = useT();
   const S = useScreen();
-  const {W, H, u, pick, pad, fs, top, adv} = S;
+  const {W, u, pick, pad, fs, top} = S;
   const B = beatAt(t);
   const sec = SEC('outro'), o1 = L('o1'), o2 = L('o2'), o3 = L('o3');
   const Ls = o3.words.map((w) => w.s), nL = Ls.length;
@@ -158,8 +161,8 @@ const OutroScene: React.FC = () => {
   const n2 = t < o2At ? 0 : t < bsStart ? Math.min(s2.length, Math.floor(((t - o2At) / type2) * s2.length) + 1) : Math.max(0, Math.ceil(s2.length * (1 - (t - bsStart) / 0.4)));
   // o3: the signal degrades between letters
   const landed = Ls.filter((s) => t >= s - 0.05).length, lastLand = landed ? Ls[landed - 1] - 0.05 : -99;
-  const deg = landed === 0 ? 0 : clamp01((landed / nL) * 0.72 + Math.min(0.22, (t - lastLand) * 0.11) + 0.3 * tw(t, sec.end - 0.7, 0.7, 0, 1, EASE.in));
-  const calm = landed === 0 ? 0 : clamp01((t - lastLand - 0.04) / 0.32);
+  const deg = landed === 0 ? 0 : clamp01((landed / nL) * 0.6 + Math.min(0.2, (t - lastLand) * 0.1) + 0.2 * tw(t, sec.end - 0.7, 0.7, 0, 1, EASE.in));
+  const calm = landed === 0 ? 0 : clamp01((t - lastLand - 0.06) / 0.5);
   const drops = Ls.slice(0, -1).map((s, i) => (s + Ls[i + 1]) / 2);
   const lost = drops.filter((d) => t >= d).length, bars = 5 - lost;
   const glyphs = glyphsOf(S, o3.words);
@@ -168,28 +171,26 @@ const OutroScene: React.FC = () => {
   const log = [{s: '> ping the_whole_world', at: linkAt, c: C.phos}, ...drops.map((d) => ({s: '  request timed out.', at: d + 0.08, c: C.err}))].filter((l) => t >= l.at).slice(-pick(2, 3));
   const caretOn = Math.floor(t * 2.5) % 2 === 0;
   const big = pick(184, 212) * u, small = pick(84, 100) * u;
-  const rowY = top + fs * 3.35, row2Y = rowY + big * 0.98;
   const enter = tw(t, sec.start, 0.22, 0, 1, EASE.out);
   const wobble = jit('ow', t, deg * 5 * u * calm, 9);
   // link panel: right column in 16:9, a band under the header in 9:16
-  const px = pick(W * 0.6, pad), py = pick(rowY + 14 * u, top + fs * 3.3), bh = pick(92, 96) * u;
-  const prY = pick(rowY, py + bh + pick(0, 150) * u), pr2Y = prY + big * 0.98;
+  const px = pick(W * 0.6, pad), py = top + fs * pick(3.65, 3.3), bh = pick(92, 96) * u;
+  const prY = pick(top + fs * 3.35, py + bh + 150 * u), pr2Y = prY + big * 0.98;
   const sY = py + bh + 22 * u, sp = pick(54, 54) * u;
   const logX = pick(px, W * 0.52), logY = pick(sY + sp + 14 * u, py - 2 * u), lfs = pick(38, 36) * u;
-  void rowY; void row2Y;
   return (
     <AbsoluteFill style={{background: C.night}}>
       <Tube u={u} style={{transform: `translate(${wobble}px, ${(1 - enter) * -26 * u}px) scaleY(${0.94 + 0.06 * enter})`}}>
-        <Header S={S} t={t} lines={HEAD} dim={0.8} right={<>{`bar ${Math.max(0, B.bar + 1)}.${B.beatInBar + 1} `}<span style={{color: B.beatPhase < 0.25 ? C.hot : C.phosDim}}>●</span></>} />
+        <Header S={S} t={t} lines={HEAD} dim={0.8} right={<>{`bar ${Math.max(0, B.bar + 1)}.${B.beatInBar + 1}`}<Lamp color={B.beatPhase < 0.25 ? C.hot : C.phosDim} /></>} />
         {/* o1 — typed at the prompt, big, pink */}
         <div style={{position: 'absolute', left: pad, top: prY, ...mono(big, C.baby), whiteSpace: 'pre', textShadow: `0 0 ${16 * u}px ${C.hot}`, transform: `translateX(${jit('o1', t, deg * 14 * u * calm, 6)}px)`, opacity: 1 - 0.3 * deg}}>
           <span style={{color: C.phos, textShadow: `0 0 ${12 * u}px ${C.phosDim}`}}>{'> '}</span>{s1.slice(0, n1)}
-          {t < o2At && caretOn && <span style={{color: C.hot}}>▮</span>}
+          {t < o2At && caretOn && <Caret />}
         </div>
         {/* o2 — smaller, dim, in parentheses; then backspaced away */}
         <div style={{position: 'absolute', left: pad + big * 0.8, top: pr2Y, ...mono(small, C.phosDim), whiteSpace: 'pre', textShadow: `0 0 ${10 * u}px ${C.phosDim}`}}>
           <span style={{color: t >= bsStart ? C.err : C.phosDim, opacity: t >= bsStart ? 0.8 : 1}}>{s2.slice(0, n2)}</span>
-          {t >= o2At && t < bsEnd + 0.45 && (caretOn || (t > o2At && t < o2At + type2) || (t >= bsStart && t < bsEnd)) && <span style={{color: C.hot}}>▮</span>}
+          {t >= o2At && t < bsEnd + 0.45 && (caretOn || (t > o2At && t < o2At + type2) || (t >= bsStart && t < bsEnd)) && <Caret />}
         </div>
         {/* link status */}
         <Bars x={px} y={py} n={bars} h={bh} u={u} t={t} />
@@ -209,11 +210,10 @@ const OutroScene: React.FC = () => {
           </>
         )}
         {/* o3 — S, o, r, r, y… each letter huge on its timestamp */}
-        <Huge S={S} t={t} id="out" glyphs={glyphs} deg={deg} calm={calm} dead={0.5 * Math.pow(deg, 1.25)} caret={landed > 0 && landed < nL ? landed : undefined} />
+        <Huge S={S} t={t} id="out" glyphs={glyphs} deg={deg} calm={calm} dead={0.34 * Math.pow(deg, 1.4)} caret={landed > 0 && landed < nL ? landed : undefined} />
       </Tube>
       <Vignette strength={0.7} />
       <Grain t={t} opacity={0.18 + 0.1 * deg} />
-      {void H}
     </AbsoluteFill>
   );
 };
@@ -228,26 +228,26 @@ export const Off: React.FC = () => {
   const dAt = Math.min(o4.start - 0.05, offAt - 0.6);
   const msg = o4.words.map((w) => w.w).join(' ').replace(/[()]/g, '');
   const shown = msg.slice(0, Math.max(0, Math.floor((t - dAt) * 45) + 1));
-  const [m1, m2] = [msg.split(' ').slice(0, -1).join(' '), msg.split(' ').slice(-1)[0]];
+  const m1 = msg.split(' ').slice(0, -1).join(' ');
   const pop = 0.82 + 0.18 * spr(t, Math.min(dAt, sec.start) - 0.02, {damping: 14, stiffness: 160});
   // falling asleep: the eyes close in slow, heavy blinks
   const a = dAt + 0.7, b = Math.max(a + 0.3, offAt - 0.4);
   const droop = tw(t, a, b - a, 0, 1, EASE.inOut);
   const open = Math.max(0.05, lerp(1, 0.08, droop) * (1 - 0.8 * bell(t, lerp(a, b, 0.3), 0.22)) * (1 - 0.8 * bell(t, lerp(a, b, 0.62), 0.26)) * blink(t, 0.4, 5.3));
   // dialog geometry
-  const ww = pick(900, 880) * u, wh = pick(500, 930) * u, wx = (W - ww) / 2, wy = pick(H * 0.5 - wh / 2 - 6 * u, H * 0.47 - wh / 2) + Math.sin(t * 1.1) * 3 * u;
-  const bar = 46 * u, panel = pick({w: 330, h: 320}, {w: 520, h: 400}), face = pick(280, 400) * u;
+  const ww = pick(960, 880) * u, wh = pick(500, 960) * u, wx = (W - ww) / 2, wy = pick(H * 0.5 - wh / 2 - 6 * u, H * 0.47 - wh / 2) + Math.sin(t * 1.1) * 3 * u;
+  const bar = 46 * u, panel = pick({w: 320, h: 320}, {w: 520, h: 400}), face = pick(280, 400) * u;
   const btnW = pick(190, 250) * u, btnH = pick(64, 84) * u;
   const btnX = pick(wx + ww - 62 * u - btnW, wx + (ww - btnW) / 2), btnY = wy + wh - pick(52, 64) * u - btnH;
   const pressAt = offAt - 0.16, pressed = t >= pressAt;
   const cur0 = offAt - 1.75, curP = tw(t, cur0, 1.4, 0, 1, EASE.inOut);
-  const curX = lerp(btnX + btnW + 170 * u, btnX + btnW * 0.55, curP), curY = lerp(btnY + btnH + 150 * u, btnY + btnH * 0.45, curP) + (pressed ? 4 * u : 0);
+  const curX = lerp(btnX + btnW + 170 * u, btnX + btnW * 0.8, curP), curY = lerp(btnY + btnH + 150 * u, btnY + btnH * 0.55, curP) + (pressed ? 4 * u : 0);
   // CRT power-off: picture → horizontal line → dot
   const q = t - offAt;
   const sy = tw(t, offAt, 0.17, 1, 0.004, EASE.in), white = tw(t, offAt, 0.17, 0, 0.9, EASE.in);
   const lineK = tw(t, offAt + 0.17, 0.2, 0, 1, EASE.inOut);
   const dot = tw(t, offAt + 0.37, 0.83, 0, 1, EASE.lin);
-  const dotSize = lerp(18, 8, dot) * u, halo = lerp(120, 44, dot) * u;
+  const dotSize = lerp(18, 10, dot) * u, halo = lerp(130, 64, dot) * u;
   const glyphs = glyphsOf(S, o3.words).map((g) => ({...g, at: -1}));
   const txt = (size: number, color: string = C.ink): React.CSSProperties => ({fontFamily: F.pixel, fontWeight: 700, fontSize: size, color, lineHeight: 0.98, whiteSpace: 'pre'});
   return (
@@ -271,7 +271,7 @@ export const Off: React.FC = () => {
               <Scanlines opacity={0.3} gap={Math.max(3, Math.round(4 * u))} />
             </div>
             <div style={{display: 'flex', flexDirection: 'column', alignItems: V ? 'center' : 'flex-start', textAlign: V ? 'center' : 'left', gap: 14 * u}}>
-              <div style={txt(pick(92, 116) * u)}>{shown.slice(0, m1.length)}{'\n'}{shown.slice(m1.length + 1) || ' '}{shown.length < msg.length ? <span style={{color: C.err}}>_</span> : null}</div>
+              <div style={txt(pick(84, 116) * u)}>{shown.slice(0, m1.length)}{'\n'}{shown.slice(m1.length + 1) || ' '}{shown.length < msg.length ? <span style={{color: C.err}}>_</span> : null}</div>
               <div style={{...txt(pick(27, 32) * u, C.w95dark), fontWeight: 500, opacity: tw(t, dAt + 0.5, 0.4, 0, 1)}}>the other end went quiet.</div>
             </div>
           </Win>
@@ -280,13 +280,12 @@ export const Off: React.FC = () => {
           </div>
           {t >= cur0 && <Cursor size={pick(64, 78) * u} style={{position: 'absolute', left: curX, top: curY, zIndex: 7, opacity: tw(t, cur0, 0.35, 0, 1), transform: `scale(${pressed ? 0.88 : 1})`, transformOrigin: '10% 5%'}} />}
           <AbsoluteFill style={{background: '#fff', opacity: white, zIndex: 9}} />
-          {void m2}
         </Tube>
       )}
       {q >= 0.13 && (
         <>
           {/* the line, collapsing to the dot */}
-          {lineK < 1 && <div style={{position: 'absolute', left: W / 2 - lerp(W * 0.46, dotSize / 2, lineK), top: H / 2 - lerp(3, dotSize / 2, lineK) * (lineK < 1 ? 1 : 1) * (lineK > 0 ? 1 : u), width: lerp(W * 0.92, dotSize, lineK), height: lerp(6 * u, dotSize, lineK),
+          {lineK < 1 && <div style={{position: 'absolute', left: W / 2 - lerp(W * 0.92, dotSize, lineK) / 2, top: H / 2 - lerp(6 * u, dotSize, lineK) / 2, width: lerp(W * 0.92, dotSize, lineK), height: lerp(6 * u, dotSize, lineK),
             borderRadius: dotSize, background: '#fff', boxShadow: `0 0 ${22 * u}px ${7 * u}px rgba(${HOT},.65)`}} />}
           {lineK >= 1 && (
             <>
@@ -294,7 +293,7 @@ export const Off: React.FC = () => {
               <div style={{position: 'absolute', left: W / 2 - dotSize / 2, top: H / 2 - dotSize / 2, width: dotSize, height: dotSize, borderRadius: dotSize, background: '#fff', opacity: lerp(1, 0.72, dot) * (0.9 + 0.1 * Math.sin(t * 9))}} />
             </>
           )}
-          <div style={{position: 'absolute', left: 0, width: W, top: H / 2 + 74 * u, textAlign: 'center', ...mono(pick(36, 40) * u, C.baby), letterSpacing: '0.22em', textIndent: '0.22em', opacity: tw(t, offAt + 0.5, 0.4, 0, 0.72)}}>oopsie (zero day)</div>
+          <div style={{position: 'absolute', left: 0, width: W, top: H / 2 + 74 * u, textAlign: 'center', ...mono(pick(36, 40) * u, C.baby), letterSpacing: '0.22em', textIndent: '0.22em', opacity: tw(t, offAt + 0.5, 0.4, 0, 0.82)}}>oopsie (zero day)</div>
         </>
       )}
       <Vignette strength={0.7} />

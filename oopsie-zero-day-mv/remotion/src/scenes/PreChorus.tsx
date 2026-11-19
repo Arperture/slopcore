@@ -273,7 +273,7 @@ export const PreChorus: React.FC<{which: 1 | 2}> = ({which}) => {
         <div style={{position: 'absolute', left: 0, top: '50%', height: 5 * u, width: `${clamp01(tick) * 100}%`, background: C.phos}} />
       </div>
       <div style={{whiteSpace: 'pre', width: 'fit-content', padding: `0 ${12 * u}px`, marginLeft: -12 * u, opacity: tw(t, ld.start + 0.1, 0.08) * (ticked ? 1 : 0.8), background: ticked ? C.phos : 'transparent', color: ticked ? C.night : C.phos, textShadow: 'none',
-        transformOrigin: '0 50%', transform: `scale(${1 + (ticked ? Math.max(0, 1.25 - tick) * 0.5 : 0)})`}}>
+        transformOrigin: '0 50%', transform: `scale(${1 + (ticked ? Math.max(0, 1 - tick) * 0.16 : 0)})`}}>
         {'['}<span style={{display: 'inline-block', transform: `scale(${tick * (1 + 0.15 * B.kick)})`, color: ticked ? C.night : C.phos}}>x</span>{'] meant to'}
       </div>
     </div>
@@ -307,7 +307,7 @@ export const PreChorus: React.FC<{which: 1 | 2}> = ({which}) => {
           {DECO.map((d, i) => {
             const size = d.s * u * (1 + 0.06 * B.kick * (i % 2)), a = flip ? 1 - d.a : d.a;
             const p0 = {x: (V ? d.c * W : a * W) + Math.sin(t * 0.8 + i * 2.1) * 14 * u, y: (V ? a * H : d.c * H) + Math.sin(t * 1.3 + i * 1.7) * 12 * u};
-            const p1 = avoid(p0, lead[3], lead[4], TXT_W * u * lead[5] * 0.58 + size * 0.5, TXT_H * u * lead[5] * 0.6 + size * 0.5);
+            const p1 = avoid(p0, lead[3], lead[4], TXT_W * u * lead[5] * 0.68 + size * 0.5, TXT_H * u * lead[5] * 0.74 + size * 0.5);
             const {x, y} = avoid(p1, lead[0], lead[1] - fw * 0.02, fw * 0.6 + size * 0.5, fw * 0.56 + size * 0.5);
             const st: React.CSSProperties = {position: 'absolute', left: x - size / 2, top: y - size / 2, transform: `rotate(${Math.sin(t * 1.1 + i) * 9 + (rnd(`dr${i}`) - 0.5) * 24}deg)`};
             return d.k === 'cloud' ? <Cloud key={i} size={size} style={st} /> : d.k === 'heart' ? <Heart key={i} size={size} color={decoCol.heart} style={st} />
@@ -322,7 +322,7 @@ export const PreChorus: React.FC<{which: 1 | 2}> = ({which}) => {
             <HaloRing size={fw} h={halo} dir={hDir} swing={swing} lift={(1 - enter) * 60 + push * 10} glow={14 * u * clamp01(halo)} />
             <Horns size={fw} k={horn} />
             <Face size={fw} id={`pre${which}lead`} body={C.baby} look={{x: lerp(wander.x, toSlab.x, lk), y: lerp(wander.y, toSlab.y, lk) + smug * 0.15}}
-              open={blink(t, which * 1.7) * (1 - 0.93 * shut) * (1 - 0.3 * smug)} pupil={(1 + 0.07 * B.kick) * (1 - 0.14 * resp)} blush={0.8 + 0.2 * resp}
+              open={(sq > 0 ? 1 : blink(t, which * 1.7)) * (1 - 0.93 * shut) * (1 - 0.3 * smug)} pupil={(1 + 0.07 * B.kick) * (1 - 0.14 * resp)} blush={0.8 + 0.2 * resp}
               sparkle={clamp01(1 - resp * 1.2) * (0.75 + 0.25 * B.kick)} brow={Math.abs(browL) < 0.06 ? 0 : browL} mouth={smug > 0.5 ? 'smile' : resp > 0.5 ? 'wobble' : 'cat'} wob={Math.sin(t * 14)} />
             <HaloRing size={fw} h={halo} dir={hDir} swing={swing} lift={(1 - enter) * 60 + push * 10} glow={0} front />
             {/* a bead of sweat while the slab is talking */}

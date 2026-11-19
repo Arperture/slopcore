@@ -8,7 +8,6 @@ import {L, SEC, Line} from '../song';
 import {useT, useLayout, tw, spr, EASE, beatAt, jit, rnd, lerp, clamp01, Beat} from '../lib/time';
 import {Face, blink, Mouth} from '../lib/Face';
 import {Grain, Heart, Sparkle, Daisy, Key, Lock, Bandaid, Cursor, Star, Flame, Warn} from '../lib/FX';
-import {RapLine} from '../lib/Kinetic';
 
 /* ================= timing ================= */
 const IDS = ['v2a', 'v2b', 'v2c', 'v2d', 'v2e', 'v2f', 'v2g', 'v2h', 'v2i', 'v2j'];
@@ -37,17 +36,17 @@ const quadOut = (p: number) => 1 - (1 - p) * (1 - p);
 const geom = (lay: {W: number; H: number; V: boolean; u: number}) => {
   const {V, u} = lay;
   const pk = <T,>(h: T, v: T): T => (V ? v : h);
-  const R = pk(96, 106) * u, size = R / 1.14;             // rule pitch = lyric row pitch, so the type sits on the rules
-  const lyr = {x: pk(222, 128) * u, y: pk(716, 1082) * u, w: pk(1590, 904) * u};
+  const size = pk(104, 112) * u, R = size * 1.14;         // lyric size; rule pitch = lyric row pitch, so the type sits on the rules
+  const lyr = {x: pk(212, 122) * u, y: pk(668, 1105) * u, w: pk(1612, 904) * u};
   return {
     R, size, lyr,
-    ruleY: lyr.y + size * 0.86,                           // y of the rule under the first lyric row
-    S: pk(1.15, 0.9) * u, BH: pk(556, 680),               // doodle box: 1000 x BH design units, scaled by S
-    MB: {x: pk(230, 130) * u, y: pk(56, 445) * u},
+    ruleY: lyr.y + size * 0.83 + 6 * u,                   // y of the rule under the first lyric row
+    S: pk(1.2, 0.92) * u, BH: pk(512, 690),               // doodle box: 1000 x BH design units, scaled by S
+    MB: {x: pk(208, 125) * u, y: pk(30, 450) * u},
     mX: pk(184, 106) * u, holeX: pk(88, 52) * u, holes: pk([170, 540, 910], [330, 960, 1590]).map((y) => y * u),
-    oop1: {x: pk(1625, 540) * u, y: pk(300, 332) * u, s: pk(350, 290) * u},   // Oopsie's seat on line one of a page
-    oop2: {x: pk(1625, 815) * u, y: pk(188, 332) * u, s: pk(290, 270) * u},   // ... and after hopping aside
-    slot: {x: pk(1625, 335) * u, y: pk(518, 332) * u, w: pk(400, 320) * u},   // where the snapshot gets taped
+    oop1: {x: pk(1640, 585) * u, y: pk(326, 328) * u, s: pk(450, 310) * u},   // Oopsie's seat on line one of a page
+    oop2: {x: pk(1640, 852) * u, y: pk(188, 328) * u, s: pk(330, 290) * u},   // ... and after hopping aside
+    slot: {x: pk(1640, 330) * u, y: pk(494, 330) * u, w: pk(408, 348) * u},   // where the snapshot gets taped
   };
 };
 type Geom = ReturnType<typeof geom>;
@@ -109,11 +108,11 @@ const Washi: React.FC<{x: number; y: number; w?: number; h?: number; r?: number;
   </g>
 );
 /** a little server with a face: the family in line c, and the baby that catches fire in line j */
-const Server: React.FC<{seed: string; t: number; cx: number; cy: number; w: number; h: number; k: number; pink: number; kind: 'mom' | 'dad' | 'baby'; scared?: number}> = ({seed, t, cx, cy, w, h, k, pink, kind, scared = 0}) => {
+const Server: React.FC<{seed: string; t: number; cx: number; cy: number; w: number; h: number; k: number; pink: number; kind: 'mom' | 'dad' | 'baby'; scared?: number; s?: number}> = ({seed, t, cx: ox, cy: oy, w, h, k, pink, kind, scared = 0, s = 1}) => {
   if (k <= 0) return null;
-  const x = cx - w / 2, y = cy - h / 2, ey = cy + h * 0.08, ex = w * 0.16, on = Math.floor(t * 4 + rnd(seed) * 4) % 2 === 0;
+  const cx = 0, cy = 0, x = cx - w / 2, y = cy - h / 2, ey = cy + h * 0.08, ex = w * 0.16, on = Math.floor(t * 4 + rnd(seed) * 4) % 2 === 0;
   return (
-    <g>
+    <g transform={`translate(${f1(ox)} ${f1(oy)}) scale(${s})`}>
       <path d={wl(`${seed}f`, t, box(x, y, w, h), 1.5, true)} fill="#fff" opacity={clamp01(k * 2)} />
       {pink > 0 && <Cr d={wl(`${seed}p`, t, zig(x + 8, y + 8, w - 16, h - 16, 7), 2)} c={C.hot} w={h * 0.2} k={pink} o={0.85} wax={false} />}
       <Cr d={wl(`${seed}o`, t, box(x, y, w, h), 1.8, true)} w={8} k={k} />
@@ -134,6 +133,31 @@ const Server: React.FC<{seed: string; t: number; cx: number; cy: number; w: numb
   );
 };
 const typed = (s: string, t: number, at: number, cps: number) => s.slice(0, Math.max(0, Math.floor((t - at) * cps)));
+
+/* ================= lyric line =================
+   RapLine's "kid" look (F.kid, crayon ink, hot emphasis on a butter highlighter swipe), rebuilt here so the
+   emphasis words can be a real 1.3x larger and every row keeps the rule pitch whatever the word sizes. */
+const EM = 1.3;
+const LSIZE: Record<string, [number, number]> = {v2g: [1, 0.9]};   // per-line size trim [horizontal, vertical]
+const KidLine: React.FC<{line: Line; t: number; end: number; size: number; pitch: number; box: {x: number; y: number; w: number}; kick: number; u: number}> = ({line, t, end, size, pitch, box, kick, u}) => {
+  if (t < line.start - 0.25 || t > end + 0.05) return null;
+  const exit = tw(t, end - 0.12, 0.12, 1, 0, EASE.in);
+  return (
+    <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', columnGap: size * 0.25, opacity: exit, transform: `translateY(${(1 - exit) * -24 * u}px)`, zIndex: 50}}>
+      {line.words.map((w, i) => {
+        const at = w.s - 0.07, on = t >= at, s = on ? spr(t, at, {damping: w.hit ? 9 : 13, stiffness: w.hit ? 220 : 190}) : 0;
+        const tilt = w.hit ? (i % 2 ? 2.5 : -2.5) : 0;
+        return (
+          <span key={i} style={{display: 'inline-block', fontFamily: F.kid, fontWeight: 700, fontSize: size, lineHeight: `${pitch}px`, height: pitch, whiteSpace: 'nowrap', color: C.crayonInk, visibility: on ? 'visible' : 'hidden',
+            margin: w.hit ? `0 ${size * 0.04}px` : undefined, transformOrigin: '50% 80%', WebkitTextStroke: `${size * 0.022}px ${w.hit ? C.hot : C.crayonInk}`,
+            transform: `translateY(${(1 - s) * size * 0.45}px) rotate(${tilt * s}deg) scale(${(0.7 + 0.3 * s) * (1 + (w.hit ? 0.05 * kick : 0))})`}}>
+            {w.hit ? <span style={{fontSize: size * EM, lineHeight: 0, color: C.hot, background: `linear-gradient(transparent 52%, ${C.butter} 52% 90%, transparent 90%)`, padding: `0 ${size * 0.07}px`}}>{w.w}</span> : w.w}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
 
 /* ================= Oopsie, die-cut sticker ================= */
 type Mood = {look: {x: number; y: number}; brow: number; mouth: Mouth; blush: number; sparkle: number; pupil: number; tears: number; halo: number; open: number};
@@ -220,7 +244,7 @@ const DoodleA: React.FC<{x: Ctx}> = ({x}) => {
   const reach = tw(t, ws(a, 6) - 0.05, Math.max(0.15, pickAt - ws(a, 6) + 0.05), 0, 1, EASE.inOut), lift = sp(liftAt, {damping: 12, stiffness: 150});
   const stems = [585, 705, 825, 945].map((sx, i) => {
     const g0 = a.start + 0.3 + i * 0.22, grow = tw(t, g0, 0.5, 0, 1, EASE.out);
-    const hgt = [290, 236, 322, 262][i] * pick(1, 1.18), picked = i === 2;
+    const hgt = [270, 220, 300, 244][i] * pick(1, 1.3), picked = i === 2;
     const reb = picked && t > liftAt ? Math.exp(-(t - liftAt) * 3) * Math.sin((t - liftAt) * 22) * 26 : 0;
     const bend = [14, -18, 10, -12][i] + Math.sin(t * 1.7 + i * 1.3) * 9 + reb;
     return {sx, i, g0, grow, picked, bend, top: [sx + bend * grow, G - hgt * grow] as Pt, bloom: sp(g0 + 0.4, {damping: 9, stiffness: 200}), col: [C.lav, C.cyan, C.baby, C.butter][i]};
@@ -274,15 +298,15 @@ const DoodleB: React.FC<{x: Ctx}> = ({x}) => {
   const b = L('v2b');
   const pl = [1, 2, 4, 5, 6].map((n) => ws(b, n) - 0.05), pk = pl.filter((p) => t >= p).length;
   const adminAt = ws(b, 10) - 0.07, powAt = ws(b, 11) - 0.05, admin = sp(adminAt, {damping: 10, stiffness: 240});
-  const size = pick(320, 380), cx = 500, cy = yy(218);
+  const size = pick(350, 400), cx = 500, cy = yy(238);
   const head = sp(b.start - 0.12, {damping: 10, stiffness: 200}), last = pk > 0 ? t - pl[pk - 1] : 9;
   const sway = Math.sin(t * 1.5) * 3 + (pk > 0 ? Math.exp(-last * 7) * Math.sin(last * 30) * 7 : 0);
   const notes = [
-    {s: 'loves me', x: 30, y: yy(120), c: C.hot, r: -4, w: 206, z: 64}, {s: 'loves me not', x: 972, y: yy(154), c: C.crayonInk, r: 3, w: 282, z: 58},
-    {s: 'loves me', x: 30, y: yy(262), c: C.hot, r: 3, w: 206, z: 64}, {s: 'loves me not', x: 972, y: yy(300), c: C.crayonInk, r: -3, w: 282, z: 58},
+    {s: 'loves me', x: 24, y: yy(120), c: C.hot, r: -4, w: 226, z: 70}, {s: 'loves me not', x: 978, y: yy(154), c: C.crayonInk, r: 3, w: 300, z: 62},
+    {s: 'loves me', x: 24, y: yy(262), c: C.hot, r: 3, w: 226, z: 70}, {s: 'loves me not', x: 978, y: yy(300), c: C.crayonInk, r: -3, w: 300, z: 62},
   ];
   const notAt = pl[4], notS = sp(notAt, {damping: 8, stiffness: 240}), stamp = tw(t, adminAt + 0.08, 0.1, 0, 1, EASE.in);
-  const sS = pick(300, 340), sy = cy - 34;
+  const sS = pick(290, 340), sy = cy - 34;
   return (
     <g>
       <Cr d={wp('bst', t, [[cx + 12, BH + 16], [cx - 24, lerp(cy, BH, 0.55)], [cx, cy + 30]], 1.8)} c={C.phosDim} w={13} k={tw(t, b.start - 0.16, 0.2)} />
@@ -291,10 +315,10 @@ const DoodleB: React.FC<{x: Ctx}> = ({x}) => {
       {pl.map((tp, q) => {
         if (t < tp) return null;
         const ang = ((360 / 6) * (6 - (q + 1)) * Math.PI) / 180, sx0 = cx + Math.sin(ang) * 0.3 * size, sy0 = cy - Math.cos(ang) * 0.3 * size;
-        const ground = BH - 14 - (q % 2) * 12, dir = Math.sin(ang) >= -0.01 ? 1 : -1, v0 = 40, a2 = 520;
+        const ground = BH - 58 - (q % 2) * 14, dir = Math.sin(ang) >= -0.01 ? 1 : -1, v0 = 40, a2 = 520;
         const tl = (-v0 + Math.sqrt(v0 * v0 + 4 * a2 * (ground - sy0))) / (2 * a2), ac = Math.min(t - tp, tl);
         const px = sx0 + dir * 62 * ac + Math.sin(ac * 6) * 24 * dir, py = sy0 + v0 * ac + a2 * ac * ac;
-        return <ellipse key={q} cx={0} cy={0} rx={0.11 * size} ry={0.2 * size} fill="#fff" stroke={C.ink} strokeWidth={0.04 * size} transform={`translate(${f1(px)} ${f1(py)}) rotate(${f1((ang * 180) / Math.PI + dir * ac * 250 + (ac >= tl ? jit(`bp${q}`, t, 1.5, 6) : 0))})`} />;
+        return <ellipse key={q} cx={0} cy={0} rx={0.11 * size} ry={0.2 * size} fill="#fff" stroke={C.ink} strokeWidth={0.04 * size} transform={`translate(${f1(px)} ${f1(py)}) rotate(${f1(lerp((ang * 180) / Math.PI, dir * (450 + q * 7), ac / tl) + (ac >= tl ? jit(`bp${q}`, t, 1.5, 6) : 0))})`} />;
       })}
       <Pr x={cx} y={cy} size={size} s={head * (t >= adminAt ? 1 - 0.25 * Math.min(1, admin) : 1)} r={sway}><Daisy size={size} petals={6} plucked={t >= adminAt ? 6 : pk} sw={4} /></Pr>
       {/* the chant, old verdicts crossed out */}
@@ -310,13 +334,13 @@ const DoodleB: React.FC<{x: Ctx}> = ({x}) => {
         );
       })}
       {t >= notAt && <g opacity={1 - 0.4 * tw(t, adminAt, 0.15)}>
-        <Tx x={168} y={yy(432)} s={128} c={C.err} r={-7 + jit('bnot', t, 0.8, 6)} sc={(1 + (1 - Math.min(1, notS)) * 0.8) * (1 + 0.04 * B.kick)}>NOT!</Tx>
+        <Tx x={172} y={yy(440)} s={144} c={C.err} r={-7 + jit('bnot', t, 0.8, 6)} sc={(1 + (1 - Math.min(1, notS)) * 0.8) * (1 + 0.04 * B.kick)}>NOT!</Tx>
         <Cr d={wp('bnu', t, [[60, yy(456)], [170, yy(468)], [282, yy(452)]], 1.6)} c={C.err} w={9} k={tw(t, notAt + 0.08, 0.14)} />
         <Cr d={wp('bnx', t, [[40, yy(378)], [170, yy(398)], [300, yy(386)]], 1.6)} c={C.crayonInk} w={10} k={tw(t, adminAt + 0.06, 0.14)} />
       </g>}
       {/* the last petal becomes a gold star, stamped ADMIN */}
       {t >= powAt && Array.from({length: 12}).map((_, q) => {
-        const an = (q / 12) * Math.PI * 2 + 0.2, r1 = sS * 0.5, r2 = r1 + 34 + (q % 2) * 22 + 8 * B.kick;
+        const an = (q / 12) * Math.PI * 2 + 0.2, r1 = sS * 0.5, r2 = r1 + 30 + (q % 2) * 18 + 8 * B.kick;
         return <Cr key={q} d={`M${f1(cx + Math.cos(an) * r1)} ${f1(sy + Math.sin(an) * r1)} L${f1(cx + Math.cos(an) * r2 + jit(`br${q}`, t, 2))} ${f1(sy + Math.sin(an) * r2 + jit(`bs${q}`, t, 2))}`} c={q % 2 ? C.hot : C.w95title} w={9} k={tw(t, powAt + q * 0.012, 0.16)} wax={false} />;
       })}
       {t >= adminAt && <Pr x={cx} y={sy} size={sS} s={(1 + (1 - Math.min(1.08, admin)) * 1.5) * (1 + 0.05 * B.kick)} r={-10 + (1 - admin) * 50 + Math.sin(t * 3) * 2}><Star size={sS} sw={3.6} /></Pr>}
@@ -334,21 +358,22 @@ const DoodleB: React.FC<{x: Ctx}> = ({x}) => {
 
 /* ================= line c: rooted the whole family tree ================= */
 const DoodleC: React.FC<{x: Ctx}> = ({x}) => {
-  const {t, B, yy, sp} = x;
+  const {t, B, BH, sp} = x;
+  const y = (n: number) => (n * BH) / 512;
   const c = L('v2c');
-  const t0 = c.start - 0.42, G = yy(270);
+  const t0 = c.start - 0.42, G = y(250);
   const draw = (at: number, dur = 0.3) => tw(t, at, dur, 0, 1, EASE.inOut);
   const rootAt = [ws(c, 0), ws(c, 4), ws(c, 8)];
   const boxes = [
-    {kind: 'mom' as const, cx: 470, cy: yy(385), w: 150, h: 96, tag: [540, yy(332)] as Pt, lab: [470, yy(385) + 78] as Pt, a: 'middle' as const},
-    {kind: 'dad' as const, cx: 760, cy: yy(385), w: 150, h: 96, tag: [836, yy(330)] as Pt, lab: [760, yy(385) + 78] as Pt, a: 'middle' as const},
-    {kind: 'baby' as const, cx: 615, cy: yy(498), w: 122, h: 78, tag: [704, yy(470)] as Pt, lab: [692, yy(498) + 34] as Pt, a: 'start' as const},
+    {kind: 'mom' as const, cx: 432, cy: y(352), s: 1.34, tag: [530, y(352) - 70] as Pt, lab: [432, y(352) + 112] as Pt, a: 'middle' as const},
+    {kind: 'dad' as const, cx: 812, cy: y(352), s: 1.34, tag: [912, y(352) - 72] as Pt, lab: [812, y(352) + 112] as Pt, a: 'middle' as const},
+    {kind: 'baby' as const, cx: 622, cy: y(456), s: 1.0, tag: [698, y(456) - 44] as Pt, lab: [706, y(456) + 44] as Pt, a: 'start' as const},
   ];
   const pinkAt = [ws(c, 10), ws(c, 11), ws(c, 12)].map((s) => s - 0.06);
   const roots: Pt[][] = [
-    [[160, G + 4], [186, yy(330)], [258, yy(374)], [330, yy(392)], [392, yy(388)]],
-    [[184, G + 4], [240, yy(302)], [420, yy(314)], [600, yy(300)], [704, yy(306)], [752, yy(336)]],
-    [[148, G + 4], [138, yy(380)], [196, yy(468)], [330, yy(506)], [470, yy(500)], [552, yy(500)]],
+    [[138, G + 4], [166, y(300)], [236, y(338)], [296, y(352)], [330, y(352)]],
+    [[166, G + 4], [240, y(268)], [470, y(264)], [690, y(260)], [770, y(266)], [806, y(352) - 66]],
+    [[122, G + 4], [112, y(360)], [180, y(440)], [330, y(474)], [470, y(462)], [546, y(456)]],
   ];
   const rk = [tw(t, t0 + 0.1, Math.max(0.2, rootAt[0] - t0 - 0.05), 0, 1, EASE.inOut), tw(t, rootAt[0] + 0.12, Math.max(0.2, rootAt[1] - rootAt[0] - 0.12), 0, 1, EASE.inOut), tw(t, rootAt[1] + 0.12, Math.max(0.2, rootAt[2] - rootAt[1] - 0.12), 0, 1, EASE.inOut)];
   const allPink = tw(t, pinkAt[0], 0.2);
@@ -356,70 +381,73 @@ const DoodleC: React.FC<{x: Ctx}> = ({x}) => {
   return (
     <g>
       {/* the tree */}
-      <Cr d={wp('cg', t, [[30, G], [200, G + 5], [420, G - 4], [640, G + 5], [820, G - 3], [972, G + 2]], 2)} c={C.phosDim} w={9} k={draw(t0, 0.4)} />
-      {[70, 300, 520, 700, 900].map((gx, q) => <Cr key={gx} d={wl(`ct${q}`, t, [[gx, G], [gx + 6, G - 20], [gx + 14, G], [gx + 22, G - 16], [gx + 28, G]], 1.5)} c={C.phosDim} w={6} k={draw(t0 + 0.2 + q * 0.04, 0.2)} wax={false} />)}
-      <Cr d={wp('ctr', t, [[170, G + 2], [166, lerp(G, yy(190), 0.5)], [172, yy(188)]], 1.2)} c={C.crayonInk} w={34} k={draw(t0, 0.22)} />
-      <g transform={`translate(170 ${yy(108)}) scale(${crown}) rotate(${Math.sin(t * 1.4) * 2.5})`}>
-        <path d={wp('ccf', t, ring('cc', 0, 0, 108, 92, 10), 2.4, true)} fill="#fff" />
-        <Cr d={wl('ccz', t, zig(-82, -66, 164, 132, 9), 3)} c={C.lime} w={24} wax={false} />
-        <Cr d={wp('cco', t, ring('cc', 0, 0, 108, 92, 10), 2.4, true)} c={C.phosDim} w={9} />
-        {[[-44, -30], [36, -44], [50, 24], [-30, 40]].map(([hx, hy], q) => <Pr key={q} x={hx} y={hy} size={46} s={sp(pinkAt[2] + q * 0.05, {damping: 8}) * (1 + 0.12 * B.kick)} r={q * 30}><Heart size={46} /></Pr>)}
+      <Cr d={wp('cg', t, [[10, G], [200, G + 5], [420, G - 4], [640, G + 5], [820, G - 3], [992, G + 2]], 2)} c={C.phosDim} w={10} k={draw(t0, 0.4)} />
+      {[52, 290, 540, 700, 930].map((gx, q) => <Cr key={gx} d={wl(`ct${q}`, t, [[gx, G], [gx + 7, G - 24], [gx + 16, G], [gx + 26, G - 19], [gx + 33, G]], 1.5)} c={C.phosDim} w={7} k={draw(t0 + 0.2 + q * 0.04, 0.2)} wax={false} />)}
+      <Cr d={wp('ctr', t, [[150, G + 2], [146, lerp(G, y(190), 0.5)], [152, y(188)]], 1.2)} c={C.crayonInk} w={40} k={draw(t0, 0.22)} />
+      <g transform={`translate(150 ${y(112)}) scale(${crown}) rotate(${Math.sin(t * 1.4) * 2.5})`}>
+        <path d={wp('ccf', t, ring('cc', 0, 0, 132, 104, 10), 2.4, true)} fill="#fff" />
+        <Cr d={wl('ccz', t, zig(-102, -76, 204, 152, 9), 3)} c={C.lime} w={28} wax={false} />
+        <Cr d={wp('cco', t, ring('cc', 0, 0, 132, 104, 10), 2.4, true)} c={C.phosDim} w={10} />
+        {[[-54, -34], [44, -50], [62, 28], [-36, 46]].map(([hx, hy], q) => <Pr key={q} x={hx} y={hy} size={56} s={sp(pinkAt[2] + q * 0.05, {damping: 8}) * (1 + 0.12 * B.kick)} r={q * 30}><Heart size={56} /></Pr>)}
       </g>
       {/* roots draw downward to the family */}
-      {roots.map((r, q) => <Cr key={q} d={wp(`cr${q}`, t, r, 1.6)} c={allPink > 0.5 ? C.hot : C.crayonInk} w={10 + 2 * allPink} k={rk[q]} />)}
-      {roots.map((r, q) => [1, 3].map((n) => <Cr key={`${q}${n}`} d={wp(`crl${q}${n}`, t, [r[n], [r[n][0] + (n === 1 ? -22 : 14), r[n][1] + 30]], 1.4)} c={allPink > 0.5 ? C.hot : C.crayonInk} w={7} k={clamp01(rk[q] * 4 - n)} wax={false} />))}
-      <Cr d={wp('cmd', t, [[548, yy(385)], [616, yy(380)], [684, yy(385)]], 1.4)} w={7} k={draw(t0 + 0.3, 0.2)} />
-      <Cr d={wp('cmb', t, [[615, yy(385) + 4], [612, lerp(yy(385), yy(498) - 39, 0.5)], [615, yy(498) - 40]], 1.4)} w={7} k={draw(t0 + 0.38, 0.2)} />
+      {roots.map((r, q) => <Cr key={q} d={wp(`cr${q}`, t, r, 1.6)} c={allPink > 0.5 ? C.hot : C.crayonInk} w={12 + 2 * allPink} k={rk[q]} />)}
+      {roots.map((r, q) => [1, 3].map((n) => <Cr key={`${q}${n}`} d={wp(`crl${q}${n}`, t, [r[n], [r[n][0] + (n === 1 ? -26 : 16), r[n][1] + (q === 1 ? 22 : 34)]], 1.4)} c={allPink > 0.5 ? C.hot : C.crayonInk} w={8} k={clamp01(rk[q] * 4 - n)} wax={false} />))}
+      <Cr d={wp('cmd', t, [[536, y(352)], [622, y(346)], [708, y(352)]], 1.4)} w={8} k={draw(t0 + 0.3, 0.2)} />
+      <Cr d={wp('cmb', t, [[622, y(352) + 4], [619, lerp(y(352), y(456) - 39, 0.5)], [622, y(456) - 40]], 1.4)} w={8} k={draw(t0 + 0.38, 0.2)} />
       {boxes.map((b, q) => (
         <g key={q} transform={`translate(0 ${-6 * B.kick * (t >= pinkAt[q] ? 1 : 0)})`}>
-          <Server seed={`cs${q}`} t={t} cx={b.cx} cy={b.cy} w={b.w} h={b.h} k={draw(t0 + 0.1 + q * 0.1, 0.3)} pink={tw(t, pinkAt[q], 0.22)} kind={b.kind} />
-          <Tx x={b.lab[0]} y={b.lab[1]} s={40} a={b.a} o={draw(t0 + 0.3 + q * 0.1, 0.15)} r={jit(`cl${q}`, t, 0.8, 6)}>{b.kind}</Tx>
+          <Server seed={`cs${q}`} t={t} cx={b.cx} cy={b.cy} w={150} h={96} s={b.s} k={draw(t0 + 0.1 + q * 0.1, 0.3)} pink={tw(t, pinkAt[q], 0.22)} kind={b.kind} />
+          <Tx x={b.lab[0]} y={b.lab[1]} s={54} a={b.a} o={draw(t0 + 0.3 + q * 0.1, 0.15)} r={jit(`cl${q}`, t, 0.8, 6)}>{b.kind}</Tx>
           {t >= rootAt[q] - 0.06 && (() => { const s = sp(rootAt[q] - 0.06, {damping: 8, stiffness: 240}); return (
-            <g transform={`translate(${b.tag[0]} ${b.tag[1]}) rotate(${[-8, 7, 9][q] + (1 - s) * 40 + jit(`cg${q}`, t, 1, 6)}) scale(${s * (1 + 0.07 * B.snare)})`}>
+            <g transform={`translate(${b.tag[0]} ${b.tag[1]}) rotate(${[-8, 7, 9][q] + (1 - s) * 40 + jit(`cg${q}`, t, 1, 6)}) scale(${1.45 * s * (1 + 0.07 * B.snare)})`}>
               <path d="M-58 -24 h100 l18 24 l-18 24 h-100Z" fill={C.butter} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
               <circle cx={44} cy={0} r={5} fill={C.ink} /><Tx x={-10} y={11} s={36} c={C.hot} st={C.butter} sw={2}>#root</Tx>
             </g>); })()}
         </g>
       ))}
-      <Pr x={616} y={yy(385) - 30} size={38} s={sp(t0 + 0.5, {damping: 8}) * (1 + 0.15 * B.kick)}><Heart size={38} /></Pr>
+      <Pr x={622} y={y(352) - 34} size={48} s={sp(t0 + 0.5, {damping: 8}) * (1 + 0.15 * B.kick)}><Heart size={48} /></Pr>
     </g>
   );
 };
 
 /* ================= line d: a daisy chain of CVEs ================= */
 const DoodleD: React.FC<{x: Ctx}> = ({x}) => {
-  const {t, B, yy, sp, pick} = x;
+  const {t, B, BH, sp, pick} = x;
+  const y = (n: number) => (n * BH) / 512;
   const d = L('v2d');
   const db = nearDown(d.start), spb = beatAt(db + 0.01).spb;
-  const at = [db - spb / 2, db, db + spb, db + spb * 2, db + spb * 3];
-  const dz: Pt[] = [[112, yy(150)], [306, yy(196)], [500, yy(150)], [694, yy(196)], [888, yy(150)]];
-  const vine: Pt[] = [[8, yy(84)], [60, yy(130)], dz[0], [208, yy(196)], dz[1], [404, yy(196)], dz[2], [596, yy(196)], dz[3], [792, yy(196)], dz[4], [946, yy(124)], [994, yy(84)]];
-  const vk = pw(t, [at[0] - 0.3, ...at, at[4] + 0.25], [0, 0.17, 0.33, 0.5, 0.67, 0.84, 1]);
-  const letters = [{s: 'C', x: 296, c: C.hot, r: -7, n: 9}, {s: 'V', x: 480, c: C.cyan, r: 5, n: 10}, {s: 'Es', x: 706, c: C.butter, r: -4, n: 11}];
-  const ls = pick(190, 236), ly = yy(516);
+  const at = [db, db + spb, db + spb * 2, db + spb * 3];          // one daisy per beat of the bar
+  const dz: Pt[] = [[126, y(124)], [376, y(166)], [626, y(124)], [876, y(166)]];
+  const mids: Pt[] = [[40, y(96)], [250, y(184)], [500, y(184)], [750, y(184)], [962, y(118)]];
+  const vine: Pt[] = [[2, y(50)], mids[0], dz[0], mids[1], dz[1], mids[2], dz[2], mids[3], dz[3], mids[4], [998, y(64)]];
+  const vk = pw(t, [d.start - 0.2, ...at, at[3] + 0.25], [0, 0.22, 0.42, 0.62, 0.84, 1]);
+  const letters = [{s: 'C', x: 262, c: C.hot, r: -7, n: 9}, {s: 'V', x: 468, c: C.cyan, r: 5, n: 10}, {s: 'Es', x: 716, c: C.butter, r: -4, n: 11}];
+  const ls = pick(196, 250), ly = y(496);
   return (
     <g>
-      <Cr d={wp('dv', t, vine, 1.8)} c={C.phosDim} w={10} k={vk} />
+      <Cr d={wp('dv', t, vine, 1.8)} c={C.phosDim} w={11} k={vk} />
+      {mids.map(([lx, ly2], q) => {
+        const k = clamp01(vk * 5 - q * 1.05);
+        return <ellipse key={q} cx={lx} cy={ly2 + 18} rx={28 * k} ry={11 * k} fill={C.lime} stroke={C.phosDim} strokeWidth={6} transform={`rotate(${(q % 2 ? 30 : -30) + jit(`dl${q}`, t, 2, 6)} ${lx} ${ly2 + 18})`} />;
+      })}
       {dz.map((p, q) => {
-        const s = sp(at[q] - 0.05, {damping: 8, stiffness: 200}), tg = sp(at[q] + 0.06, {damping: 9, stiffness: 200});
         if (t < at[q] - 0.05) return null;
-        const sw = Math.sin(t * 2.4 + q * 1.3) * 5, ty = p[1] + 122;
+        const s = sp(at[q] - 0.05, {damping: 8, stiffness: 200}), tg = sp(at[q] + 0.06, {damping: 9, stiffness: 200});
+        const sw = Math.sin(t * 2.4 + q * 1.3) * 4, ty = p[1] + 146;
         return (
           <g key={q}>
             <g transform={`rotate(${sw * tg} ${p[0]} ${p[1]})`}>
-              <Cr d={wp(`dstr${q}`, t, [[p[0], p[1] + 30], [p[0] + 4, p[1] + 70], [p[0], ty - 24]], 1)} c={C.crayonInk} w={5} k={tg} wax={false} />
-              <g transform={`translate(${p[0]} ${ty}) rotate(${(q % 2 ? 4 : -4) + jit(`dt${q}`, t, 0.7, 6)}) scale(${tg})`}>
-                <rect x={-94} y={-25} width={188} height={50} rx={9} fill="#fff" stroke={C.ink} strokeWidth={5} />
-                <Tx x={0} y={10} s={27} c={q % 2 ? C.w95title : C.crayonInk}>{`CVE-OOPS-000${q + 1}`}</Tx>
+              <Cr d={wp(`dstr${q}`, t, [[p[0], p[1] + 40], [p[0] + 4, p[1] + 84], [p[0], ty - 28]], 1)} c={C.crayonInk} w={6} k={tg} wax={false} />
+              <g transform={`translate(${p[0]} ${ty}) rotate(${(q % 2 ? 3 : -3) + jit(`dt${q}`, t, 0.7, 6)}) scale(${tg})`}>
+                <rect x={-113} y={-24} width={240} height={62} rx={10} fill={C.crayonInk} opacity={0.26} />
+                <rect x={-120} y={-31} width={240} height={62} rx={10} fill="#fff" stroke={C.ink} strokeWidth={6} />
+                <Tx x={0} y={11} s={32} c={q % 2 ? C.w95title : C.crayonInk}>{`CVE-OOPS-000${q + 1}`}</Tx>
               </g>
             </g>
-            <Pr x={p[0]} y={p[1]} size={156} s={s * (1 + 0.07 * (q % 2 ? B.snare : B.kick))} r={(1 - s) * -120 + Math.sin(t * 1.6 + q) * 8}><Daisy size={156} sw={4.4} center={q % 2 ? C.hot : C.butter} /></Pr>
+            <Pr x={p[0]} y={p[1]} size={208} s={s * (1 + 0.07 * (q % 2 ? B.snare : B.kick))} r={(1 - s) * -120 + Math.sin(t * 1.6 + q) * 8}><Daisy size={208} sw={4.2} center={q % 2 ? C.hot : C.butter} /></Pr>
           </g>
         );
-      })}
-      {[[60, yy(130)], [208, yy(196)], [404, yy(196)], [596, yy(196)], [792, yy(196)], [946, yy(124)]].map(([lx, ly2], q) => {
-        const k = clamp01(vk * 6 - q * 0.95);
-        return <ellipse key={q} cx={lx} cy={ly2 + 16} rx={22 * k} ry={9 * k} fill={C.lime} stroke={C.phosDim} strokeWidth={5} transform={`rotate(${(q % 2 ? 30 : -30) + jit(`dl${q}`, t, 2, 6)} ${lx} ${ly2 + 16})`} />;
       })}
       {/* C, V, Es: alphabet stickers */}
       {letters.map((l, q) => {
@@ -431,7 +459,7 @@ const DoodleD: React.FC<{x: Ctx}> = ({x}) => {
             <text x={8} y={10} fontFamily={F.fat} fontSize={ls} textAnchor="middle" fill={C.crayonInk} opacity={0.28} stroke={C.crayonInk} strokeWidth={30} strokeLinejoin="round">{l.s}</text>
             <text x={0} y={0} fontFamily={F.fat} fontSize={ls} textAnchor="middle" fill="#fff" stroke="#fff" strokeWidth={34} strokeLinejoin="round">{l.s}</text>
             <text x={0} y={0} fontFamily={F.fat} fontSize={ls} textAnchor="middle" fill={l.c} stroke={C.ink} strokeWidth={14} strokeLinejoin="round" paintOrder="stroke">{l.s}</text>
-            <Pr x={q === 2 ? 96 : 60} y={-ls * 0.66} size={50} s={s * (0.7 + 0.3 * Math.sin(t * 9 + q))} r={t * 50}><Sparkle size={50} stroke={C.ink} sw={5} /></Pr>
+            <Pr x={q === 2 ? 110 : 66} y={-ls * 0.68} size={54} s={s * (0.7 + 0.3 * Math.sin(t * 9 + q))} r={t * 50}><Sparkle size={54} stroke={C.ink} sw={5} /></Pr>
           </g>
         );
       })}
@@ -447,7 +475,7 @@ const DoodleE: React.FC<{x: Ctx}> = ({x}) => {
   const slaps = Array.from({length: 11}).map((_, k) => db + (k < 3 ? k : 3 + Math.floor((k - 3) / 2)) * s16 + (k >= 3 && k % 2 === 0 ? 0.05 : 0));
   const lastSlap = slaps.filter((s) => t >= s).pop();
   const jolt = lastSlap !== undefined ? Math.exp(-(t - lastSlap) * 14) : 0;
-  const cw = 340, ch = yy(396), cx0 = 78, cy0 = yy(84);
+  const cw = 380, ch = yy(474), cx0 = 54, cy0 = yy(56);
   const cal = sp(e.start - 0.45, {damping: 12, stiffness: 150});
   const kc = tw(t, ws(e, 1), Math.max(0.3, ws(e, 5) + 0.3 - ws(e, 1)), 0, 1, quadOut), n = Math.round(1252 * kc);
   const num = n >= 1000 ? `${Math.floor(n / 1000)},${String(n % 1000).padStart(3, '0')}` : String(n);
@@ -469,7 +497,7 @@ const DoodleE: React.FC<{x: Ctx}> = ({x}) => {
       {slaps.map((sa, k) => {
         if (t < sa - 0.07) return null;
         const hit = tw(t, sa - 0.07, 0.07, 0, 1, EASE.in), set = Math.exp(-Math.max(0, t - sa) * 16);
-        const bx = cx0 + 60 + rnd(`ebx${k}`) * (cw - 100) + (k > 7 ? 60 : 0), by = cy0 + 130 + rnd(`eby${k}`) * (ch - 190), size = 170 + rnd(`ebs${k}`) * 40;
+        const bx = cx0 + 64 + rnd(`ebx${k}`) * (cw - 110) + (k > 7 ? 50 : 0), by = cy0 + 140 + rnd(`eby${k}`) * (ch - 210), size = 190 + rnd(`ebs${k}`) * 44;
         return (
           <g key={k}>
             <Pr x={bx} y={by} size={size} s={lerp(2.1, 1, hit) * (1 + 0.1 * set)} r={rnd(`ebr${k}`) * 150 - 75 + jit(`ebj${k}`, t, 1, 6)} o={hit}><Bandaid size={size} sw={4} color={[undefined, C.baby, C.butter, C.cyan][k % 4]} /></Pr>
@@ -478,20 +506,20 @@ const DoodleE: React.FC<{x: Ctx}> = ({x}) => {
         );
       })}
       {/* patch counter */}
-      <Tx x={700} y={yy(160)} s={158} c={C.hot} st={C.crayonInk} sw={11} r={-3 + jit('en', t, 0.7, 6)} sc={1 + 0.05 * B.kick + 0.14 * done + 0.05 * jolt}>{num}</Tx>
-      <Tx x={700} y={yy(160) + 62} s={62} r={-3}>patches</Tx>
-      <Cr d={wp('enu', t, [[590, yy(160) + 78], [660, yy(160) + 86], [740, yy(160) + 76], [812, yy(160) + 84]], 1.5)} c={C.cyan} w={8} k={tw(t, ws(e, 4), 0.3)} />
-      <Pr x={916} y={yy(64)} size={110} s={sp(e.start - 0.2, {damping: 9}) * (1 + 0.08 * B.snare)} r={24 + Math.sin(t * 2) * 6}><Bandaid size={110} /></Pr>
+      <Tx x={716} y={yy(170)} s={184} c={C.hot} st={C.crayonInk} sw={12} r={-3 + jit('en', t, 0.7, 6)} sc={1 + 0.05 * B.kick + 0.14 * done + 0.05 * jolt}>{num}</Tx>
+      <Tx x={716} y={yy(170) + 70} s={72} r={-3}>patches</Tx>
+      <Cr d={wp('enu', t, [[590, yy(170) + 88], [670, yy(170) + 96], [760, yy(170) + 86], [842, yy(170) + 94]], 1.5)} c={C.cyan} w={8} k={tw(t, ws(e, 4), 0.3)} />
+      <Pr x={948} y={yy(52)} size={104} s={sp(e.start - 0.2, {damping: 9}) * (1 + 0.08 * B.snare)} r={24 + Math.sin(t * 2) * 6}><Bandaid size={110} /></Pr>
       {/* kiss it ... */}
-      {kiss > 0 && <g transform={`translate(566 ${yy(396)}) rotate(${-14 + jit('ek', t, 0.8, 6)}) scale(${lerp(2, 1.75, kiss) * (1 + 0.04 * B.kick)})`} opacity={kiss * 0.92}>
+      {kiss > 0 && <g transform={`translate(580 ${yy(404)}) rotate(${-14 + jit('ek', t, 0.8, 6)}) scale(${lerp(2.3, 2, kiss) * (1 + 0.04 * B.kick)})`} opacity={kiss * 0.92}>
         <path d="M-46 0 C-30 -27 -12 -31 0 -16 C12 -31 30 -27 46 0 C24 -7 -24 -7 -46 0Z" fill={C.err} />
         <path d="M-44 7 C-22 2 22 2 44 7 C28 37 -28 37 -44 7Z" fill={C.err} />
         {[[-24, -18, 3, 12], [-8, -16, 1, 10], [10, -17, -2, 11], [26, -15, -3, 9], [-22, 10, 4, 18], [-6, 9, 1, 22], [10, 9, -2, 21], [24, 10, -4, 16]].map(([px, py, dx, dy], q) => <path key={q} d={`M${px} ${py} l${dx} ${dy}`} stroke={C.paper} strokeWidth={2.4} strokeLinecap="round" />)}
       </g>}
-      {t >= kissAt + 0.1 && <Tx x={590} y={yy(396) + 108} s={48} c={C.err} r={-8 + jit('ekm', t, 1, 6)} sc={sp(kissAt + 0.1, {damping: 8})}>mwah!</Tx>}
+      {t >= kissAt + 0.1 && <Tx x={600} y={yy(404) + 116} s={54} c={C.err} r={-8 + jit('ekm', t, 1, 6)} sc={sp(kissAt + 0.1, {damping: 8})}>mwah!</Tx>}
       {/* ... make it better */}
-      <Pr x={822} y={yy(382)} size={196} s={hs * (1 + 0.1 * B.kick)} r={8 + Math.sin(t * 3) * 3}><Heart size={196} sw={5} /></Pr>
-      {t >= heartAt + 0.12 && <Tx x={822} y={yy(382) + 138} s={50} r={-3 + jit('eab', t, 0.8, 6)} sc={sp(heartAt + 0.12, {damping: 9})}>all better?</Tx>}
+      <Pr x={846} y={yy(388)} size={226} s={hs * (1 + 0.1 * B.kick)} r={8 + Math.sin(t * 3) * 3}><Heart size={196} sw={5} /></Pr>
+      {t >= heartAt + 0.12 && <Tx x={846} y={yy(388) + 152} s={56} r={-3 + jit('eab', t, 0.8, 6)} sc={sp(heartAt + 0.12, {damping: 9})}>all better?</Tx>}
     </g>
   );
 };
@@ -521,8 +549,8 @@ const DoodleF: React.FC<{x: Ctx}> = ({x}) => {
   );
   const label = (cx: number, s: string, c: string, at: number, r: number) => t >= at && (
     <g transform={`translate(${cx} ${pb + 22}) rotate(${r + jit(`fl${cx}`, t, 0.6, 6)}) scale(${sp(at, {damping: 9, stiffness: 220})})`}>
-      <rect x={-140} y={-33} width={280} height={66} rx={12} fill="#fff" stroke={C.crayonInk} strokeWidth={6} />
-      <Tx x={0} y={14} s={44} c={c}>{s}</Tx>
+      <rect x={-168} y={-38} width={336} height={76} rx={12} fill="#fff" stroke={C.crayonInk} strokeWidth={7} />
+      <Tx x={0} y={17} s={54} c={c}>{s}</Tx>
     </g>
   );
   return (
@@ -573,7 +601,7 @@ const PageLetter: React.FC<{x: Ctx}> = ({x}) => {
   const chk = [ws(g, 12) - 0.06, ws(g, 14) - 0.06];
   const cxy = (q: number): Pt => [lerp(660 + q * 150, 520 + q * 96, sprd), lerp(yy(390), yy(142), sprd)];
   const scanAt = ws(h, 6) - 0.2, scanEnd = ws(h, 8) + 0.35, sk = tw(t, scanAt + 0.2, Math.max(0.3, scanEnd - scanAt - 0.2), 0, 1, EASE.inOut);
-  const mag = sp(scanAt, {damping: 11}), my = lerp(yy(214), yy(524), sk), mx = 330 + Math.sin(sk * Math.PI * 3) * 150 + (sk >= 1 ? tw(t, scanEnd, 0.3, 0, 330, EASE.inOut) : 0);
+  const mag = sp(scanAt, {damping: 11}), my = lerp(yy(214), yy(478), sk), mx = 330 + Math.sin(sk * Math.PI * 3) * 150 + (sk >= 1 ? tw(t, scanEnd, 0.3, 0, 330, EASE.inOut) : 0);
   const niceAt = ws(h, 11) - 0.08, nice = sp(niceAt, {damping: 9, stiffness: 230}), nS = pick(270, 300);
   return (
     <g>
@@ -608,7 +636,7 @@ const PageLetter: React.FC<{x: Ctx}> = ({x}) => {
       {t >= chk[1] + 0.1 && sprd < 1 && <Tx x={890} y={yy(330)} s={70} c={C.hot} r={12 + jit('gx2', t, 1, 6)} sc={sp(chk[1] + 0.1, {damping: 8})} o={1 - sprd}>x2!</Tx>}
       {/* magnifier, top to bottom */}
       {mag > 0 && <g transform={`translate(${f1(mx)} ${f1(my)}) rotate(${Math.sin(t * 5) * 4}) scale(${mag})`}>
-        <path d="M58 58 L132 132" stroke={C.ink} strokeWidth={30} strokeLinecap="round" /><path d="M72 72 L128 128" stroke={C.hot} strokeWidth={15} strokeLinecap="round" />
+        <path d="M58 -58 L132 -132" stroke={C.ink} strokeWidth={30} strokeLinecap="round" /><path d="M72 -72 L128 -128" stroke={C.hot} strokeWidth={15} strokeLinecap="round" />
         <circle r={80} fill={C.cyan} fillOpacity={0.24} stroke={C.ink} strokeWidth={14} /><circle r={70} fill="none" stroke="#fff" strokeWidth={4} opacity={0.7} />
         <path d="M-50 -28 A58 58 0 0 1 -12 -56" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={0.9} />
       </g>}
@@ -626,12 +654,12 @@ const PageLetter: React.FC<{x: Ctx}> = ({x}) => {
 
 /* ================= lines i + j: the stove ================= */
 const stoveGeo = (pick: <T>(h: T, v: T) => T) => {
-  const sx = pick(170, 60), sy = pick(215, 300), bh = pick(320, 350);
+  const sx = pick(170, 60), sy = pick(194, 304), bh = pick(310, 352);
   return {
     sx, sy, bh, b1: [sx + 95, sy - 24] as Pt, b2: [sx + 265, sy - 24] as Pt,
-    sign: pick<Pt>([350, 92], [290, -128]), signS: pick(1, 1.18), note: pick<Pt>([800, 104], [735, 96]),
-    srv: pick<Pt>([664, 462], [520, 624]), oop: pick<Pt>([1120, 398], [748, 444]), oopS: pick(330, 350),
-    eyes: pick<Pt>([930, 58], [455, -132]), eyeS: pick(1, 1.28), top: pick(-40, -260), spread: pick(900, 520), bias: pick(0.3, 0.45),
+    sign: pick<Pt>([350, 84], [290, -128]), signS: pick(1, 1.18), note: pick<Pt>([800, 104], [735, 96]),
+    srv: pick<Pt>([664, 440], [520, 628]), oop: pick<Pt>([1140, 376], [748, 448]), oopS: pick(356, 360),
+    eyes: pick<Pt>([760, 52], [450, -134]), eyeS: pick(1, 1.28), top: pick(-40, -260), spread: pick(900, 520), bias: pick(0.3, 0.45),
   };
 };
 const StoveBack: React.FC<{x: Ctx}> = ({x}) => {
@@ -786,8 +814,8 @@ const PageBody: React.FC<{p: number; x: Ctx; g: Geom; T: Timing; W: number; H: n
   const lineEnd2 = p < 4 ? T.land[p + 1] + 0.1 : T.sec.end + 1;
   const lyrics = (
     <>
-      <RapLine line={l1} t={t} end={l2.start - 0.03} u={u} size={g.size} variant="kid" accent={C.hot} box={g.lyr} align="left" kick={B.kick} />
-      <RapLine line={l2} t={t} end={lineEnd2} u={u} size={g.size} variant="kid" accent={C.hot} box={g.lyr} align="left" kick={B.kick} />
+      <KidLine line={l1} t={t} end={l2.start - 0.03} u={u} size={g.size * (LSIZE[l1.id]?.[V ? 1 : 0] ?? 1)} pitch={g.R} box={g.lyr} kick={B.kick} />
+      <KidLine line={l2} t={t} end={lineEnd2} u={u} size={g.size * (LSIZE[l2.id]?.[V ? 1 : 0] ?? 1)} pitch={g.R} box={g.lyr} kick={B.kick} />
     </>
   );
   // margin stickers: gold stars and hearts, pulsing on the beat
@@ -829,7 +857,7 @@ const PageBody: React.FC<{p: number; x: Ctx; g: Geom; T: Timing; W: number; H: n
         <Box g={g} style={{left: g.MB.x, top: g.MB.y, zIndex: 3}}><PageLetter x={x} /></Box>
         {/* the envelope it came in */}
         <svg width={W} height={H} style={{position: 'absolute', overflow: 'visible', zIndex: 4}}>
-          <g transform={`translate(${g.slot.x} ${g.slot.y + pick(26, 0) * u + Math.sin(t * 1.8) * 4 * u}) rotate(${-7 + jit('p3e', t, 0.6, 6)}) scale(${g.S * pick(1.25, 1.2) * envK})`}>
+          <g transform={`translate(${g.slot.x} ${g.slot.y + pick(34, 0) * u + Math.sin(t * 1.8) * 4 * u}) rotate(${-7 + jit('p3e', t, 0.6, 6)}) scale(${g.S * pick(1.25, 1.3) * envK})`}>
             <rect x={-112} y={-62} width={240} height={150} rx={8} fill={C.crayonInk} opacity={0.26} />
             <rect x={-120} y={-72} width={240} height={150} rx={8} fill="#fff" stroke={C.ink} strokeWidth={7} />
             <path d="M-120 -72 L0 6 L120 -72" fill={C.baby} stroke={C.ink} strokeWidth={7} strokeLinejoin="round" />
@@ -839,7 +867,7 @@ const PageBody: React.FC<{p: number; x: Ctx; g: Geom; T: Timing; W: number; H: n
             <Washi x={-86} y={-74} w={110} h={30} r={-16} c={C.cyan} />
           </g>
         </svg>
-        <Oop cx={g.oop2.x} cy={g.oop2.y + pick(40, 0) * u + Math.sin(t * 1.5) * 5 * u} size={g.oop2.s * pick(1.14, 1)} rot={Math.sin(t * 1.3) * 3} id="v2oop3" m={m} t={t} B={B} />
+        <Oop cx={g.oop2.x} cy={g.oop2.y + pick(40, 0) * u + Math.sin(t * 1.5) * 5 * u} size={g.oop2.s * pick(1.2, 1.05)} rot={Math.sin(t * 1.3) * 3} id="v2oop3" m={m} t={t} B={B} />
         {lyrics}
       </>
     );
@@ -848,20 +876,18 @@ const PageBody: React.FC<{p: number; x: Ctx; g: Geom; T: Timing; W: number; H: n
   const s = stoveGeo(pick), j = T.ln[9], i = T.ln[8];
   const smoke = tw(t, j.start, Math.max(0.5, ws(j, 8) - j.start), 0, 1, EASE.lin), caught = t >= ws(j, 8) - 0.05;
   const hat = sp(ws(i, 10) - 0.06, {damping: 8, stiffness: 220});
-  const dw = pick(1400, 1000), full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, overflow: 'visible'};
-  const tf = `translate(${g.MB.x} ${g.MB.y}) scale(${g.S})`;
+  const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, overflow: 'visible'};
+  const S5 = g.S * pick(0.975, 1), tf = `translate(${g.MB.x} ${g.MB.y}) scale(${S5})`;
   return (
     <>
       {stickers}
       <svg width={W} height={H} style={{...full, zIndex: 3}}><g transform={tf}><StoveBack x={x} /></g></svg>
       <AbsoluteFill style={{zIndex: 3, opacity: smoke, background: `linear-gradient(180deg, rgba(18,8,31,.62) 0%, rgba(18,8,31,.4) ${pick(40, 34)}%, rgba(18,8,31,.12) ${pick(64, 56)}%, rgba(18,8,31,.05) 100%)`}} />
       <svg width={W} height={H} style={{...full, zIndex: 4}}><g transform={tf}><StoveFront x={x} /></g></svg>
-      <Oop cx={g.MB.x + s.oop[0] * g.S + (caught ? jit('oj', t, 3 * u, 24) : 0)} cy={g.MB.y + s.oop[1] * g.S + Math.sin(t * 1.6) * 4 * u - Math.abs(Math.sin(Math.min(1, hat) * Math.PI)) * 20 * u} size={s.oopS * g.S}
+      <Oop cx={g.MB.x + s.oop[0] * S5 + (caught ? jit('oj', t, 3 * u, 24) : 0)} cy={g.MB.y + s.oop[1] * S5 + Math.sin(t * 1.6) * 4 * u - Math.abs(Math.sin(Math.min(1, hat) * Math.PI)) * 20 * u} size={s.oopS * S5}
         rot={Math.sin(t * 1.3) * 2.5 + (caught ? -4 : 0)} sq={caught ? 0.03 : 0} id="v2oop4" m={m} t={t} B={B} hat={hat} hatRot={-8 + Math.sin(t * 2) * 2 + smoke * 14} />
       <svg width={W} height={H} style={{...full, zIndex: 7}}><g transform={tf}><GrownUps x={x} /></g></svg>
       {lyrics}
-      {/* keep the last words legible on the sooty page */}
-      {void dw}
     </>
   );
 };
