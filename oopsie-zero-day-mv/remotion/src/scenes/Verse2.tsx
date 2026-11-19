@@ -44,7 +44,7 @@ const geom = (lay: {W: number; H: number; V: boolean; u: number}) => {
     S: pk(1.2, 0.92) * u, BH: pk(512, 690),               // doodle box: 1000 x BH design units, scaled by S
     MB: {x: pk(208, 125) * u, y: pk(30, 450) * u},
     mX: pk(184, 106) * u, holeX: pk(88, 52) * u, holes: pk([170, 540, 910], [330, 960, 1590]).map((y) => y * u),
-    oop1: {x: pk(1640, 585) * u, y: pk(326, 328) * u, s: pk(450, 310) * u},   // Oopsie's seat on line one of a page
+    oop1: {x: pk(1634, 585) * u, y: pk(326, 328) * u, s: pk(424, 310) * u},   // Oopsie's seat on line one of a page
     oop2: {x: pk(1640, 852) * u, y: pk(188, 328) * u, s: pk(330, 290) * u},   // ... and after hopping aside
     slot: {x: pk(1640, 330) * u, y: pk(494, 330) * u, w: pk(408, 348) * u},   // where the snapshot gets taped
   };
@@ -108,15 +108,15 @@ const Washi: React.FC<{x: number; y: number; w?: number; h?: number; r?: number;
   </g>
 );
 /** a little server with a face: the family in line c, and the baby that catches fire in line j */
-const Server: React.FC<{seed: string; t: number; cx: number; cy: number; w: number; h: number; k: number; pink: number; kind: 'mom' | 'dad' | 'baby'; scared?: number; s?: number}> = ({seed, t, cx: ox, cy: oy, w, h, k, pink, kind, scared = 0, s = 1}) => {
+const Server: React.FC<{seed: string; t: number; cx: number; cy: number; w: number; h: number; k: number; pink: number; kind: 'mom' | 'dad' | 'baby'; scared?: number; s?: number; name?: boolean}> = ({seed, t, cx: ox, cy: oy, w, h, k, pink, kind, scared = 0, s = 1, name = false}) => {
   if (k <= 0) return null;
-  const cx = 0, cy = 0, x = cx - w / 2, y = cy - h / 2, ey = cy + h * 0.08, ex = w * 0.16, on = Math.floor(t * 4 + rnd(seed) * 4) % 2 === 0;
+  const cx = 0, cy = 0, x = cx - w / 2, y = cy - h / 2, ey = cy + h * (name ? 0.16 : 0.08), ex = w * 0.16, on = Math.floor(t * 4 + rnd(seed) * 4) % 2 === 0;
   return (
     <g transform={`translate(${f1(ox)} ${f1(oy)}) scale(${s})`}>
       <path d={wl(`${seed}f`, t, box(x, y, w, h), 1.5, true)} fill="#fff" opacity={clamp01(k * 2)} />
       {pink > 0 && <Cr d={wl(`${seed}p`, t, zig(x + 8, y + 8, w - 16, h - 16, 7), 2)} c={C.hot} w={h * 0.2} k={pink} o={0.85} wax={false} />}
       <Cr d={wl(`${seed}o`, t, box(x, y, w, h), 1.8, true)} w={8} k={k} />
-      <Cr d={wp(`${seed}s`, t, [[x + w * 0.14, y + h * 0.24], [x + w * 0.58, y + h * 0.24]], 1.2)} w={6} k={clamp01(k * 2 - 1)} wax={false} />
+      {name ? <Tx x={x + w * 0.1} y={y + h * 0.37} s={h * 0.34} a="start" c={pink > 0.5 ? '#fff' : C.crayonInk} o={clamp01(k * 2 - 1)}>{kind}</Tx> : <Cr d={wp(`${seed}s`, t, [[x + w * 0.14, y + h * 0.24], [x + w * 0.58, y + h * 0.24]], 1.2)} w={6} k={clamp01(k * 2 - 1)} wax={false} />}
       {k > 0.8 && <g>
         <circle cx={x + w * 0.74} cy={y + h * 0.24} r={5} fill={on ? C.phosDim : C.lime} stroke={C.crayonInk} strokeWidth={2.5} />
         <circle cx={x + w * 0.86} cy={y + h * 0.24} r={5} fill={on ? C.butter : C.err} stroke={C.crayonInk} strokeWidth={2.5} />
@@ -138,7 +138,7 @@ const typed = (s: string, t: number, at: number, cps: number) => s.slice(0, Math
    RapLine's "kid" look (F.kid, crayon ink, hot emphasis on a butter highlighter swipe), rebuilt here so the
    emphasis words can be a real 1.3x larger and every row keeps the rule pitch whatever the word sizes. */
 const EM = 1.3;
-const LSIZE: Record<string, [number, number]> = {v2g: [1, 0.9]};   // per-line size trim [horizontal, vertical]
+const LSIZE: Record<string, [number, number]> = {v2a: [1, 0.9], v2g: [1, 0.86]};   // per-line size trim [horizontal, vertical]
 const KidLine: React.FC<{line: Line; t: number; end: number; size: number; pitch: number; box: {x: number; y: number; w: number}; kick: number; u: number}> = ({line, t, end, size, pitch, box, kick, u}) => {
   if (t < line.start - 0.25 || t > end + 0.05) return null;
   const exit = tw(t, end - 0.12, 0.12, 1, 0, EASE.in);
@@ -149,9 +149,9 @@ const KidLine: React.FC<{line: Line; t: number; end: number; size: number; pitch
         const tilt = w.hit ? (i % 2 ? 2.5 : -2.5) : 0;
         return (
           <span key={i} style={{display: 'inline-block', fontFamily: F.kid, fontWeight: 700, fontSize: size, lineHeight: `${pitch}px`, height: pitch, whiteSpace: 'nowrap', color: C.crayonInk, visibility: on ? 'visible' : 'hidden',
-            margin: w.hit ? `0 ${size * 0.04}px` : undefined, transformOrigin: '50% 80%', WebkitTextStroke: `${size * 0.022}px ${w.hit ? C.hot : C.crayonInk}`,
+            margin: w.hit ? `0 ${size * 0.02}px` : undefined, transformOrigin: '50% 80%', WebkitTextStroke: `${size * 0.022}px ${w.hit ? C.hot : C.crayonInk}`,
             transform: `translateY(${(1 - s) * size * 0.45}px) rotate(${tilt * s}deg) scale(${(0.7 + 0.3 * s) * (1 + (w.hit ? 0.05 * kick : 0))})`}}>
-            {w.hit ? <span style={{fontSize: size * EM, lineHeight: 0, color: C.hot, background: `linear-gradient(transparent 52%, ${C.butter} 52% 90%, transparent 90%)`, padding: `0 ${size * 0.07}px`}}>{w.w}</span> : w.w}
+            {w.hit ? <span style={{fontSize: size * EM, lineHeight: 0, color: C.hot, background: `linear-gradient(transparent 52%, ${C.butter} 52% 90%, transparent 90%)`, padding: `0 ${size * 0.045}px`}}>{w.w}</span> : w.w}
           </span>
         );
       })}
@@ -162,7 +162,7 @@ const KidLine: React.FC<{line: Line; t: number; end: number; size: number; pitch
 /* ================= Oopsie, die-cut sticker ================= */
 type Mood = {look: {x: number; y: number}; brow: number; mouth: Mouth; blush: number; sparkle: number; pupil: number; tears: number; halo: number; open: number};
 const BODY = 'M200 6 C330 6 392 70 392 168 C392 268 320 314 200 314 C80 314 8 268 8 168 C8 70 70 6 200 6Z';
-const Oop: React.FC<{cx: number; cy: number; size: number; rot?: number; sq?: number; id: string; m: Mood; t: number; B: Beat; hat?: number; hatRot?: number}> = ({cx, cy, size, rot = 0, sq = 0, id, m, t, B, hat = 0, hatRot = 0}) => (
+const Oop: React.FC<{cx: number; cy: number; size: number; rot?: number; sq?: number; id: string; m: Mood; t: number; B: Beat; hat?: number; hatRot?: number; hatFly?: number}> = ({cx, cy, size, rot = 0, sq = 0, id, m, t, B, hat = 0, hatRot = 0, hatFly = 0}) => (
   <div style={{position: 'absolute', left: cx - size / 2, top: cy - size * 0.4, width: size, height: size * 0.8, transform: `rotate(${rot}deg) scale(${1 + sq + 0.025 * B.kick}, ${1 - sq + 0.025 * B.kick})`, transformOrigin: '50% 90%', zIndex: 6}}>
     <svg viewBox="0 0 400 320" width={size} height={size * 0.8} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
       <g opacity={0.26}><path d={BODY} transform="translate(12 15)" fill={C.crayonInk} stroke={C.crayonInk} strokeWidth={30} strokeLinejoin="round" /></g>
@@ -170,9 +170,9 @@ const Oop: React.FC<{cx: number; cy: number; size: number; rot?: number; sq?: nu
     </svg>
     <Face size={size} id={id} body={C.baby} open={m.open * blink(t, 0.7, 2.7)} look={{x: m.look.x + Math.sin(t * 2.3) * 0.06, y: m.look.y + Math.cos(t * 1.7) * 0.05}} pupil={m.pupil * (1 + 0.06 * B.kick)}
       blush={m.blush} mouth={m.mouth} tears={m.tears} sparkle={m.sparkle * (0.8 + 0.2 * Math.sin(t * 9))} halo={m.halo} brow={m.brow} wob={Math.sin(t * 15)} style={{position: 'absolute', left: 0, top: 0}} />
-    {hat > 0 && (
+    {hat > 0 && hatFly < 1 && (
       <svg viewBox="0 0 400 320" width={size} height={size * 0.8} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-        <g transform={`translate(200 14) rotate(${hatRot}) scale(${hat}) translate(-200 -14)`}>
+        <g transform={`translate(${200 + hatFly * 330} ${14 - Math.sin(hatFly * 2.4) * 250 + hatFly * hatFly * 120}) rotate(${hatRot + hatFly * 200}) scale(${hat}) translate(-200 -14)`}>
           <path d="M112 -30 C66 -56 82 -128 140 -114 C150 -170 250 -170 260 -114 C318 -128 334 -56 288 -30Z" fill="#fff" stroke={C.ink} strokeWidth={10} strokeLinejoin="round" />
           {[166, 200, 234].map((hx, i) => <path key={hx} d={`M${hx} -44 v${i === 1 ? -52 : -40}`} stroke={C.lav} strokeWidth={7} strokeLinecap="round" />)}
           <rect x={116} y={-38} width={168} height={52} rx={12} fill="#fff" stroke={C.ink} strokeWidth={10} />
@@ -205,8 +205,8 @@ const moodAt = (t: number, ln: Line[], V: boolean): Mood => {
     [ws(d, 9), {sparkle: 1, brow: 1, mouth: 'smile'}],
     [e.start - 0.3, {look: st, mouth: 'o', brow: -0.6, sparkle: 0}],
     [ws(e, 4), {brow: -1, mouth: 'wobble', pupil: 0.9}],
-    [ws(e, 6), {mouth: 'pout', blush: 1, brow: 0, open: 0.12, pupil: 1}],
-    [ws(e, 8), {open: 1, mouth: 'smile'}], [ws(e, 10), {sparkle: 1, brow: 0.5}],
+    [ws(e, 6), {mouth: 'o', blush: 1, brow: 0.2, pupil: 1.1, sparkle: 0.7}],
+    [ws(e, 8), {mouth: 'smile', pupil: 1}], [ws(e, 10), {sparkle: 1, brow: 0.5}],
     [f.start, {look: st2, mouth: 'flat', sparkle: 0, brow: 0, open: 0.6, blush: 0.6}],
     [ws(f, 3), {open: 0.38}],
     [ws(f, 4), {open: 1, pupil: 1.25, mouth: 'cat', brow: 0.5}], [ws(f, 7), {sparkle: 0.8}],
@@ -242,7 +242,7 @@ const DoodleA: React.FC<{x: Ctx}> = ({x}) => {
   const note = sp(ws(a, 4) - 0.06, {damping: 9, stiffness: 200});
   const pickAt = ws(a, 8) - 0.05, liftAt = ws(a, 9) - 0.06, flAt = ws(a, 11) - 0.06;
   const reach = tw(t, ws(a, 6) - 0.05, Math.max(0.15, pickAt - ws(a, 6) + 0.05), 0, 1, EASE.inOut), lift = sp(liftAt, {damping: 12, stiffness: 150});
-  const stems = [585, 705, 825, 945].map((sx, i) => {
+  const stems = [566, 680, 794, 908].map((sx, i) => {
     const g0 = a.start + 0.3 + i * 0.22, grow = tw(t, g0, 0.5, 0, 1, EASE.out);
     const hgt = [270, 220, 300, 244][i] * pick(1, 1.3), picked = i === 2;
     const reb = picked && t > liftAt ? Math.exp(-(t - liftAt) * 3) * Math.sin((t - liftAt) * 22) * 26 : 0;
@@ -270,7 +270,7 @@ const DoodleA: React.FC<{x: Ctx}> = ({x}) => {
         <Tx x={0} y={-10} s={46} c={C.w95title}>in 30</Tx><Tx x={0} y={32} s={46} c={C.w95title}>hrs!!</Tx>
       </g>}
       {/* locks growing on flower stems */}
-      <Cr d={wp('agr', t, [[530, G], [640, G + 5], [760, G - 3], [880, G + 4], [992, G]], 2)} c={C.phosDim} w={9} k={tw(t, a.start + 0.2, 0.5)} />
+      <Cr d={wp('agr', t, [[512, G], [620, G + 5], [740, G - 3], [860, G + 4], [968, G]], 2)} c={C.phosDim} w={9} k={tw(t, a.start + 0.2, 0.5)} />
       {stems.map((s) => s.grow > 0 && (
         <g key={s.i}>
           <Cr d={wp(`as${s.i}`, t, [[s.sx, G], [s.sx + s.bend * 0.2, lerp(G, s.top[1], 0.5)], [s.top[0], s.top[1] + 26]], 1.6)} c={C.phosDim} w={11} />
@@ -361,19 +361,19 @@ const DoodleC: React.FC<{x: Ctx}> = ({x}) => {
   const {t, B, BH, sp} = x;
   const y = (n: number) => (n * BH) / 512;
   const c = L('v2c');
-  const t0 = c.start - 0.42, G = y(250);
+  const t0 = c.start - 0.42, G = y(222);
   const draw = (at: number, dur = 0.3) => tw(t, at, dur, 0, 1, EASE.inOut);
   const rootAt = [ws(c, 0), ws(c, 4), ws(c, 8)];
   const boxes = [
-    {kind: 'mom' as const, cx: 432, cy: y(352), s: 1.34, tag: [530, y(352) - 70] as Pt, lab: [432, y(352) + 112] as Pt, a: 'middle' as const},
-    {kind: 'dad' as const, cx: 812, cy: y(352), s: 1.34, tag: [912, y(352) - 72] as Pt, lab: [812, y(352) + 112] as Pt, a: 'middle' as const},
-    {kind: 'baby' as const, cx: 622, cy: y(456), s: 1.0, tag: [698, y(456) - 44] as Pt, lab: [706, y(456) + 44] as Pt, a: 'start' as const},
+    {kind: 'mom' as const, cx: 430, cy: y(322), s: 1.3, tag: [524, y(322) - 74] as Pt},
+    {kind: 'dad' as const, cx: 810, cy: y(322), s: 1.3, tag: [906, y(322) - 76] as Pt},
+    {kind: 'baby' as const, cx: 620, cy: y(440), s: 1.05, tag: [730, y(440) + 40] as Pt},
   ];
   const pinkAt = [ws(c, 10), ws(c, 11), ws(c, 12)].map((s) => s - 0.06);
   const roots: Pt[][] = [
-    [[138, G + 4], [166, y(300)], [236, y(338)], [296, y(352)], [330, y(352)]],
-    [[166, G + 4], [240, y(268)], [470, y(264)], [690, y(260)], [770, y(266)], [806, y(352) - 66]],
-    [[122, G + 4], [112, y(360)], [180, y(440)], [330, y(474)], [470, y(462)], [546, y(456)]],
+    [[138, G + 4], [158, y(270)], [228, y(308)], [290, y(322)], [332, y(322)]],
+    [[166, G + 4], [250, y(240)], [480, y(236)], [690, y(232)], [768, y(238)], [800, y(322) - 64]],
+    [[122, G + 4], [112, y(330)], [180, y(410)], [330, y(454)], [468, y(446)], [538, y(440)]],
   ];
   const rk = [tw(t, t0 + 0.1, Math.max(0.2, rootAt[0] - t0 - 0.05), 0, 1, EASE.inOut), tw(t, rootAt[0] + 0.12, Math.max(0.2, rootAt[1] - rootAt[0] - 0.12), 0, 1, EASE.inOut), tw(t, rootAt[1] + 0.12, Math.max(0.2, rootAt[2] - rootAt[1] - 0.12), 0, 1, EASE.inOut)];
   const allPink = tw(t, pinkAt[0], 0.2);
@@ -383,30 +383,29 @@ const DoodleC: React.FC<{x: Ctx}> = ({x}) => {
       {/* the tree */}
       <Cr d={wp('cg', t, [[10, G], [200, G + 5], [420, G - 4], [640, G + 5], [820, G - 3], [992, G + 2]], 2)} c={C.phosDim} w={10} k={draw(t0, 0.4)} />
       {[52, 290, 540, 700, 930].map((gx, q) => <Cr key={gx} d={wl(`ct${q}`, t, [[gx, G], [gx + 7, G - 24], [gx + 16, G], [gx + 26, G - 19], [gx + 33, G]], 1.5)} c={C.phosDim} w={7} k={draw(t0 + 0.2 + q * 0.04, 0.2)} wax={false} />)}
-      <Cr d={wp('ctr', t, [[150, G + 2], [146, lerp(G, y(190), 0.5)], [152, y(188)]], 1.2)} c={C.crayonInk} w={40} k={draw(t0, 0.22)} />
-      <g transform={`translate(150 ${y(112)}) scale(${crown}) rotate(${Math.sin(t * 1.4) * 2.5})`}>
-        <path d={wp('ccf', t, ring('cc', 0, 0, 132, 104, 10), 2.4, true)} fill="#fff" />
-        <Cr d={wl('ccz', t, zig(-102, -76, 204, 152, 9), 3)} c={C.lime} w={28} wax={false} />
-        <Cr d={wp('cco', t, ring('cc', 0, 0, 132, 104, 10), 2.4, true)} c={C.phosDim} w={10} />
-        {[[-54, -34], [44, -50], [62, 28], [-36, 46]].map(([hx, hy], q) => <Pr key={q} x={hx} y={hy} size={56} s={sp(pinkAt[2] + q * 0.05, {damping: 8}) * (1 + 0.12 * B.kick)} r={q * 30}><Heart size={56} /></Pr>)}
+      <Cr d={wp('ctr', t, [[150, G + 2], [146, lerp(G, y(176), 0.5)], [152, y(174)]], 1.2)} c={C.crayonInk} w={40} k={draw(t0, 0.22)} />
+      <g transform={`translate(150 ${y(100) + 4}) scale(${crown}) rotate(${Math.sin(t * 1.4) * 2.5})`}>
+        <path d={wp('ccf', t, ring('cc', 0, 0, 128, 92, 10), 2.4, true)} fill="#fff" />
+        <Cr d={wl('ccz', t, zig(-98, -66, 196, 132, 8), 3)} c={C.lime} w={28} wax={false} />
+        <Cr d={wp('cco', t, ring('cc', 0, 0, 128, 92, 10), 2.4, true)} c={C.phosDim} w={10} />
+        {[[-54, -28], [44, -42], [62, 24], [-36, 38]].map(([hx, hy], q) => <Pr key={q} x={hx} y={hy} size={52} s={sp(pinkAt[2] + q * 0.05, {damping: 8}) * (1 + 0.12 * B.kick)} r={q * 30}><Heart size={56} /></Pr>)}
       </g>
       {/* roots draw downward to the family */}
       {roots.map((r, q) => <Cr key={q} d={wp(`cr${q}`, t, r, 1.6)} c={allPink > 0.5 ? C.hot : C.crayonInk} w={12 + 2 * allPink} k={rk[q]} />)}
       {roots.map((r, q) => [1, 3].map((n) => <Cr key={`${q}${n}`} d={wp(`crl${q}${n}`, t, [r[n], [r[n][0] + (n === 1 ? -26 : 16), r[n][1] + (q === 1 ? 22 : 34)]], 1.4)} c={allPink > 0.5 ? C.hot : C.crayonInk} w={8} k={clamp01(rk[q] * 4 - n)} wax={false} />))}
-      <Cr d={wp('cmd', t, [[536, y(352)], [622, y(346)], [708, y(352)]], 1.4)} w={8} k={draw(t0 + 0.3, 0.2)} />
-      <Cr d={wp('cmb', t, [[622, y(352) + 4], [619, lerp(y(352), y(456) - 39, 0.5)], [622, y(456) - 40]], 1.4)} w={8} k={draw(t0 + 0.38, 0.2)} />
+      <Cr d={wp('cmd', t, [[530, y(322)], [620, y(316)], [710, y(322)]], 1.4)} w={8} k={draw(t0 + 0.3, 0.2)} />
+      <Cr d={wp('cmb', t, [[620, y(322) + 4], [617, lerp(y(322), y(440) - 50, 0.5)], [620, y(440) - 51]], 1.4)} w={8} k={draw(t0 + 0.38, 0.2)} />
       {boxes.map((b, q) => (
         <g key={q} transform={`translate(0 ${-6 * B.kick * (t >= pinkAt[q] ? 1 : 0)})`}>
-          <Server seed={`cs${q}`} t={t} cx={b.cx} cy={b.cy} w={150} h={96} s={b.s} k={draw(t0 + 0.1 + q * 0.1, 0.3)} pink={tw(t, pinkAt[q], 0.22)} kind={b.kind} />
-          <Tx x={b.lab[0]} y={b.lab[1]} s={54} a={b.a} o={draw(t0 + 0.3 + q * 0.1, 0.15)} r={jit(`cl${q}`, t, 0.8, 6)}>{b.kind}</Tx>
+          <Server seed={`cs${q}`} t={t} cx={b.cx} cy={b.cy} w={150} h={96} s={b.s} k={draw(t0 + 0.1 + q * 0.1, 0.3)} pink={tw(t, pinkAt[q], 0.22)} kind={b.kind} name />
           {t >= rootAt[q] - 0.06 && (() => { const s = sp(rootAt[q] - 0.06, {damping: 8, stiffness: 240}); return (
-            <g transform={`translate(${b.tag[0]} ${b.tag[1]}) rotate(${[-8, 7, 9][q] + (1 - s) * 40 + jit(`cg${q}`, t, 1, 6)}) scale(${1.45 * s * (1 + 0.07 * B.snare)})`}>
+            <g transform={`translate(${b.tag[0]} ${b.tag[1]}) rotate(${[-8, 7, 9][q] + (1 - s) * 40 + jit(`cg${q}`, t, 1, 6)}) scale(${1.2 * s * (1 + 0.07 * B.snare)})`}>
               <path d="M-58 -24 h100 l18 24 l-18 24 h-100Z" fill={C.butter} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
               <circle cx={44} cy={0} r={5} fill={C.ink} /><Tx x={-10} y={11} s={36} c={C.hot} st={C.butter} sw={2}>#root</Tx>
             </g>); })()}
         </g>
       ))}
-      <Pr x={622} y={y(352) - 34} size={48} s={sp(t0 + 0.5, {damping: 8}) * (1 + 0.15 * B.kick)}><Heart size={48} /></Pr>
+      <Pr x={620} y={y(322) - 30} size={48} s={sp(t0 + 0.5, {damping: 8}) * (1 + 0.15 * B.kick)}><Heart size={48} /></Pr>
     </g>
   );
 };
@@ -422,8 +421,8 @@ const DoodleD: React.FC<{x: Ctx}> = ({x}) => {
   const mids: Pt[] = [[40, y(96)], [250, y(184)], [500, y(184)], [750, y(184)], [962, y(118)]];
   const vine: Pt[] = [[2, y(50)], mids[0], dz[0], mids[1], dz[1], mids[2], dz[2], mids[3], dz[3], mids[4], [998, y(64)]];
   const vk = pw(t, [d.start - 0.2, ...at, at[3] + 0.25], [0, 0.22, 0.42, 0.62, 0.84, 1]);
-  const letters = [{s: 'C', x: 262, c: C.hot, r: -7, n: 9}, {s: 'V', x: 468, c: C.cyan, r: 5, n: 10}, {s: 'Es', x: 716, c: C.butter, r: -4, n: 11}];
-  const ls = pick(196, 250), ly = y(496);
+  const letters = [{s: 'C', x: pick(270, 232), c: C.hot, r: -7, n: 9}, {s: 'V', x: pick(486, 468), c: C.cyan, r: 5, n: 10}, {s: 'Es', x: pick(744, 762), c: C.butter, r: -4, n: 11}];
+  const ls = pick(184, 222), ly = y(500);
   return (
     <g>
       <Cr d={wp('dv', t, vine, 1.8)} c={C.phosDim} w={11} k={vk} />
@@ -593,15 +592,16 @@ const PageLetter: React.FC<{x: Ctx}> = ({x}) => {
   const g = L('v2g'), h = L('v2h');
   const sprd = tw(t, ws(h, 3) - 0.14, 0.4, 0, 1, EASE.inOut);
   const dearAt = ws(g, 2) - 0.07, grownAt = ws(g, 3) - 0.04;
-  const hs = lerp(1, 0.46, sprd), hy = lerp(yy(138), yy(64), sprd);
+  const hs = lerp(pick(0.92, 1), 0.46, sprd), hy = lerp(yy(134), yy(64), sprd);
   const ruleAt = [ws(g, 7), ws(g, 8), ws(g, 9), ws(g, 10)].map((s) => s - 0.06);
-  const headY = lerp(yy(250), yy(148), sprd);
-  const rules = ['1. don\'t.', '2. really don\'t.', '3. see rule 1.'], ry = [0, 1, 2].map((q) => lerp(yy(328 + q * 76), yy(222 + q * 116), sprd));
+  const headY = lerp(yy(256), yy(148), sprd), rs = lerp(76, 66, sprd);
+  const rules = ['1. don\'t.', '2. really don\'t.', '3. see rule 1.'], ry = [0, 1, 2].map((q) => lerp(yy(336 + q * 76), yy(222 + q * 116), sprd));
   const secrets = ['but what if...', 'technically...', 'nobody said I couldn\'t'], secAt = [ws(h, 4) - 0.06, ws(h, 4) + 0.16, ws(h, 5) - 0.04];
   const chk = [ws(g, 12) - 0.06, ws(g, 14) - 0.06];
-  const cxy = (q: number): Pt => [lerp(660 + q * 150, 520 + q * 96, sprd), lerp(yy(390), yy(142), sprd)];
+  const cxy = (q: number): Pt => [lerp(676 + q * 170, 560 + q * 100, sprd), lerp(yy(404), yy(142), sprd)];
   const scanAt = ws(h, 6) - 0.2, scanEnd = ws(h, 8) + 0.35, sk = tw(t, scanAt + 0.2, Math.max(0.3, scanEnd - scanAt - 0.2), 0, 1, EASE.inOut);
-  const mag = sp(scanAt, {damping: 11}), my = lerp(yy(214), yy(478), sk), mx = 330 + Math.sin(sk * Math.PI * 3) * 150 + (sk >= 1 ? tw(t, scanEnd, 0.3, 0, 330, EASE.inOut) : 0);
+  const mag = sp(scanAt, {damping: 11}), my0 = lerp(yy(214), yy(478), sk), rest = tw(t, scanEnd, 0.3, 0, 1, EASE.inOut), mx = lerp(330 + Math.sin(sk * Math.PI * 3) * 150, 868, rest);
+  const my = lerp(my0, yy(120), rest);
   const niceAt = ws(h, 11) - 0.08, nice = sp(niceAt, {damping: 9, stiffness: 230}), nS = pick(270, 300);
   return (
     <g>
@@ -616,24 +616,24 @@ const PageLetter: React.FC<{x: Ctx}> = ({x}) => {
       </g>
       {/* THE RULES */}
       {t >= ruleAt[0] && <g transform={`translate(0 ${f1(headY)})`}>
-        <Cr d={wl('grb', t, box(44, -66, 372, 88), 1.8, true)} c={C.hot} w={9} k={tw(t, ruleAt[0], 0.25)} fill={C.butter} />
-        <Tx x={230} y={0} s={78} c={C.w95title} sc={sp(ruleAt[0], {damping: 9, stiffness: 220})} r={jit('grh', t, 0.5, 6)}>THE RULES</Tx>
+        <Cr d={wl('grb', t, box(44, -72, 412, 96), 1.8, true)} c={C.hot} w={10} k={tw(t, ruleAt[0], 0.25)} fill={C.butter} />
+        <Tx x={250} y={0} s={86} c={C.w95title} sc={sp(ruleAt[0], {damping: 9, stiffness: 220})} r={jit('grh', t, 0.5, 6)}>THE RULES</Tx>
       </g>}
-      {rules.map((r, q) => t >= ruleAt[q + 1] && <Tx key={q} x={72} y={ry[q]} s={64} a="start" r={-1 + jit(`gr${q}`, t, 0.35, 6)}>{typed(r, t, ruleAt[q + 1], 44)}</Tx>)}
+      {rules.map((r, q) => t >= ruleAt[q + 1] && <Tx key={q} x={72} y={ry[q]} s={rs} a="start" r={-1 + jit(`gr${q}`, t, 0.35, 6)}>{typed(r, t, ruleAt[q + 1], 44)}</Tx>)}
       {/* ... and between them */}
       {secrets.map((s, q) => t >= secAt[q] && (
         <g key={q}>
           <Cr d={wp(`hc${q}`, t, [[84, ry[q] + 66], [98, ry[q] + 38], [112, ry[q] + 66]], 1)} c={C.hot} w={7} k={tw(t, secAt[q], 0.1)} wax={false} />
-          <Tx x={128} y={ry[q] + 62} s={54} c={C.hot} a="start" r={-2 + jit(`hs${q}`, t, 0.4, 6)}>{typed(s, t, secAt[q] + 0.04, 60)}</Tx>
+          <Tx x={128} y={ry[q] + 62} s={56} c={C.hot} a="start" r={-2 + jit(`hs${q}`, t, 0.4, 6)}>{typed(s, t, secAt[q] + 0.04, 60)}</Tx>
         </g>
       ))}
       {/* read ... twice */}
       {chk.map((ca, q) => t >= ca && (() => { const [px, py] = cxy(q), s = sp(ca, {damping: 8, stiffness: 240}); return (
-        <g key={q} transform={`translate(${f1(px)} ${f1(py)}) rotate(${(q ? 6 : -6) + jit(`gc${q}`, t, 0.8, 6)}) scale(${lerp(1, 0.6, sprd) * (0.7 + 0.3 * s) * (1 + 0.06 * B.kick)})`}>
+        <g key={q} transform={`translate(${f1(px)} ${f1(py)}) rotate(${(q ? 6 : -6) + jit(`gc${q}`, t, 0.8, 6)}) scale(${lerp(1.3, 0.62, sprd) * (0.7 + 0.3 * s) * (1 + 0.06 * B.kick)})`}>
           <Cr d={wl(`gck${q}`, t, [[-52, 6], [-16, 46], [62, -58]], 2)} c={C.ink} w={38} k={tw(t, ca, 0.12)} wax={false} />
           <Cr d={wl(`gck${q}`, t, [[-52, 6], [-16, 46], [62, -58]], 2)} c={q ? C.lime : C.phos} w={22} k={tw(t, ca, 0.12)} wax={false} />
         </g>); })())}
-      {t >= chk[1] + 0.1 && sprd < 1 && <Tx x={890} y={yy(330)} s={70} c={C.hot} r={12 + jit('gx2', t, 1, 6)} sc={sp(chk[1] + 0.1, {damping: 8})} o={1 - sprd}>x2!</Tx>}
+      {t >= chk[1] + 0.1 && sprd < 1 && <Tx x={940} y={yy(304)} s={70} c={C.hot} r={12 + jit('gx2', t, 1, 6)} sc={sp(chk[1] + 0.1, {damping: 8})} o={1 - sprd}>x2!</Tx>}
       {/* magnifier, top to bottom */}
       {mag > 0 && <g transform={`translate(${f1(mx)} ${f1(my)}) rotate(${Math.sin(t * 5) * 4}) scale(${mag})`}>
         <path d="M58 -58 L132 -132" stroke={C.ink} strokeWidth={30} strokeLinecap="round" /><path d="M72 -72 L128 -128" stroke={C.hot} strokeWidth={15} strokeLinecap="round" />
@@ -654,12 +654,12 @@ const PageLetter: React.FC<{x: Ctx}> = ({x}) => {
 
 /* ================= lines i + j: the stove ================= */
 const stoveGeo = (pick: <T>(h: T, v: T) => T) => {
-  const sx = pick(170, 60), sy = pick(194, 304), bh = pick(310, 352);
+  const sx = pick(384, 60), sy = pick(194, 304), bh = pick(310, 352);
   return {
     sx, sy, bh, b1: [sx + 95, sy - 24] as Pt, b2: [sx + 265, sy - 24] as Pt,
-    sign: pick<Pt>([350, 84], [290, -128]), signS: pick(1, 1.18), note: pick<Pt>([800, 104], [735, 96]),
-    srv: pick<Pt>([664, 440], [520, 628]), oop: pick<Pt>([1140, 376], [748, 448]), oopS: pick(356, 360),
-    eyes: pick<Pt>([760, 52], [450, -134]), eyeS: pick(1, 1.28), top: pick(-40, -260), spread: pick(900, 520), bias: pick(0.3, 0.45),
+    sign: pick<Pt>([172, 150], [290, -128]), signS: pick(1, 1.18), note: pick<Pt>([900, 96], [735, 96]),
+    srv: pick<Pt>([866, 440], [520, 628]), oop: pick<Pt>([1186, 380], [748, 448]), oopS: pick(356, 360),
+    eyes: pick<Pt>([1010, 100], [450, -134]), eyeS: pick(0.84, 1.28), top: pick(-40, -260), spread: pick(900, 520), bias: pick(0.3, 0.45),
   };
 };
 const StoveBack: React.FC<{x: Ctx}> = ({x}) => {
@@ -676,8 +676,8 @@ const StoveBack: React.FC<{x: Ctx}> = ({x}) => {
   return (
     <g>
       {/* DO NOT TOUCH */}
-      <Cr d={wp('isa', t, pick<Pt[]>([[s.sign[0] - 150, s.sign[1] + 70], [s.sign[0] - 200, 150], [sx + 30, sy - 60]], [[s.sign[0] - 60, s.sign[1] + 84], [s.sign[0] - 130, 60], [sx + 150, sy - 76]]), 2)} c={C.err} w={9} k={tw(t, signAt + 0.1, 0.3)} />
-      {t >= signAt + 0.3 && <Cr d={wl('isb', t, pick<Pt[]>([[sx + 4, sy - 84], [sx + 30, sy - 58], [sx + 60, sy - 78]], [[sx + 122, sy - 100], [sx + 150, sy - 74], [sx + 180, sy - 96]]), 1.5)} c={C.err} w={9} k={tw(t, signAt + 0.38, 0.1)} wax={false} />}
+      <Cr d={wp('isa', t, pick<Pt[]>([[s.sign[0] - 40, s.sign[1] + 70], [s.sign[0] - 10, s.sign[1] + 190], [sx - 30, sy + 150]], [[s.sign[0] - 60, s.sign[1] + 84], [s.sign[0] - 130, 60], [sx + 150, sy - 76]]), 2)} c={C.err} w={9} k={tw(t, signAt + 0.1, 0.3)} />
+      {t >= signAt + 0.3 && <Cr d={wl('isb', t, pick<Pt[]>([[sx - 62, sy + 122], [sx - 30, sy + 150], [sx - 60, sy + 180]], [[sx + 122, sy - 100], [sx + 150, sy - 74], [sx + 180, sy - 96]]), 1.5)} c={C.err} w={9} k={tw(t, signAt + 0.38, 0.1)} wax={false} />}
       {sg > 0 && <g transform={`translate(${s.sign[0]} ${s.sign[1]}) rotate(${-4 + (1 - sg) * 20 + jit('isg', t, 0.6 + 7 * shake, 24)}) scale(${sg * s.signS * (1 + 0.04 * B.snare)})`}>
         <rect x={-158} y={-56} width={330} height={124} rx={8} fill={C.crayonInk} opacity={0.26} />
         <rect x={-165} y={-64} width={330} height={124} rx={8} fill={C.butter} stroke={C.ink} strokeWidth={8} />
@@ -809,20 +809,23 @@ const Box: React.FC<{g: Geom; w?: number; style?: React.CSSProperties; children:
 const D1 = [DoodleA, DoodleC, DoodleE], D2 = [DoodleB, DoodleD, DoodleF];
 const PageBody: React.FC<{p: number; x: Ctx; g: Geom; T: Timing; W: number; H: number}> = ({p, x, g, T, W, H}) => {
   const {t, B, V, u, pick, sp} = x;
-  const l1 = T.ln[2 * p], l2 = T.ln[2 * p + 1], m = moodAt(t, T.ln, V);
+  const l1 = T.ln[2 * p], l2 = T.ln[2 * p + 1];
+  // each page's sticker keeps its own expression while the page turns
+  const m = moodAt(Math.min(Math.max(t, p > 0 ? l1.start - 0.3 : -99), p < 4 ? T.ln[2 * p + 2].start - 0.37 : 1e6), T.ln, V);
   const bw = 1000 * g.S, bh = g.BH * g.S;
   const lineEnd2 = p < 4 ? T.land[p + 1] + 0.1 : T.sec.end + 1;
+  const lb = {...g.lyr, y: g.lyr.y - pick(0, [0, 0, 0, 1, 0][p]) * g.R};   // the letter page needs a fifth row in vertical
   const lyrics = (
     <>
-      <KidLine line={l1} t={t} end={l2.start - 0.03} u={u} size={g.size * (LSIZE[l1.id]?.[V ? 1 : 0] ?? 1)} pitch={g.R} box={g.lyr} kick={B.kick} />
-      <KidLine line={l2} t={t} end={lineEnd2} u={u} size={g.size * (LSIZE[l2.id]?.[V ? 1 : 0] ?? 1)} pitch={g.R} box={g.lyr} kick={B.kick} />
+      <KidLine line={l1} t={t} end={l2.start - 0.03} u={u} size={g.size * (LSIZE[l1.id]?.[V ? 1 : 0] ?? 1)} pitch={g.R} box={lb} kick={B.kick} />
+      <KidLine line={l2} t={t} end={lineEnd2} u={u} size={g.size * (LSIZE[l2.id]?.[V ? 1 : 0] ?? 1)} pitch={g.R} box={lb} kick={B.kick} />
     </>
   );
   // margin stickers: gold stars and hearts, pulsing on the beat
   const stickers = (
     <svg width={W} height={H} style={{position: 'absolute', overflow: 'visible'}}>
-      {pick<[number, number][]>([[132, 356], [128, 726]], [[54, 646], [52, 1276]]).map(([sx, sy], q) => {
-        const star = (q + p) % 2 === 0, sz = pick(84, 62) * u, s = 1 + 0.12 * (q ? B.snare : B.kick);
+      {pick<[number, number][]>([[132, 356], [128, 726]], [[54, 646], [52, 1276], [905, 1768], [742, 1836], [330, 1800]]).map(([sx, sy], q) => {
+        const star = (q + p) % 2 === 0, sz = pick(84, q > 1 ? [96, 70, 80][q - 2] : 62) * u, s = 1 + 0.12 * (q ? B.snare : B.kick);
         return <Pr key={q} x={sx * u} y={sy * u + Math.sin(t * 2 + q * 2 + p) * 5 * u} size={sz} s={s} r={(q ? 12 : -14) + jit(`ms${p}${q}`, t, 2, 4)}>{star ? <Star size={sz} sw={7} /> : <Heart size={sz} sw={8} color={p % 2 ? C.cyan : C.hot} />}</Pr>;
       })}
     </svg>
@@ -854,16 +857,16 @@ const PageBody: React.FC<{p: number; x: Ctx; g: Geom; T: Timing; W: number; H: n
     return (
       <>
         {stickers}
-        <Box g={g} style={{left: g.MB.x, top: g.MB.y, zIndex: 3}}><PageLetter x={x} /></Box>
+        <Box g={g} style={{left: g.MB.x, top: g.MB.y, zIndex: 3}}><PageLetter x={{...x, yy: (n) => (n * pick(512, 556)) / 556}} /></Box>
         {/* the envelope it came in */}
         <svg width={W} height={H} style={{position: 'absolute', overflow: 'visible', zIndex: 4}}>
           <g transform={`translate(${g.slot.x} ${g.slot.y + pick(34, 0) * u + Math.sin(t * 1.8) * 4 * u}) rotate(${-7 + jit('p3e', t, 0.6, 6)}) scale(${g.S * pick(1.25, 1.3) * envK})`}>
             <rect x={-112} y={-62} width={240} height={150} rx={8} fill={C.crayonInk} opacity={0.26} />
             <rect x={-120} y={-72} width={240} height={150} rx={8} fill="#fff" stroke={C.ink} strokeWidth={7} />
             <path d="M-120 -72 L0 6 L120 -72" fill={C.baby} stroke={C.ink} strokeWidth={7} strokeLinejoin="round" />
-            <Tx x={-100} y={38} s={30} a="start">to: the grown-ups</Tx><Tx x={-100} y={66} s={26} c={C.hot} a="start">from: Oopsie</Tx>
+            <Tx x={-102} y={36} s={30} a="start">to: grown-ups</Tx><Tx x={-102} y={64} s={27} c={C.hot} a="start">from: Oopsie</Tx>
             <Pr x={0} y={-10} size={50} s={1 + 0.14 * B.kick}><Heart size={50} /></Pr>
-            <Pr x={86} y={46} size={46} r={12}><Star size={46} sw={7} /></Pr>
+            <Pr x={90} y={50} size={40} r={12}><Star size={40} sw={7} /></Pr>
             <Washi x={-86} y={-74} w={110} h={30} r={-16} c={C.cyan} />
           </g>
         </svg>
@@ -885,7 +888,7 @@ const PageBody: React.FC<{p: number; x: Ctx; g: Geom; T: Timing; W: number; H: n
       <AbsoluteFill style={{zIndex: 3, opacity: smoke, background: `linear-gradient(180deg, rgba(18,8,31,.62) 0%, rgba(18,8,31,.4) ${pick(40, 34)}%, rgba(18,8,31,.12) ${pick(64, 56)}%, rgba(18,8,31,.05) 100%)`}} />
       <svg width={W} height={H} style={{...full, zIndex: 4}}><g transform={tf}><StoveFront x={x} /></g></svg>
       <Oop cx={g.MB.x + s.oop[0] * S5 + (caught ? jit('oj', t, 3 * u, 24) : 0)} cy={g.MB.y + s.oop[1] * S5 + Math.sin(t * 1.6) * 4 * u - Math.abs(Math.sin(Math.min(1, hat) * Math.PI)) * 20 * u} size={s.oopS * S5}
-        rot={Math.sin(t * 1.3) * 2.5 + (caught ? -4 : 0)} sq={caught ? 0.03 : 0} id="v2oop4" m={m} t={t} B={B} hat={hat} hatRot={-8 + Math.sin(t * 2) * 2 + smoke * 14} />
+        rot={Math.sin(t * 1.3) * 2.5 + (caught ? -4 : 0)} sq={caught ? 0.03 : 0} id="v2oop4" m={m} t={t} B={B} hat={hat} hatRot={-8 + Math.sin(t * 2) * 2 + smoke * 14} hatFly={pick(tw(t, ws(j, 8) - 0.3, 0.45, 0, 1, EASE.lin), 0)} />
       <svg width={W} height={H} style={{...full, zIndex: 7}}><g transform={tf}><GrownUps x={x} /></g></svg>
       {lyrics}
     </>

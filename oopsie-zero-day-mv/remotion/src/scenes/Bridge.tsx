@@ -39,10 +39,10 @@ type Ctx = {t: number; W: number; H: number; V: boolean; u: number; pick: <T>(h:
 /* ---------- sung lyric line: words fade and rise in softly on their timestamps ---------- */
 type SungProps = {
   line: Line; t: number; size: number; box: {x: number; y: number; w: number}; out: number; outDur?: number;
-  from?: number; to?: number; breaks?: number[]; mask?: (i: number) => boolean; delay?: number; rise?: number;
+  from?: number; to?: number; breaks?: number[]; delay?: number; rise?: number; outShift?: number;
   fill?: string; accent?: string; glow?: string; fam?: string; dim?: number; outline?: string; hitScale?: number; weight?: number;
 };
-const Sung: React.FC<SungProps> = ({line, t, size, box, out, outDur = 0.45, from = 0, to, breaks = [], mask, delay = 0, rise = 0.55,
+const Sung: React.FC<SungProps> = ({line, t, size, box, out, outDur = 0.45, from = 0, to, breaks = [], delay = 0, rise = 0.55, outShift = 0.22,
   fill = '#fff', accent = C.baby, glow = `rgba(${LAV},.45)`, fam = F.blob, dim = 1, outline, hitScale = 1.14, weight = 700}) => {
   const words = line.words.slice(from, to);
   if (!words.length || t < words[0].s + delay - 0.6 || t > out) return null;
@@ -51,7 +51,7 @@ const Sung: React.FC<SungProps> = ({line, t, size, box, out, outDur = 0.45, from
   words.forEach((w, i) => {
     const at = w.s - 0.08 + delay;
     const p = tw(t, at, rise, 0, 1, EASE.out);
-    const shown = t >= at && (!mask || mask(i));
+    const shown = t >= at;
     const breathe = Math.sin(t * 1.15 + i * 0.9) * size * 0.016;
     const look: React.CSSProperties = outline
       ? {color: 'transparent', WebkitTextStroke: `${Math.max(1.5, size * 0.022)}px ${outline}`}
@@ -65,7 +65,7 @@ const Sung: React.FC<SungProps> = ({line, t, size, box, out, outDur = 0.45, from
   });
   return (
     <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline',
-      columnGap: size * 0.3, rowGap: 0, opacity: exit * dim, transform: `translateY(${(1 - exit) * -size * 0.22}px)`, zIndex: 40}}>{kids}</div>
+      columnGap: size * 0.3, rowGap: 0, opacity: exit * dim, transform: `translateY(${(1 - exit) * -size * outShift}px)`, zIndex: 40}}>{kids}</div>
   );
 };
 
@@ -91,7 +91,7 @@ const Act404: React.FC<Ctx> = ({t, W, H, u, pick, B}) => {
   // tiny Oopsie wandering the baseline with a searchlight
   const tt = Math.min(t, tD), bar = B.spb * 4;
   const wander = Math.sin(((tt - sec.start) / (bar * 2.2)) * TAU - Math.PI / 2);
-  const squeeze = tw(t, tD - 0.06, 0.4, 0, 1, EASE.inOut), shut = tw(t, tD + 0.22, 0.14, 0, 1), turn = tw(t, tD + 0.2, 0.75, 0, 1, EASE.inOut);
+  const squeeze = tw(t, tD - 0.06, 0.3, 0, 1, EASE.inOut), shut = tw(t, tD + 0.04, 0.2, 0, 1), turn = tw(t, tD + 0.2, 0.75, 0, 1, EASE.inOut);
   const es = pick(200, 220) * u;
   const ox = cx + cell * 1.1 * wander + turn * cell * 0.22;
   const hop = t < tD ? -Math.abs(Math.sin(B.beat * Math.PI)) * 9 * u : 0;
@@ -131,7 +131,7 @@ const Act404: React.FC<Ctx> = ({t, W, H, u, pick, B}) => {
       <Spot x={cx + Math.sin(t * 0.3) * 30 * u} y={base - capH * 0.52} rx={W * pick(0.5, 0.62) * (1 - 0.25 * shy)} ry={capH * pick(1.0, 0.8) * (1 - 0.25 * shy)} a={0.17 * (1 - 0.45 * shy)} />
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
         <defs>
-          {[0, 1, 2].map((i) => <clipPath key={i} id={`bn-cell${i}`}><rect x={xs[i] - cell / 2} y={base - 0.875 * fs - sw * 2 - 80 * u} width={cell} height={0.875 * fs + sw * 4 + 80 * u} /></clipPath>)}
+          {[0, 1, 2].map((i) => <clipPath key={i} id={`bn-cell${i}`}><rect x={xs[i] - cell / 2} y={base - 0.875 * fs - sw * 2 - (40 * u) / sy} width={cell} height={0.875 * fs + sw * 4 + (40 * u) / sy} /></clipPath>)}
           <linearGradient id="bn-cone" gradientUnits="userSpaceOnUse" x1={ox} y1={oy} x2={cmx} y2={cmy}>
             <stop offset="0" stopColor={C.butter} stopOpacity={0.5} /><stop offset="0.55" stopColor={C.butter} stopOpacity={0.16} /><stop offset="1" stopColor={C.butter} stopOpacity={0} />
           </linearGradient>
@@ -157,7 +157,7 @@ const Act404: React.FC<Ctx> = ({t, W, H, u, pick, B}) => {
       <div style={pick<React.CSSProperties>(
         {position: 'absolute', left: W * 0.075, top: base - 6 * u, transformOrigin: '0 0', transform: 'rotate(-90deg)', whiteSpace: 'pre'},
         {position: 'absolute', left: 0, width: W, top: base - capH - 96 * u, textAlign: 'center', whiteSpace: 'pre'})}>
-        <span style={{...mono(pick(40, 44) * u, C.lav), letterSpacing: '0.14em', opacity: 0.72 + 0.2 * Math.sin(t * 2.1)}}>{label}</span>
+        <span style={{...mono(pick(40, 44) * u, C.lav), letterSpacing: '0.1em', opacity: 0.72 + 0.2 * Math.sin(t * 2.1)}}>{label}</span>
       </div>
       {/* Oopsie: eyes only */}
       <Iris id="br-search" />
@@ -229,7 +229,7 @@ const ActTaught: React.FC<Ctx> = ({t, W, H, u, pick}) => {
   const span = Math.max(0.4, know.s - 0.95 - t0 - 0.35); // every bit has left the rain by then
   const settle = tw(t, know.s - 0.4, 0.6, 0, 1, EASE.inOut);
   const watch = tw(t, b4.start - 0.1, 0.7, 0, 1, EASE.inOut); // both eyes turn up toward the key
-  const blinkK = 1 - 0.92 * bell(t, know.s + 0.42, 0.17);
+  const blinkK = 1 - 0.92 * bell(t, know.s + 0.3, 0.16);
   const colX = (c: number) => W * (0.035 + 0.93 * (c + 0.5) / NCOL);
   const streamVis = tw(t, t0, 0.4, 0, 1) * tw(t, know.s - 0.6, 1.0, 1, 0.12, EASE.inOut) * (1 - gone);
   const bitStyle = (x: number, y: number, rot: number, color: string, op: number, size: number): React.CSSProperties => ({position: 'absolute', left: 0, top: 0, ...mono(size, color), whiteSpace: 'pre', opacity: op,
@@ -273,7 +273,7 @@ const ActTaught: React.FC<Ctx> = ({t, W, H, u, pick}) => {
         const g = tw(t, know.s - 0.1, 0.5, 0, 1) * (1 - gone) * blinkK, s = (44 + 8 * Math.sin(t * 3 + eye)) * k;
         return <Sparkle key={eye} size={s} color="#fff" style={{position: 'absolute', left: gx + (eye * sep - 98) * k - s / 2, top: gy - 120 * k - s / 2, opacity: g * 0.95, transform: `rotate(${t * 20}deg)`}} />;
       })}
-      <Sung line={b3} t={t} size={pick(96, 110) * u} box={{x: W * 0.07, y: pick(0.705, 0.588) * H, w: W * 0.86}} out={b4.start + 0.2} outDur={0.32} breaks={pick([3], [2, 3])} accent={C.hot} glow={`rgba(${HOT},.4)`} />
+      <Sung line={b3} t={t} size={pick(96, 110) * u} box={{x: W * 0.07, y: pick(0.705, 0.588) * H, w: W * 0.86}} out={b4.start + 0.06} outDur={0.28} outShift={0.7} breaks={pick([3], [2, 3])} accent={C.hot} glow={`rgba(${HOT},.4)`} />
     </AbsoluteFill>
   );
 };
@@ -308,7 +308,7 @@ const ActKeys: React.FC<Ctx> = ({t, W, H, u, pick, B}) => {
   const len = lerp(-size * 1.1, lenF, lower) - lift(0) * (lenF + size * 1.3);
   const ang = (11 - 4 * landed) * Math.sin(barF * TAU);
   const many = tw(t, b5.start - 0.5, 1.4, 0, 1, EASE.inOut);
-  const lyrY = pick(0.715, 0.6) * H, lsize = pick(104, 116) * u, esize = pick(62, 76) * u;
+  const lyrY = pick(0.715, 0.6) * H, lsize = pick(104, 116) * u, esize = pick(62, 66) * u;
   const eY = lyrY + lsize * 1.16 * pick(1, 2) + 12 * u;
   const others = Array.from({length: NKEYS}).map((_, i) => {
     const r = (s: string) => rnd(`key${s}${i}`);
@@ -405,23 +405,27 @@ const ActSwitch: React.FC<Ctx & {tCut: number}> = ({t, W, H, u, pick, tCut}) => 
   const t0 = b6.start - 0.25;
   if (t < t0) return null;
   const dark = t >= tCut;
-  const ww = pick(420, 560) * u, wh = pick(560, 740) * u, wx = W / 2 - ww / 2, wy = pick(0.5 * H - wh / 2 + 12 * u, 0.455 * H - wh / 2);
-  const rw = pick(330, 450) * u;
-  const size = pick(100, 116) * u;
-  const topBox = {x: W * 0.07, y: wy - pick(150, 172) * u, w: W * 0.86}, botBox = {x: W * 0.07, y: wy + wh + pick(26, 34) * u, w: W * 0.86};
+  // 16:9: a big switch with the words stacked either side of it. 9:16: words above and below.
+  const ww = pick(540, 560) * u, wh = pick(720, 740) * u, wx = W / 2 - ww / 2, wy = pick(0.5 * H - wh / 2, 0.455 * H - wh / 2);
+  const rw = pick(440, 450) * u;
+  const size = pick(110, 104) * u, lh = size * 1.16;
+  const topBox = pick({x: W * 0.075, y: H * 0.5 - lh * 1.5, w: W * 0.28}, {x: W * 0.07, y: wy - 160 * u, w: W * 0.86});
+  const botBox = pick({x: W * 0.645, y: H * 0.5 - lh, w: W * 0.28}, {x: W * 0.07, y: wy + wh + 34 * u, w: W * 0.86});
+  const ghostBox = pick({...botBox, y: H * 0.5 - lh * 1.5}, botBox);
+  const each = (n: number) => pick(Array.from({length: n}, (_, i) => i), [] as number[]); // one word per line in 16:9
   if (!dark) {
     const vis = tw(t, t0, 0.55, 0, 1, EASE.inOut);
     const k = tw(t, off.s - 0.12, 0.085, 0, 1, EASE.inOut);
     const tense = tw(t, b6.words[iMid].s - 0.1, off.s - b6.words[iMid].s, 0, 1, EASE.inOut); // the light closes in on the switch
     return (
       <AbsoluteFill>
-        <Spot x={W / 2} y={wy + wh * 0.5} rx={W * pick(0.42, 0.75) * (1 - 0.3 * tense)} ry={H * pick(0.62, 0.42) * (1 - 0.25 * tense)} a={(0.2 + 0.08 * tense) * vis} />
+        <Spot x={W / 2} y={wy + wh * 0.5} rx={W * pick(0.55, 0.75) * (1 - 0.3 * tense)} ry={H * pick(0.62, 0.42) * (1 - 0.25 * tense)} a={(0.2 + 0.08 * tense) * vis} />
         <Win x={wx} y={wy + (1 - vis) * 26 * u + Math.sin(t * 1.3) * 4 * u} w={ww} h={wh} title="power.exe" u={u} tone="pink" rot={Math.sin(t * 0.8) * 0.7} opacity={vis}
           bodyStyle={{display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(180deg, ${C.w95light}, ${C.baby})`}}>
           <div style={{transform: `scale(${1 + 0.012 * Math.sin(t * 2.6)}) translateY(${k * 5 * u}px)`}}><Rocker w={rw} k={k} glow={0.75 + 0.25 * Math.sin(t * 5)} /></div>
         </Win>
-        <Sung line={b6} t={t} to={iMid} size={size} box={topBox} out={tCut + 1} />
-        <Sung line={b6} t={t} from={iMid} to={iOff} size={size} box={botBox} out={tCut + 1} />
+        <Sung line={b6} t={t} to={iMid} size={size} box={topBox} out={tCut + 1} breaks={each(iMid)} />
+        <Sung line={b6} t={t} from={iMid} to={iOff} size={size} box={botBox} out={tCut + 1} breaks={each(iOff - iMid)} />
       </AbsoluteFill>
     );
   }
@@ -438,7 +442,7 @@ const ActSwitch: React.FC<Ctx & {tCut: number}> = ({t, W, H, u, pick, tCut}) => 
           <Rocker w={rw} k={kg} ghost />
         </div>
       </div>
-      <Sung line={b6} t={t} from={iOff} size={size} box={botBox} out={on.s + 2} rise={0.1} outline={`rgba(${LAV},.6)`} hitScale={1.06} />
+      <Sung line={b6} t={t} from={iOff} size={size} box={ghostBox} out={on.s + 2} breaks={each(b6.words.length - iOff)} rise={0.1} outline={`rgba(${LAV},.6)`} hitScale={1.06} />
     </AbsoluteFill>
   );
 };
@@ -451,7 +455,7 @@ const ActStill: React.FC<Ctx> = ({t, W, H, u, pick}) => {
   if (t < t0) return null;
   const openP = tw(t, t0, 1.5, 0, 1, EASE.inOut);
   const hold = tw(t, here.s, sec.end - here.s, 0, 1, EASE.lin), surge = tw(t, sec.end - 0.3, 0.3, 0, 1, EASE.in);
-  const Fs = pick(1150, 1060) * u, cx = W / 2, cy = pick(0.43, 0.42) * H;
+  const Fs = pick(1150, 980) * u, cx = W / 2, cy = pick(0.43, 0.42) * H;
   const open = Math.max(0.04, openP) * (1 - 0.95 * bell(t, here.s + 1.15, 0.17));
   const glow = (0.3 + 0.45 * openP + 0.25 * hold + 0.06 * Math.sin(t * 2.3)) * tw(t, t0, 0.5, 0, 1);
   const sc = 1 + 0.045 * hold + 0.05 * surge;
@@ -467,7 +471,7 @@ const ActStill: React.FC<Ctx> = ({t, W, H, u, pick}) => {
       </div>
       {/* pink light creeping up the whites (a sibling, not a child, so multiply blends against the black stage) */}
       <div style={{position: 'absolute', left: cx - Fs / 2, top: cy - Fs * 0.2, width: Fs, height: Fs * 0.4, transform: `scale(${sc})`, transformOrigin: '50% 50%',
-        background: `linear-gradient(180deg, #fff 25%, ${C.baby} 64%, ${C.hot} 100%)`, mixBlendMode: 'multiply', opacity: (0.6 + 0.3 * hold) * tw(t, t0, 0.3, 0, 1)}} />
+        background: `linear-gradient(180deg, #fff 22%, ${C.baby} 58%, ${C.hot} 87%, #fff 100%)`, WebkitMaskImage: 'linear-gradient(90deg, transparent 2%, #000 14%, #000 86%, transparent 98%)', mixBlendMode: 'multiply', opacity: (0.6 + 0.3 * hold) * tw(t, t0, 0.3, 0, 1)}} />
       <Sung line={b7} t={t} size={pick(72, 86) * u} box={{x: W * 0.1, y: cy + Fs * pick(0.3, 0.31), w: W * 0.8}} out={sec.end + 1} fill="#fff" accent="#fff" glow={`rgba(${HOT},.8)`} hitScale={1.1} weight={500} rise={0.7} />
     </AbsoluteFill>
   );

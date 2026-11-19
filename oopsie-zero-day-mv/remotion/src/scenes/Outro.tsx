@@ -71,8 +71,8 @@ const Spinner: React.FC<{x: number; y: number; s: number; head: number; on: numb
 
 /* ---------- the huge word: letters landing one by one, torn into rows, losing pixels ---------- */
 type Glyph = {ch: string; at: number; x: number; dot?: boolean};
-type HugeProps = {S: Scr; t: number; id: string; glyphs: Glyph[]; deg: number; calm: number; dead: number; dim?: number; caret?: number; tearRate?: number};
-const Huge: React.FC<HugeProps> = ({S, t, id, glyphs, deg, calm, dead, dim = 1, caret, tearRate = 7}) => {
+type HugeProps = {S: Scr; t: number; id: string; glyphs: Glyph[]; deg: number; calm: number; dead: number; dim?: number; caret?: number; slots?: number; tearRate?: number};
+const Huge: React.FC<HugeProps> = ({S, t, id, glyphs, deg, calm, dead, dim = 1, caret, slots = 0, tearRate = 7}) => {
   const {W, H, u, adv, HF, sy, ph, base, x0, cells, pick} = S;
   const topY = base - 10.5 * ph, botY = base + 3.5 * ph, NS = pick(9, 11), sh = (botY - topY) / NS;
   const landed = glyphs.filter((g) => !g.dot && t >= g.at).length;
@@ -102,6 +102,7 @@ const Huge: React.FC<HugeProps> = ({S, t, id, glyphs, deg, calm, dead, dim = 1, 
           </g>
         );
       })}
+      {Array.from({length: slots}).map((_, i) => i > landed && <rect key={`slot${i}`} x={x0 + i * adv + adv * 0.08} y={base - (ph / sy) * 0.4} width={adv * 0.78} height={(ph / sy) * 0.4} fill={C.phosDim} opacity={0.75} />)}
       {caret !== undefined && Math.floor(t * 3.2) % 2 === 0 && <rect x={x0 + caret * adv + adv * 0.08} y={base - (ph / sy) * 1.1} width={adv * 0.78} height={(ph / sy) * 1.1} fill={C.hot} />}
     </g>
   );
@@ -210,7 +211,7 @@ const OutroScene: React.FC = () => {
           </>
         )}
         {/* o3 — S, o, r, r, y… each letter huge on its timestamp */}
-        <Huge S={S} t={t} id="out" glyphs={glyphs} deg={deg} calm={calm} dead={0.34 * Math.pow(deg, 1.4)} caret={landed > 0 && landed < nL ? landed : undefined} />
+        <Huge S={S} t={t} id="out" glyphs={glyphs} deg={deg} calm={calm} dead={0.34 * Math.pow(deg, 1.4)} caret={landed < nL ? landed : undefined} slots={nL} />
       </Tube>
       <Vignette strength={0.7} />
       <Grain t={t} opacity={0.18 + 0.1 * deg} />

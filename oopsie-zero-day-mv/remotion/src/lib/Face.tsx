@@ -41,7 +41,7 @@ const Eye: React.FC<{cx: number; id: string; p: Required<Pick<FaceProps, 'open' 
       <g clipPath={`url(#${id}-clip)`}>
         <ellipse rx={rx} ry={ry} fill="#fff" />
         <g transform={`translate(${p.lx * 14} ${p.ly * 14}) scale(${p.pupil})`}>
-          <ellipse rx={48} ry={58} fill={`url(#${id}-iris)`} />
+          <ellipse rx={48} ry={58} fill={`url(#${id.slice(0, -1)}-iris)`} />
           <ellipse rx={26} ry={34} cy={4} fill={C.night} />
           <ellipse cx={-18} cy={-26} rx={17} ry={21} fill="#fff" />
           <circle cx={20} cy={26} r={8} fill="#fff" opacity={0.9} />

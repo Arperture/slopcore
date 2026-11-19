@@ -11,7 +11,7 @@ import {PreChorus} from './scenes/PreChorus';
 import {Chorus} from './scenes/Chorus';
 import {Turn} from './scenes/Turn';
 import {Bridge} from './scenes/Bridge';
-import {Outro} from './scenes/Outro';
+import {Outro, Off} from './scenes/Outro';
 import {Coda} from './scenes/Coda';
 
 const scene = (id: SectionId): React.ReactNode => {
@@ -28,7 +28,7 @@ const scene = (id: SectionId): React.ReactNode => {
     case 'final': return <Chorus which={3} />;
     case 'outro': return <Outro />;
     case 'coda': return <Coda />;
-    case 'off': return <Outro />;
+    case 'off': return <Off />;
   }
 };
 
