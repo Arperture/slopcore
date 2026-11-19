@@ -1,0 +1,9 @@
+node_modules/
+renders/tmp/
+renders/sections/
+renders/qa/*.png
+renders/*.mp4
+input/*.wav
+*.part.*
+remotion/out/
+.DS_Store
