@@ -1,7 +1,7 @@
 node_modules/
 renders/tmp/
 renders/sections/
-renders/qa/*.png
+renders/qa/
 renders/*.mp4
 input/*.wav
 *.part.*

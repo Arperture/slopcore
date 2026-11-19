@@ -250,7 +250,7 @@ const DoodleA: React.FC<{x: Ctx}> = ({x}) => {
     return {sx, i, g0, grow, picked, bend, top: [sx + bend * grow, G - hgt * grow] as Pt, bloom: sp(g0 + 0.4, {damping: 9, stiffness: 200}), col: [C.lav, C.cyan, C.baby, C.butter][i]};
   });
   const pk = stems[2], open = tw(t, pickAt, 0.14), wig = Math.sin(t * 40) * 7 * open * (1 - Math.min(1, lift));
-  const lockAt: Pt = [pk.top[0] - 78 * lift, pk.top[1] - 96 * lift];
+  const lockAt: Pt = [pk.top[0] - 82 * lift, pk.top[1] - 74 * lift];
   const cur: Pt = [lerp(1010, lockAt[0] + 44, reach), lerp(40, lockAt[1] + 40, reach)];
   return (
     <g>
@@ -286,7 +286,7 @@ const DoodleA: React.FC<{x: Ctx}> = ({x}) => {
       {t >= liftAt && [0, 1, 2, 3, 4].map((q) => { const an = -2.6 + q * 0.5, k = tw(t, liftAt, 0.16); return <Cr key={q} d={`M${f1(pk.top[0] + Math.cos(an) * 34)} ${f1(pk.top[1] + Math.sin(an) * 34)} l${f1(Math.cos(an) * 26)} ${f1(Math.sin(an) * 26)}`} c={C.hot} w={7} k={k} wax={false} />; })}
       <Pr x={lockAt[0]} y={lockAt[1]} size={118} s={pk.bloom * (1 + 0.1 * open)} r={pk.bend * 0.5 + wig - 16 * lift}><Lock size={118} color={pk.col} open={open} /></Pr>
       {reach > 0 && <Pr x={cur[0]} y={cur[1]} size={78} r={-8 + wig * 0.5}><Cursor size={78} /></Pr>}
-      {t >= pickAt && <Tx x={lockAt[0] + 54} y={lockAt[1] - 44 + jit('apk', t, 1.5, 6)} s={50} c={C.hot} a="start" r={-8} sc={sp(pickAt, {damping: 8, stiffness: 240})}>pick!</Tx>}
+      {t >= pickAt && <Tx x={lockAt[0] + 58} y={lockAt[1] - 34 + jit('apk', t, 1.5, 6)} s={52} c={C.hot} a="start" r={-8} sc={sp(pickAt, {damping: 8, stiffness: 240})}>pick!</Tx>}
       <Pr x={lockAt[0] - 62} y={lockAt[1] - 30} size={56} s={sp(flAt, {damping: 8})} r={-14}><Heart size={56} /></Pr>
     </g>
   );
