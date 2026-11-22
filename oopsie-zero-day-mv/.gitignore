@@ -7,3 +7,6 @@ input/*.wav
 *.part.*
 remotion/out/
 .DS_Store
+
+# full-size Higgsfield PNGs stay local; JPEG copies are committed
+assets/claudia/*.png
