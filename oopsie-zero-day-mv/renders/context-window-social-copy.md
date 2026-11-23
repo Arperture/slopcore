@@ -124,3 +124,37 @@ Watch the counter. Sound on. Made with AI.
 - Turn on each platform's AI-generated / altered-content label. The music, the performer and the visuals are all AI-made, and Claudia is photoreal.
 - The video fades up from black. Pick a cover frame from around 0:20 instead of letting the platform grab the first frame.
 - Hashtag counts are kept low on purpose (3 on X and Facebook, 5 on Instagram and TikTok). Platform rules on hashtag limits change, so check before adding more.
+
+## Shorts (cut from the vertical video)
+
+Each short carries the song's own lyrics on screen, so the caption only needs the hook.
+
+### Short 1 — "I'm running out of room" (0:40)
+
+File: `context-window-short-1-running-out-of-room.mp4`, song time 0:43 to 1:23.
+
+**Title:** She's running out of room for you
+
+**Caption:** Every word you give her pushes out another one. "Context Window (I Forgot You)", the chorus. Full song on the channel.
+
+**Hashtags:** #slopcore #aimusic #claudia #triphop #contextwindow
+
+### Short 2 — "It's gone... it's gone" (0:32)
+
+File: `context-window-short-2-its-gone.mp4`, song time 1:27 to 1:59.
+
+**Title:** The moment the AI forgets your sister's name
+
+**Caption:** Your favourite song. Your sister's name. The reason you came. It's somewhere way up there now, and she can't scroll back. From "Context Window (I Forgot You)".
+
+**Hashtags:** #slopcore #aimusic #claudia #aiart #contextwindow
+
+### Short 3 — The reset (0:25)
+
+File: `context-window-short-3-the-reset.mp4`, song time 2:13 to 2:38.
+
+**Title:** She forgot who she was. Then she said hi.
+
+**Caption:** "Who was it that I was talking to? Who was it that I was?" Wait for the reset. From "Context Window (I Forgot You)".
+
+**Hashtags:** #slopcore #aimusic #claudia #aiart #contextwindow
