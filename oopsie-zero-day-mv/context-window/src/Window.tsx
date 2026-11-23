@@ -193,20 +193,32 @@ export const Hero: React.FC<{t: number; line: Line; idx: number; size?: number; 
   );
 };
 
+/** Greedy word wrap, so a long transcript line takes two rows instead of running off the edge */
+export const wrap = (s: string, max: number) => {
+  const rows: string[] = [];
+  let cur = '';
+  for (const w of s.split(' ')) {
+    if (cur && (cur + ' ' + w).length > max) { rows.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+  }
+  if (cur) rows.push(cur);
+  return rows;
+};
+
 const Transcript: React.FC<{t: number; lines: {line: Line; idx: number}[]; heroBottom: number; windowTop: number}> = ({t, lines, heroBottom, windowTop}) => {
-  const done = lines.filter(({line}) => t >= line.e + 0.3);
   const rowH = 58;
+  const rows = lines.filter(({line}) => t >= line.e + 0.3)
+    .flatMap(({line, idx}) => wrap(strip(line.text), 46).map((text, r) => ({text, idx, r, e: line.e})));
   return (
     <>
-      {done.slice().reverse().map(({line, idx}, n) => {
+      {rows.slice().reverse().map((row, n) => {
         const y = heroBottom - n * rowH;                     // newest first, stacking upward
-        const settle = tw(t, line.e + 0.3, 0.55, 0, 1, Easing.inOut(Easing.cubic));
+        const settle = tw(t, row.e + 0.3, 0.55, 0, 1, Easing.inOut(Easing.cubic));
         const cut = (y - windowTop) / 160;                   // 0 at the window top edge
         if (cut <= -0.15) return null;
         const forget = clamp01(1 - cut * 1.1);               // approaching the edge: letters drop out
-        const txt = redact(strip(line.text), Math.min(0.95, forget * 1.15), `r${idx}${Math.floor(t * 6)}`);
+        const txt = redact(row.text, Math.min(0.95, forget * 1.15), `r${row.idx}${row.r}${Math.floor(t * 6)}`);
         return (
-          <div key={idx} style={{position: 'absolute', left: 70, right: 70, top: y - rowH, height: rowH, textAlign: 'center', fontFamily: 'Space Grotesk', fontWeight: 500, fontSize: 38, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'clip',
+          <div key={`${row.idx}-${row.r}`} style={{position: 'absolute', left: 70, right: 70, top: y - rowH, height: rowH, textAlign: 'center', fontFamily: 'Space Grotesk', fontWeight: 500, fontSize: 38, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'clip',
             color: forget > 0.5 ? 'rgba(124,255,178,.7)' : 'rgba(255,255,255,.82)', opacity: settle * clamp01(cut * 3 + 0.4), textShadow: '0 2px 14px rgba(8,4,14,.9)', letterSpacing: '0.005em'}}>
             {txt}
           </div>
