@@ -2,13 +2,14 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import './fonts';
-import {INK, CLAY, Grain} from './Window';
+import {INK, CLAY, PHOS, Grain} from './Window';
 
-const Meter: React.FC<{w: number; size: number}> = ({w, size}) => (
+const Meter: React.FC<{w: number; size: number; pct?: number; col?: string; note?: string}> = ({w, size, pct = 2, col = CLAY, note}) => (
   <div style={{width: w}}>
-    <div style={{display: 'inline-block', fontFamily: 'VT323', fontSize: size, lineHeight: 1, color: CLAY, background: 'rgba(8,4,14,.82)', border: `${Math.round(size / 13)}px solid ${CLAY}`, borderRadius: size / 4, padding: `${size / 9}px ${size / 2.6}px`, textShadow: `0 0 16px ${CLAY}`, whiteSpace: 'nowrap'}}>context: 2%</div>
+    <div style={{display: 'inline-block', fontFamily: 'VT323', fontSize: size, lineHeight: 1, color: col, background: 'rgba(8,4,14,.82)', border: `${Math.round(size / 13)}px solid ${col}`, borderRadius: size / 4, padding: `${size / 9}px ${size / 2.6}px`, textShadow: `0 0 16px ${col}`, whiteSpace: 'nowrap'}}>context: {pct}%</div>
+    {note && <span style={{fontFamily: 'VT323', fontSize: size * 0.62, color: 'rgba(255,255,255,.7)', marginLeft: size * 0.3, textShadow: '0 2px 12px rgba(8,4,14,.9)'}}>{note}</span>}
     <div style={{display: 'flex', gap: size / 8, marginTop: size / 3}}>
-      {Array.from({length: 16}).map((_, i) => <div key={i} style={{flex: 1, height: size / 3.2, borderRadius: 4, background: i === 0 ? CLAY : 'rgba(255,255,255,.2)', boxShadow: i === 0 ? `0 0 14px ${CLAY}` : 'none'}} />)}
+      {Array.from({length: 16}).map((_, i) => <div key={i} style={{flex: 1, height: size / 3.2, borderRadius: 4, background: i < Math.max(1, Math.round(pct / 100 * 16)) ? col : 'rgba(255,255,255,.2)', boxShadow: i < Math.max(1, Math.round(pct / 100 * 16)) ? `0 0 14px ${col}` : 'none'}} />)}
     </div>
   </div>
 );
@@ -27,10 +28,10 @@ const Dissolve: React.FC<{size: number}> = ({size}) => {
   );
 };
 
-const Words: React.FC<{size: number}> = ({size}) => (
+const Words: React.FC<{size: number; a?: string; b?: string; dissolve?: boolean}> = ({size, a = 'I FORGOT', b = 'YOU', dissolve = true}) => (
   <div style={{fontFamily: 'Anton', fontSize: size, lineHeight: 0.98, color: '#fff', letterSpacing: '0.005em', textShadow: '0 6px 40px rgba(8,4,14,.95), 0 0 3px rgba(8,4,14,.9)', whiteSpace: 'nowrap'}}>
-    <div>I FORGOT</div>
-    <div><span style={{color: CLAY, position: 'relative', display: 'inline-block'}}>YOU<Dissolve size={size} /></span></div>
+    <div>{a}</div>
+    <div><span style={{color: CLAY, position: 'relative', display: 'inline-block'}}>{b}{dissolve && <Dissolve size={size} />}</span></div>
   </div>
 );
 
@@ -52,6 +53,18 @@ export const ThumbTall: React.FC = () => (
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,7,16,.5) 0%, rgba(11,7,16,0) 22%, rgba(11,7,16,0) 50%, rgba(11,7,16,.86) 68%, #0B0710 88%)'}} />
     <div style={{position: 'absolute', left: 90, top: 250}}><Meter w={900} size={78} /></div>
     <div style={{position: 'absolute', left: 88, top: 1110}}><Words size={262} /></div>
+    <Grain t={3} amt={0.14} />
+  </AbsoluteFill>
+);
+
+/** Cover for one of the Shorts: full-frame face, counter at the top, two words low in the frame */
+export type ShortThumbProps = {img: string; a: string; b: string; size: number; pct: number; warm: boolean; dissolve: boolean; note?: string; left: number; top: number; width: number};
+export const ShortThumb: React.FC<ShortThumbProps> = ({img, a, b, size, pct, warm, dissolve, note, left, top, width}) => (
+  <AbsoluteFill style={{background: INK}}>
+    <Img src={staticFile(img)} style={{position: 'absolute', left, top, width}} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,7,16,.5) 0%, rgba(11,7,16,0) 22%, rgba(11,7,16,0) 50%, rgba(11,7,16,.86) 68%, #0B0710 88%)'}} />
+    <div style={{position: 'absolute', left: 90, top: 250}}><Meter w={900} size={78} pct={pct} col={warm ? CLAY : PHOS} note={note} /></div>
+    <div style={{position: 'absolute', left: 88, bottom: 300}}><Words size={size} a={a} b={b} dissolve={dissolve} /></div>
     <Grain t={3} amt={0.14} />
   </AbsoluteFill>
 );
