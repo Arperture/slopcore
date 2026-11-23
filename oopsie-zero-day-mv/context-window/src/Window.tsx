@@ -21,7 +21,7 @@ const meterAt = (t: number) => {
 
 // ---- fidelity stage: which still fills the gaps between lip-sync clips ----
 const stillAt = (t: number): {src: string; filter: string} => {
-  if (t < 83) return {src: 'img/s2.jpg', filter: 'none'};
+  if (t < 83) return {src: 'img/s6.jpg', filter: 'none'};   // eyes closed between phrases
   if (t < 116) return {src: 'img/s3.jpg', filter: 'saturate(.8)'};
   if (t < 132.3) return {src: 'img/s4_flat.jpg', filter: 'none'};
   if (t < 146.4) return {src: 'img/s4_outline.jpg', filter: 'none'};
@@ -171,7 +171,7 @@ const Lyrics: React.FC<{t: number}> = ({t}) => {
   const all = LINES.map((line, idx) => ({line, idx}));
   const current = all.filter(({line}) => t >= line.s - 0.3 && t < line.e + 0.85);
   const m = meterAt(t);
-  const windowTop = 1010 + (1 - m / 100) * 300;               // the window shrinks as the context fills
+  const windowTop = 920 + (1 - m / 100) * 240;               // the window shrinks as the context fills
   const heroBottom = 1590;
   const reset = t >= 146.4;
   const lines = reset ? all.filter(({idx}) => idx >= 24) : all.filter(({idx}) => idx < 24);
@@ -183,7 +183,7 @@ const Lyrics: React.FC<{t: number}> = ({t}) => {
       {/* the shrinking window: hairline + label */}
       <div style={{position: 'absolute', left: 60, right: 60, top: windowTop - 26, height: 2, background: 'rgba(124,255,178,.5)', boxShadow: '0 0 12px rgba(124,255,178,.7)', opacity: t > 17 && !reset ? 1 : 0}} />
       <div style={{position: 'absolute', left: 60, top: windowTop - 58, fontFamily: 'VT323', fontSize: 28, color: 'rgba(124,255,178,.8)', opacity: t > 17 && !reset ? 1 : 0}}>▲ forgotten</div>
-      <Transcript t={t} lines={lines} heroBottom={1332} windowTop={windowTop} />
+      <Transcript t={t} lines={lines} heroBottom={1226} windowTop={windowTop} />
       {cur && t >= cur.line.s - 0.3 && (
         <div style={{position: 'absolute', left: 50, right: 50, bottom: 1920 - heroBottom, display: 'flex', justifyContent: 'center'}}>
           <Hero t={t} line={cur.line} idx={cur.idx} />
