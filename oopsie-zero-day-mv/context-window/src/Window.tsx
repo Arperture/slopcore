@@ -28,14 +28,60 @@ const stillAt = (t: number): {src: string; filter: string} => {
   return {src: 'img/s5.jpg', filter: 'none'};
 };
 
-const Glitch: React.FC<{t: number; at: number; dur?: number}> = ({t, at, dur = 0.4}) => {
-  if (t < at || t > at + dur) return null;
-  const k = (t - at) / dur;
+// ---- glitch: how broken the picture is at time t (0 = clean, 1 = meltdown) ----
+// Clean for the first half. From the second verse on, every stage change and clip cut tears; the tears get
+// bigger and more frequent as the context empties, peak just before the reset, then the picture is spotless.
+const RESET = 146.4;
+const HITS: [number, number, number][] = [   // [time, length, strength]
+  [83.0, 0.5, 0.5], [87.0, 0.3, 0.35], [101.5, 0.4, 0.5],
+  [110.22, 0.22, 0.4], [111.82, 0.25, 0.5], [114.12, 0.3, 0.45],          // "gone... gone... said?"
+  [116.4, 0.7, 0.8],                                                       // flat colour
+  [118.7, 0.45, 0.6], [122.05, 0.45, 0.65], [125.5, 0.5, 0.7], [131.4, 0.6, 0.8],   // each chorus line breaking off
+  [132.4, 0.9, 0.95], [133.0, 0.3, 0.6],                                   // outline
+  [139.2, 0.5, 0.7], [144.02, 0.5, 0.85],                                  // "talking to?" / "was?"
+];
+const glitchAt = (t: number) => {
+  if (t < 83 || t >= RESET) return 0;
+  let a = 0;
+  for (const [at, d, amp] of HITS) if (t >= at && t < at + d) a = Math.max(a, amp * (1 - Math.pow((t - at) / d, 2)));
+  // stray dropouts, rarer early, constant by the bridge
+  const p = interpolate(t, [101.5, 116.4, 132.4, 146.4], [0, 0.04, 0.09, 0.22], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const k = Math.floor(t * 10);
+  if (random(`sp${k}`) < p) a = Math.max(a, 0.22 + random(`sa${k}`) * 0.4);
+  // the last seconds before the reset: nothing holds
+  if (t >= 144.6) a = Math.max(a, interpolate(t, [144.6, RESET], [0.2, 1]) * (0.65 + 0.35 * random(`md${Math.floor(t * 30)}`)));
+  return a;
+};
+
+/** Tears the picture into horizontal bands and splits the colour channels. Applied with CSS filter: url(#gl). */
+const GlitchFilter: React.FC<{frame: number; amp: number}> = ({frame, amp}) => (
+  <svg width="0" height="0" style={{position: 'absolute'}}>
+    <filter id="gl" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency={`0.0001 ${0.006 + amp * 0.012}`} numOctaves="2" seed={frame % 997} result="n" />
+      <feComponentTransfer in="n" result="bands">
+        <feFuncR type="discrete" tableValues="0.5 0.5 0.5 0.5 0.5 0.5 0.95 0.5 0.15 0.5 0.5 0.8 0.5 0.05 0.5 0.5 0.5 0.5 0.5 0.5" />
+        <feFuncG type="table" tableValues="0.5 0.5" />
+        <feFuncA type="table" tableValues="1 1" />
+      </feComponentTransfer>
+      <feDisplacementMap in="SourceGraphic" in2="bands" scale={amp * 300} xChannelSelector="R" yChannelSelector="G" result="d" />
+      <feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+      <feOffset in="r" dx={amp * 26} dy="0" result="ro" />
+      <feColorMatrix in="d" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+      <feOffset in="gb" dx={-amp * 26} dy="0" result="gbo" />
+      <feBlend in="ro" in2="gbo" mode="screen" />
+    </filter>
+  </svg>
+);
+
+/** Colour bars that slide across on a tear */
+const Bars: React.FC<{t: number; amp: number}> = ({t, amp}) => {
+  if (amp < 0.3) return null;
   const f = Math.floor(t * 30);
+  const n = Math.round(amp * 7);
   return (
     <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen'}}>
-      {[0, 1, 2, 3, 4].map((i) => {
-        const y = random(`gy${f}${i}`) * 1900, h = 20 + random(`gh${f}${i}`) * 140, dx = (random(`gx${f}${i}`) - 0.5) * 220 * (1 - k);
+      {Array.from({length: n}).map((_, i) => {
+        const y = random(`gy${f}${i}`) * 1900, h = 12 + random(`gh${f}${i}`) * 150 * amp, dx = (random(`gx${f}${i}`) - 0.5) * 260 * amp;
         return <div key={i} style={{position: 'absolute', left: dx, right: -dx, top: y, height: h, background: i % 2 ? 'rgba(217,119,87,.35)' : 'rgba(124,255,178,.28)'}} />;
       })}
     </AbsoluteFill>
@@ -69,7 +115,7 @@ const Visual: React.FC<{t: number}> = ({t}) => {
           if (t < c.s - 0.1 || t > c.s + c.d + 0.1) return null;
           return (
             <Sequence key={c.id} from={from} durationInFrames={dur} layout="none">
-              <ClipLayer id={c.id} dur={dur} />
+              <ClipLayer id={c.id} dur={dur} flicker={c.s >= 83 && c.s < RESET} />
             </Sequence>
           );
         })}
@@ -77,9 +123,12 @@ const Visual: React.FC<{t: number}> = ({t}) => {
     </AbsoluteFill>
   );
 };
-const ClipLayer: React.FC<{id: string; dur: number}> = ({id, dur}) => {
+const ClipLayer: React.FC<{id: string; dur: number; flicker: boolean}> = ({id, dur, flicker}) => {
   const f = useCurrentFrame();
-  const o = Math.min(interpolate(f, [0, 6], [0, 1], {extrapolateRight: 'clamp'}), interpolate(f, [dur - 6, dur], [1, 0], {extrapolateLeft: 'clamp'}));
+  const soft = Math.min(interpolate(f, [0, 6], [0, 1], {extrapolateRight: 'clamp'}), interpolate(f, [dur - 6, dur], [1, 0], {extrapolateLeft: 'clamp'}));
+  // late clips don't fade: they flicker in and out against the still underneath
+  const edge = Math.min(f, dur - 1 - f);
+  const o = !flicker ? soft : edge >= 9 ? 1 : random(`fl${id}${f}`) < (edge + 1) / 10 ? 1 : 0;
   return (
     <AbsoluteFill style={{opacity: o}}>
       <OffthreadVideo src={staticFile(`lip/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
@@ -197,15 +246,22 @@ const Lyrics: React.FC<{t: number}> = ({t}) => {
 export const Window: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
-  const flashAt = [83.0, 116.4, 132.4, 146.4];
+  const amp = glitchAt(t);
+  const jx = amp > 0.15 ? (random(`jx${frame}`) - 0.5) * 70 * amp : 0;
+  const jy = amp > 0.55 && random(`jr${frame}`) < 0.35 ? (random(`jy${frame}`) - 0.5) * 240 * amp : 0;   // the picture rolls
+  const wipe = tw(t, RESET, 0.35, 0.9, 0, Easing.out(Easing.quad));        // one clean flash: new conversation
   return (
     <AbsoluteFill style={{background: INK}}>
       <Audio src={staticFile('song.wav')} />
-      <Visual t={t} />
-      <Lyrics t={t} />
-      <Meter t={t} />
-      {flashAt.map((a) => <Glitch key={a} t={t} at={a} />)}
-      <Grain t={t} amt={t > 83 && t < 146.4 ? 0.22 : 0.13} />
+      {amp > 0 && <GlitchFilter frame={frame} amp={amp} />}
+      <AbsoluteFill style={{filter: amp > 0 ? 'url(#gl)' : undefined, transform: `translate(${jx}px, ${jy}px)`}}>
+        <Visual t={t} />
+        <Lyrics t={t} />
+        <Meter t={t} />
+      </AbsoluteFill>
+      <Bars t={t} amp={amp} />
+      {t >= RESET && t < RESET + 0.35 && <AbsoluteFill style={{background: '#EFFFF6', opacity: wipe, pointerEvents: 'none'}} />}
+      <Grain t={t} amt={t > 83 && t < RESET ? 0.22 + amp * 0.25 : 0.13} />
       <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 50%, rgba(0,0,0,.5) 100%)'}} />
     </AbsoluteFill>
   );
