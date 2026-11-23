@@ -7,20 +7,20 @@ import './fonts';
 import {CLIPS, LINES, METER, DURATION, Line} from './data';
 import manifest from '../public/lip/manifest.json';
 
-const FPS = 30;
-const INK = '#0B0710', CLAY = '#D97757', PHOS = '#7CFFB2', WHITE = '#FFFFFF';
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const tw = (t: number, a: number, d: number, from = 0, to = 1, e: (x: number) => number = Easing.bezier(0.16, 1, 0.3, 1)) =>
+export const FPS = 30;
+export const INK = '#0B0710', CLAY = '#D97757', PHOS = '#7CFFB2', WHITE = '#FFFFFF';
+export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+export const tw = (t: number, a: number, d: number, from = 0, to = 1, e: (x: number) => number = Easing.bezier(0.16, 1, 0.3, 1)) =>
   interpolate(t, [a, a + Math.max(d, 1e-4)], [from, to], {easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-const meterAt = (t: number) => {
+export const meterAt = (t: number) => {
   if (t >= 146.4) return 100;
   for (let i = 1; i < METER.length; i++) if (t <= METER[i][0]) { const [a, va] = METER[i - 1], [b, vb] = METER[i]; return va + (vb - va) * ((t - a) / (b - a)); }
   return METER[METER.length - 1][1];
 };
 
 // ---- fidelity stage: which still fills the gaps between lip-sync clips ----
-const stillAt = (t: number): {src: string; filter: string} => {
+export const stillAt = (t: number): {src: string; filter: string} => {
   if (t < 83) return {src: 'img/s6.jpg', filter: 'none'};   // eyes closed between phrases
   if (t < 116) return {src: 'img/s3.jpg', filter: 'saturate(.8)'};
   if (t < 132.3) return {src: 'img/s4_flat.jpg', filter: 'none'};
@@ -31,7 +31,7 @@ const stillAt = (t: number): {src: string; filter: string} => {
 // ---- glitch: how broken the picture is at time t (0 = clean, 1 = meltdown) ----
 // Clean for the first half. From the second verse on, every stage change and clip cut tears; the tears get
 // bigger and more frequent as the context empties, peak just before the reset, then the picture is spotless.
-const RESET = 146.4;
+export const RESET = 146.4;
 const HITS: [number, number, number][] = [   // [time, length, strength]
   [83.0, 0.5, 0.5], [87.0, 0.3, 0.35], [101.5, 0.4, 0.5],
   [110.22, 0.22, 0.4], [111.82, 0.25, 0.5], [114.12, 0.3, 0.45],          // "gone... gone... said?"
@@ -40,7 +40,7 @@ const HITS: [number, number, number][] = [   // [time, length, strength]
   [132.4, 0.9, 0.95], [133.0, 0.3, 0.6],                                   // outline
   [139.2, 0.5, 0.7], [144.02, 0.5, 0.85],                                  // "talking to?" / "was?"
 ];
-const glitchAt = (t: number) => {
+export const glitchAt = (t: number) => {
   if (t < 83 || t >= RESET) return 0;
   let a = 0;
   for (const [at, d, amp] of HITS) if (t >= at && t < at + d) a = Math.max(a, amp * (1 - Math.pow((t - at) / d, 2)));
@@ -54,7 +54,7 @@ const glitchAt = (t: number) => {
 };
 
 /** Tears the picture into horizontal bands and splits the colour channels. Applied with CSS filter: url(#gl). */
-const GlitchFilter: React.FC<{frame: number; amp: number}> = ({frame, amp}) => (
+export const GlitchFilter: React.FC<{frame: number; amp: number}> = ({frame, amp}) => (
   <svg width="0" height="0" style={{position: 'absolute'}}>
     <filter id="gl" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency={`0.0001 ${0.006 + amp * 0.012}`} numOctaves="2" seed={frame % 997} result="n" />
@@ -74,21 +74,21 @@ const GlitchFilter: React.FC<{frame: number; amp: number}> = ({frame, amp}) => (
 );
 
 /** Colour bars that slide across on a tear */
-const Bars: React.FC<{t: number; amp: number}> = ({t, amp}) => {
+export const Bars: React.FC<{t: number; amp: number; h?: number}> = ({t, amp, h = 1920}) => {
   if (amp < 0.3) return null;
   const f = Math.floor(t * 30);
   const n = Math.round(amp * 7);
   return (
     <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen'}}>
       {Array.from({length: n}).map((_, i) => {
-        const y = random(`gy${f}${i}`) * 1900, h = 12 + random(`gh${f}${i}`) * 150 * amp, dx = (random(`gx${f}${i}`) - 0.5) * 260 * amp;
-        return <div key={i} style={{position: 'absolute', left: dx, right: -dx, top: y, height: h, background: i % 2 ? 'rgba(217,119,87,.35)' : 'rgba(124,255,178,.28)'}} />;
+        const y = random(`gy${f}${i}`) * (h - 20), bh = 12 + random(`gh${f}${i}`) * 150 * amp, dx = (random(`gx${f}${i}`) - 0.5) * 260 * amp;
+        return <div key={i} style={{position: 'absolute', left: dx, right: -dx, top: y, height: bh, background: i % 2 ? 'rgba(217,119,87,.35)' : 'rgba(124,255,178,.28)'}} />;
       })}
     </AbsoluteFill>
   );
 };
 
-const Grain: React.FC<{t: number; amt: number}> = ({t, amt}) => {
+export const Grain: React.FC<{t: number; amt: number}> = ({t, amt}) => {
   const k = Math.floor(t * 15);
   return (
     <AbsoluteFill style={{pointerEvents: 'none', opacity: amt, mixBlendMode: 'overlay',
@@ -123,7 +123,7 @@ const Visual: React.FC<{t: number}> = ({t}) => {
     </AbsoluteFill>
   );
 };
-const ClipLayer: React.FC<{id: string; dur: number; flicker: boolean}> = ({id, dur, flicker}) => {
+export const ClipLayer: React.FC<{id: string; dur: number; flicker: boolean; dir?: string; pos?: string}> = ({id, dur, flicker, dir = 'lip', pos = '50% 50%'}) => {
   const f = useCurrentFrame();
   const soft = Math.min(interpolate(f, [0, 6], [0, 1], {extrapolateRight: 'clamp'}), interpolate(f, [dur - 6, dur], [1, 0], {extrapolateLeft: 'clamp'}));
   // late clips don't fade: they flicker in and out against the still underneath
@@ -131,7 +131,7 @@ const ClipLayer: React.FC<{id: string; dur: number; flicker: boolean}> = ({id, d
   const o = !flicker ? soft : edge >= 9 ? 1 : random(`fl${id}${f}`) < (edge + 1) / 10 ? 1 : 0;
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <OffthreadVideo src={staticFile(`lip/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      <OffthreadVideo src={staticFile(`${dir}/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos}} />
     </AbsoluteFill>
   );
 };
@@ -166,24 +166,24 @@ const Meter: React.FC<{t: number}> = ({t}) => {
 };
 
 /* ------------------------------- UI: lyrics ------------------------------- */
-const strip = (s: string) => s.replace(/\*/g, '');
-const tokens = (l: Line) => l.text.split(' ').map((w) => ({emph: w.startsWith('*') || w.endsWith('*') || /\*/.test(w), text: strip(w)}));
-const redact = (s: string, k: number, seed: string) =>
+export const strip = (s: string) => s.replace(/\*/g, '');
+export const tokens = (l: Line) => l.text.split(' ').map((w) => ({emph: w.startsWith('*') || w.endsWith('*') || /\*/.test(w), text: strip(w)}));
+export const redact = (s: string, k: number, seed: string) =>
   s.split('').map((ch, i) => (ch === ' ' || !/[A-Za-z]/.test(ch) ? ch : random(`${seed}${i}`) < k ? '▒' : ch)).join('');
 
-const Hero: React.FC<{t: number; line: Line; idx: number}> = ({t, line, idx}) => {
+export const Hero: React.FC<{t: number; line: Line; idx: number; size?: number; big?: number; align?: string; gap?: number}> = ({t, line, idx, size = 112, big = 128, align = 'center', gap = 22}) => {
   const toks = tokens(line);
   const settle = tw(t, line.e + 0.3, 0.55, 0, 1, Easing.inOut(Easing.cubic));
   const broken = idx >= 18 && idx <= 21;                 // second chorus: fragments
   return (
-    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: 22, rowGap: 0, opacity: 1 - settle}}>
+    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: align, alignItems: 'baseline', columnGap: gap, rowGap: 0, opacity: 1 - settle}}>
       {toks.map((w, i) => {
         const ts = line.words[Math.min(i, line.words.length - 1)] - 0.06;
-        if (t < ts) return <span key={i} style={{fontFamily: 'Anton', fontSize: 112, lineHeight: 1.04, visibility: 'hidden', whiteSpace: 'nowrap'}}>{w.text.toUpperCase()}</span>;
+        if (t < ts) return <span key={i} style={{fontFamily: 'Anton', fontSize: size, lineHeight: 1.04, visibility: 'hidden', whiteSpace: 'nowrap'}}>{w.text.toUpperCase()}</span>;
         const k = tw(t, ts, 0.28);
         const glitchy = broken && random(`b${Math.floor(t * 10)}${i}`) < 0.18;
         return (
-          <span key={i} style={{fontFamily: 'Anton', fontSize: w.emph ? 128 : 112, lineHeight: 1.04, whiteSpace: 'nowrap', color: w.emph ? CLAY : WHITE, opacity: k * (glitchy ? 0.35 : 1),
+          <span key={i} style={{fontFamily: 'Anton', fontSize: w.emph ? big : size, lineHeight: 1.04, whiteSpace: 'nowrap', color: w.emph ? CLAY : WHITE, opacity: k * (glitchy ? 0.35 : 1),
             transform: `translateY(${(1 - k) * 34}px) scale(${0.9 + 0.1 * k})`, textShadow: '0 4px 24px rgba(8,4,14,.85), 0 0 2px rgba(8,4,14,.9)', letterSpacing: '0.01em'}}>
             {w.text.toUpperCase()}
           </span>
