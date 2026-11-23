@@ -1,12 +1,16 @@
 node_modules/
 renders/tmp/
 renders/sections/
-renders/qa/
+renders/qa/*.png
 renders/*.mp4
 input/*.wav
+context-window/node_modules
+context-window/raw/
+context-window/public/lip/*.mp4
+context-window/public/song.wav
+context-window/input/*.wav
+context-window/audio/*.mp3
+assets/claudia/*.png
 *.part.*
 remotion/out/
 .DS_Store
-
-# full-size Higgsfield PNGs stay local; JPEG copies are committed
-assets/claudia/*.png
