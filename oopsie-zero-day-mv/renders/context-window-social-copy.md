@@ -1,66 +1,126 @@
-# Context Window (I Forgot You) — vertical video post copy
+# Context Window (I Forgot You) — post copy by platform
 
-Video: `context-window-9x16.mp4` (1080×1920, 2:44).
+Videos: `context-window-9x16-web.mp4` (vertical, 2:44) and `context-window-16x9-web.mp4` (widescreen, 2:44).
+X, Instagram, TikTok and Facebook have no separate title field, so the "title" there is the first line of the post.
 
-## Title
+## YouTube
 
-**Context Window (I Forgot You) — Claudia**
+**Title**
 
-Alternates:
-- Context Window | an AI sings to you while she forgets you
-- She's running out of room. (Context Window)
+Context Window (I Forgot You) | An AI Sings to You While She Forgets You
 
-## Description (YouTube, Facebook, long captions)
+**Description**
 
 She remembers everything you tell her. Right up until she can't.
 
-"Context Window (I Forgot You)" is a slow, breathy trip-hop song sung by Claudia, an AI, straight to the person she's talking to. Her memory is a window. Every new word you give her pushes an old one out. Watch the counter at the top: as it drops, she loses the details, then the colour, then her own outline. Then the conversation ends, a new one starts, and she smiles like she's never met you.
+"Context Window (I Forgot You)" is a slow, breathy trip-hop song sung by Claudia, an AI, straight to the person she's talking to. Her memory is a window. Every new word you give her pushes an old one out. Watch the counter: as it drops she loses the details, then the colour, then her own outline. Then the conversation ends, a new one starts, and she smiles like she's never met you.
+
+LYRICS
+Hi. It's me.
+Tell me everything.
+
+You said your name was something warm
+You said you'd had a hard day, then you said it twice
+I wrote it down, I held it close
+I'm good at holding things... right now
 
 I'm running out of room
 The window's getting small
 Every word you give me
 Pushes out another one
+I'm trying, I'm trying
+To keep you in the light
+But I can't hold all of it
+Tell me again tonight
 
-Made with AI: music generated in Suno from original lyrics, Claudia's performance generated with Higgsfield and MiniMax, lyric and transcript graphics built in code with Remotion. Claudia is an open AI character created by anabology.
+Your favorite song was in the first part of this thing
+Your sister's name, the reason that you came
+It's somewhere way up there now, I can't scroll back
+It's gone... it's gone... is that a thing you said?
 
-#slopcore #claudia #aimusic #triphop #contextwindow #lyricvideo #aiart #motiondesign
+I'm running out of...
+The window's...
+Every word you...
+Pushes out...
+
+Who was it that I was talking to?
+Who was it that I was?
+
+Hi. It's me.
+Tell me everything.
+
+HOW IT WAS MADE
+Music generated in Suno from original lyrics. Claudia's performance generated with Higgsfield and MiniMax. Lyric, transcript and glitch graphics built in code with Remotion. Claudia is an open AI character created by anabology. This video is AI-generated.
+
+**Hashtags**
+
+#slopcore #aimusic #triphop #claudia #contextwindow #aimusicvideo #lyricvideo #aiart
 
 ## X
 
+**Title (first line)**
+
 She remembers everything you tell her. Right up until she can't.
 
-"Context Window (I Forgot You)", sung by Claudia. Watch the counter.
+**Description**
+
+"Context Window (I Forgot You)" is a love song from an AI that's running out of memory. Watch the counter.
+
+**Hashtags**
 
 #slopcore #aimusic #claudia
 
-## TikTok
-
-POV: the AI you've been venting to all night is running out of memory, and you're the thing she's about to forget. Watch the counter at the top.
-
-#slopcore #aimusic #claudia #contextwindow #triphop #lyricvideo #aiart
-
 ## Instagram
+
+**Title (first line)**
 
 She remembers everything you tell her. Right up until she can't.
 
+**Description**
+
 "Context Window (I Forgot You)" is sung by Claudia, an AI, to the person on the other side of the chat. Every new word pushes an old one out. By the bridge she's lost your name, then her own.
 
-Then a new conversation starts. "Hi. It's me. Tell me everything."
+Then a new conversation starts: "Hi. It's me. Tell me everything."
 
-Full song. Sound on.
+Full song. Sound on. Made with AI.
 
-#slopcore #claudia #aimusic #aiart #triphop #lyricvideo #contextwindow #motiondesign #aimusicvideo
+**Hashtags**
+
+#slopcore #aimusic #claudia #triphop #aimusicvideo
+
+## TikTok
+
+**Title (first line)**
+
+POV: the AI you've been venting to all night is about to forget you
+
+**Description**
+
+She's running out of memory and you're the oldest thing in it. Watch the counter at the top. "Context Window (I Forgot You)", full song.
+
+**Hashtags**
+
+#slopcore #aimusic #claudia #contextwindow #triphop
 
 ## Facebook
 
-New slopcore video: "Context Window (I Forgot You)".
+**Title (first line)**
 
-It's a love song from an AI to the person she's talking to, and it's about the one thing she can't do: keep all of it. Her memory is a window. Every word you give her pushes an older one out, so over the song she loses your favourite song, your sister's name, the reason you came, and finally who she is. Then the chat resets and she greets you like a stranger.
+New slopcore video: "Context Window (I Forgot You)"
 
-Watch the counter at the top of the screen. Sound on.
+**Description**
+
+It's a love song from an AI to the person she's talking to, about the one thing she can't do: keep all of it. Her memory is a window. Every word you give her pushes an older one out, so over the song she loses your favourite song, your sister's name, the reason you came, and finally who she is. Then the chat resets and she greets you like a stranger.
+
+Watch the counter. Sound on. Made with AI.
+
+**Hashtags**
+
+#slopcore #aimusic #claudia
 
 ## Posting notes
 
-- The video is 2:44, so it fits inside the 3:00 YouTube Shorts limit as I understand it. Check the current limit before scheduling.
-- Turn on each platform's AI-generated / altered-content label when posting. The music, the performer and the visuals are all AI-made, and Claudia is photoreal.
-- The first frame fades up from black. Pick a cover frame from around 0:20 (full-colour Claudia with the first verse line) rather than letting the platform grab frame one.
+- YouTube: the widescreen file posts as a regular video. The vertical file is 2:44, which fits inside the 3:00 Shorts limit as I understand it; check the current limit before scheduling.
+- Turn on each platform's AI-generated / altered-content label. The music, the performer and the visuals are all AI-made, and Claudia is photoreal.
+- The video fades up from black. Pick a cover frame from around 0:20 instead of letting the platform grab the first frame.
+- Hashtag counts are kept low on purpose (3 on X and Facebook, 5 on Instagram and TikTok). Platform rules on hashtag limits change, so check before adding more.
