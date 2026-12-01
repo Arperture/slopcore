@@ -1,0 +1,8 @@
+input/*.wav
+node_modules
+renders/*.mp4
+renders/tmp
+raw/
+public/clips/*.mp4
+public/song.wav
+assets/**/*.png
