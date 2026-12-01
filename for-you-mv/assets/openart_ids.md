@@ -11,3 +11,27 @@ References uploaded: Claudia character sheet (Zc4SNn0K0pVLjhbiawUI), Claudia por
 | fb_rooftop (full body, rooftop dusk) | gHVCoGZyhczQ3v8Z3nDM | h8lspOTN8XLar6OB9WHZ | image_1796168780794_589cfb6e_1796168781108_aaa9ab68.png |
 
 Files live under https://cdn.openart.ai/openart-ai/production/2026-12/create-image/0d4YdTAlQ0pWTlfgC0FS/
+| fb_feed (full body, inside the feed) | 4Fby3KJFBtgulmmX2rvt | G4TcZFA8IdlVey1p1Q2d | image_1796169426974_605f2f89_1796169427721_2784492f.png |
+| cu_2am (close-up, phone-lit) | WPHyrYrGpw1BDZU48ftU | ME6aZ2qdo77v4AsLUyCz | image_1796169427323_62c43fd2_1796169428205_a38007e7.png |
+| cu_smirk (close-up, ring light, pink) | 29NApRyisMEjXfR7R3Hj | HLwRV88rPwOfjHnexxTS | image_1796169429948_b2666ba7_1796169430287_71a44695.png |
+| cu_eyes (extreme close-up eyes) | GtrJ20A8fvEeEOx48ObC | KifR2jKIBfoqoMoGADZX | image_1796169434489_ec59fd4c_1796169434837_60d6a8c4.png |
+| mcu_sincere (chest up, warm window light) | JtOseCAsmNUNaAhgTcNJ | FRlOuJu1EIg7cHvNSOlq | image_1796169517331_d208bb4b_1796169517719_a6906093.png |
+| wu_screens (waist up, wall of screens) | ffHTWN1b2jxARtidZdiU | tM1iwKPNyHZETwMzsfYA | image_1796169517879_46623bf3_1796169518391_f95a0d7c.png |
+| ms_phone (holding blank phone to camera) | BLQkHNGufSCZCeQzMuLe | 9XcfKFMja3rcigoCP964 | image_1796169520352_1c24b772_1796169520696_bc856a9f.png |
+| sit_scroll (sitting on floor scrolling) | Fl7ErD9NtLLh4QwWSDKr | vTNWWti5ER1iWOM8RLqW | image_1796169522315_ffb2992c_1796169522684_2c213352.png |
+
+Videos (Kling 3.0, 10 s, std, no sound):
+
+| name | historyId | start frame |
+|---|---|---|
+| dance_studio | js1PWvmNJYTbkaQgrBJo | fb_studio |
+| dance_pink | q3d4aCXWil6vNuy0Aetv | fb_pink |
+
+Slop inserts (GPT Image 2.5 Sunburst, 4:5):
+
+| name | historyId |
+|---|---|
+| slop_flyer_tires | UMwvgxESqhe2mOokTDn6 |
+| slop_eagle_bottles | 9hid08uoDSeunT7Tf9BP |
+| slop_quote_sunset | 5rp4XfThJ5Ijk3uTlYVk |
+| slop_spaghetti_cat | DJzAdUVfqZ7pmOfYfnlP |
