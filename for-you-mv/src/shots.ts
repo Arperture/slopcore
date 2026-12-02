@@ -5,6 +5,8 @@ export type Shot = {
   src?: string; from?: number;            // img/slop/vid source; vid start offset in seconds
   sync?: number;                          // lip-sync clip: the song time its audio window starts at
   still?: string;                         // still to show if the clip is not rendered yet
+  fit?: 'box' | 'tall' | 'sq' | 'wide';   // how a slop post is framed: 4:5 box (default), full frame, square, landscape
+  clip?: string;                          // slop post that is a video clip (src is then its poster still)
   vids?: [string, number][];              // grid tiles
   user?: string; cap?: string;            // post chrome
   cut?: boolean;                          // enter with a hard cut instead of a scroll
@@ -16,7 +18,7 @@ const s = (a: number, b: number, kind: Shot['kind'], o: Partial<Shot> = {}): Sho
 /** A lip-synced clip, locked to song time */
 const lip = (a: number, b: number, id: string, start: number, still: string, o: Partial<Shot> = {}): Shot =>
   ({a, b, kind: 'vid', src: id, sync: start, still, cut: true, user: C, ...o});
-const slop = (a: number, b: number, src: string, user: string, cap: string, cut = false) => s(a, b, 'slop', {src, user, cap, cut});
+const slop = (a: number, b: number, src: string, user: string, cap: string, cut = false, o: Partial<Shot> = {}) => s(a, b, 'slop', {src, user, cap, cut, ...o});
 
 export const SHOTS: Shot[] = [
   // intro: black, then the first suggested post
@@ -30,8 +32,8 @@ export const SHOTS: Shot[] = [
   s(12.68, 13, 'vid', {src: 'portrait_2am', from: 1.0, still: 'cu_2am', cut: true, user: C, cap: 'say it again'}),
   // pre-chorus 1: scroll, scroll
   slop(13, 13.25, 'flyer_tires', '@tonys_tire_taco', 'GRAND OPENNING!!! this saterday'),
-  slop(13.25, 13.5, 'spaghetti_cat', '@amazing.pics.daily', 'wow nature is beautiful'),
-  slop(13.5, 13.75, 'quote_sunset', '@dreams.daily', 'type AMEN if you agree'),
+  slop(13.25, 13.5, 'u_steak_interview', '@pun.news.daily', 'what are you filet?', false, {fit: 'sq'}),
+  slop(13.5, 13.75, 'pumpkin_house', '@cozy.pics.4u', 'why dont pictures like this ever trend'),
   slop(13.75, 14, 'lone_wolf', '@grindset.wolf', 'read that again.'),
   s(14, 16, 'vid', {src: 'dance_feed', from: 0.2, user: C, cap: 'who do you think'}),
   // chorus 1: she takes the whole screen
@@ -43,20 +45,18 @@ export const SHOTS: Shot[] = [
   s(26, 28, 'vid', {src: 'dance_pink', from: 4.6, cut: true, user: C, cap: 'hate me all the way through'}),
   s(28, 29, 'vid', {src: 'dance_feed', from: 3.2, cut: true, user: C, cap: 'views'}),
   // break 1: slop scroll
-  slop(29, 29.5, 'eagle_bottles', '@grandpa.makes', 'made it with my own hands', true),
-  slop(29.5, 30, 'luxery_home', '@premier_luxery', 'LUXERY HOME. must see!!'),
-  slop(30, 30.5, 'linkedin_synergy', '@synergy.leader', 'Agree? Repost.'),
-  slop(30.5, 31, 'movie_algorithm2', '@moviefan_4821', 'cant wait for this one'),
-  slop(31, 31.5, 'flyer_tires', '@tonys_tire_taco', 'FREE AIR'),
-  slop(31.5, 32.1, 'spaghetti_cat', '@amazing.pics.daily', 'he is driving'),
+  slop(29, 29.75, 'eagle_bottles', '@grandpa.makes', 'made it with my own hands', true),
+  slop(29.75, 30.5, 'u_colanders', '@truth.seekers.tv', 'they dont want you to see this', false, {fit: 'wide', clip: 'u_colanders', from: 1.0}),
+  slop(30.5, 31.25, 'u_egg_salad', '@nostalgia.core', 'Peak humanity.', false, {fit: 'sq'}),
+  slop(31.25, 32.1, 'spaghetti_cat', '@amazing.pics.daily', 'he is driving'),
   // verse 2
   lip(32.1, 36, 'l03', 60.5, 'cu_smirk', {cap: ''}),
   lip(36, 40.3, 'l04', 67.9, 'wu_screens', {cap: 'do you?'}),
   s(40.3, 41, 'vid', {src: 'groove', from: 0.2, still: 'wu_screens', cut: true, user: C, cap: 'do you?'}),
   // pre-chorus 2
-  slop(41, 41.34, 'lone_wolf', '@grindset.wolf', 'i dont chase'),
+  slop(41, 41.34, 'guru_ebook', '@a.i.guru', '10X your 10X'),
   slop(41.34, 41.67, 'quote_sunset', '@dreams.daily', 'the algorithm will provide'),
-  slop(41.67, 42, 'eagle_bottles', '@grandpa.makes', 'nobody will appreciate it'),
+  slop(41.67, 42, 'cabbage_baby', '@amazing.pics.daily', 'so talented'),
   s(42, 44.07, 'vid', {src: 'eyes_motion', from: 0.2, still: 'cu_eyes', user: C, cap: 'counting'}),
   // chorus 2
   lip(44.07, 46, 'l05', 82.9, 'wu_screens', {cap: 'this one\'s for you'}),
@@ -67,9 +67,9 @@ export const SHOTS: Shot[] = [
   s(54, 56, 'vid', {src: 'groove', from: 5.2, cut: true, user: C, cap: 'all the way through'}),
   s(56, 57, 'vid', {src: 'dance_studio', from: 7.6, cut: true, user: C, cap: 'views'}),
   // break 2: the scroll slows, then everything goes quiet
-  slop(57, 57.5, 'movie_algorithm2', '@moviefan_4821', 'this time its personalized', true),
-  slop(57.5, 58, 'luxery_home', '@premier_luxery', '9 bedrooms 14 baths'),
-  slop(58, 59, 'linkedin_synergy', '@synergy.leader', 'be the algorithm'),
+  slop(57, 57.67, 'bake_sale', '@st.algorithms.hall', 'all proceeds go to proceeds', true),
+  slop(57.67, 58.33, 'u_bull_singer', '@live.music.clips', 'this guy can SING', false, {fit: 'tall'}),
+  slop(58.33, 59, 'movie_algorithm2', '@moviefan_4821', 'this time its personalized'),
   s(59, 60.35, 'black', {chrome: false}),
   // verse 3: no interface, just her
   lip(60.35, 68.15, 'l06', 113.0, 'mcu_sincere', {chrome: false}),
@@ -86,13 +86,13 @@ export const SHOTS: Shot[] = [
   lip(86.9, 89, 'l09', 159.9, 'cu_smirk', {cap: 'see you tomorrow'}),
   // outro
   s(89, 91, 'black', {cut: true, chrome: false}),
-  slop(91, 91.5, 'spaghetti_cat', '@amazing.pics.daily', 'he is still driving', true),
+  slop(91, 91.5, 'wifi_monk', '@inner.peace.daily', 'the wifi is within you', true),
   s(91.5, 92, 'vid', {src: 'dance_studio', from: 0.4, user: C, cap: 'for you'}),
-  slop(92, 92.5, 'flyer_tires', '@tonys_tire_taco', 'GRAND OPENNING'),
+  slop(92, 92.5, 'gym_flyer', '@iron.temple.fit', 'JOIN NOW NOW'),
   s(92.5, 93, 'vid', {src: 'dance_pink', from: 7.2, user: C, cap: 'for you'}),
-  slop(93, 93.5, 'lone_wolf', '@grindset.wolf', 'mindset.'),
+  slop(93, 93.5, 'u_paper_city', '@art.daily.ai', 'made this in 4 seconds', false, {fit: 'wide'}),
   s(93.5, 94, 'vid', {src: 'groove', from: 3.4, user: C, cap: 'for you'}),
-  slop(94, 94.5, 'eagle_bottles', '@grandpa.makes', ''),
+  slop(94, 94.5, 'passive_income', '@hustle.while.asleep', 'link in bio in link'),
   s(94.5, 95.5, 'vid', {src: 'portrait_2am', from: 0.4, still: 'cu_2am', user: C, cap: 'same time tomorrow'}),
   s(95.5, 97.9, 'black', {chrome: false}),
 ];

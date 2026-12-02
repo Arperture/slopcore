@@ -76,10 +76,19 @@ const Media: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: number}> 
   }
   if (sh.kind === 'slop') {
     const src = staticFile(`slop/${sh.src}.jpg`);
+    // framing: 4:5 box by default; 'tall' fills the frame, 'sq' is a square, 'wide' is a landscape strip
+    const box = sh.fit === 'tall' ? {top: 0, h: H} : sh.fit === 'sq' ? {top: 400, h: W} : sh.fit === 'wide' ? {top: 560, h: 760} : {top: 270, h: 1350};
+    const fill: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'};
     return (
       <AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
         <Img src={src} style={{position: 'absolute', inset: -80, width: W + 160, height: H + 160, objectFit: 'cover', filter: 'blur(40px) brightness(.5) saturate(1.3)'}} />
-        <Img src={src} style={{position: 'absolute', left: 0, top: 270, width: W, height: 1350, objectFit: 'cover', transform: `scale(${1.0 + 0.05 * k})`}} />
+        <div style={{position: 'absolute', left: 0, top: box.top, width: W, height: box.h, overflow: 'hidden', transform: `scale(${1.0 + 0.05 * k})`}}>
+          {sh.clip && HAVE.has(sh.clip) ? (
+            <Sequence from={fa - 6} durationInFrames={fb - fa + 12} layout="none">
+              <OffthreadVideo src={staticFile(`clips/${sh.clip}.mp4`)} startFrom={Math.round((sh.from ?? 0) * FPS)} muted style={fill} />
+            </Sequence>
+          ) : <Img src={src} style={fill} />}
+        </div>
       </AbsoluteFill>
     );
   }
