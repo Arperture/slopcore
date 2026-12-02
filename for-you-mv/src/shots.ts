@@ -12,6 +12,7 @@ export type Shot = {
   cut?: boolean;                          // enter with a hard cut instead of a scroll
   zoom?: [number, number]; pos?: string;  // Ken Burns for stills
   chrome?: boolean;                       // show rail + caption (default true)
+  wide?: Partial<Shot>;                   // what this slot is in the 16:9 cut, when it differs
 };
 const C = '@claudia';
 const s = (a: number, b: number, kind: Shot['kind'], o: Partial<Shot> = {}): Shot => ({a, b, kind, ...o});
@@ -70,7 +71,8 @@ export const SHOTS: Shot[] = [
   slop(57, 57.67, 'u_bird', '@street.clips.daily', 'he showed up to the block party', true, {fit: 'sq', clip: 'u_bird', from: 9.2}),
   slop(57.67, 58.33, 'u_raccoon', '@trash.panda.tv', 'rough night', false, {fit: 'tall', clip: 'u_raccoon', from: 1.6}),
   slop(58.33, 59, 'u_crew', '@space.dance.crew', 'logical.', false, {fit: 'tall', clip: 'u_crew', from: 3.0}),
-  s(59, 60.35, 'black', {chrome: false}),
+  // black in the vertical cut. In the 16:9 cut the slot would be an empty tile between two posts, so it holds one more clip.
+  s(59, 60.35, 'black', {chrome: false, wide: {kind: 'slop', src: 'u_unicorn', clip: 'u_unicorn', from: 0.2, fit: 'tall', user: '@highway.sightings', cap: 'traffic was magical today', chrome: true}}),
   // verse 3: no interface, just her
   lip(60.35, 68.15, 'l06', 113.0, 'mcu_sincere', {chrome: false}),
   // bridge: the menu
@@ -97,3 +99,5 @@ export const SHOTS: Shot[] = [
   s(94.7, 95.5, 'vid', {src: 'portrait_2am', from: 0.4, still: 'cu_2am', user: C, cap: 'same time tomorrow'}),
   s(95.5, 97.9, 'black', {chrome: false}),
 ];
+/** The cut list for the 16:9 cut: the same slots, with the `wide` alternatives applied */
+export const WIDE_SHOTS: Shot[] = SHOTS.map(({wide, ...sh}) => (wide ? {...sh, ...wide} : sh));

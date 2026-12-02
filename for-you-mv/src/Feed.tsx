@@ -165,11 +165,11 @@ export const Chrome: React.FC<{sh: Shot; i: number; t: number; compact?: boolean
 };
 
 /* ------------------------------- the feed ------------------------------- */
-export const FeedLayer: React.FC<{t: number; f: number; compact?: boolean}> = ({t, f, compact}) => (
+export const FeedLayer: React.FC<{t: number; f: number; compact?: boolean; shots?: Shot[]}> = ({t, f, compact, shots = SHOTS}) => (
   <AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
-    {SHOTS.map((sh, i) => {
+    {shots.map((sh, i) => {
       const fa = Math.round(bar(sh.a) * FPS), fb = Math.round(bar(sh.b) * FPS);
-      const next = SHOTS[i + 1];
+      const next = shots[i + 1];
       const slideIn = !sh.cut, slideOut = !!next && !next.cut;
       if (f < fa - (slideIn ? 5 : 0) || f >= fb + (slideOut ? 5 : 0)) return null;
       const yIn = slideIn ? interpolate(f, [fa - 5, fa + 5], [H, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : 0;

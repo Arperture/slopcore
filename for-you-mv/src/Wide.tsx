@@ -7,7 +7,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, Loop, Img, staticFile, useCurrentFrame, random, Easing} from 'remotion';
 import './fonts';
 import {LINES, DURATION, FPS, bar, barAt, pulse, Line} from './data';
-import {SHOTS, Shot} from './shots';
+import {WIDE_SHOTS as SHOTS, Shot} from './shots';
 import wallList from '../public/wall/manifest.json';
 import {BG, PINK, CYAN, WHITE, HAVE, tw, SG, Media, FeedLayer, TopTabs, EMPH, SKIP, Storm, Gags, Grain, HatePost} from './Feed';
 
@@ -85,7 +85,7 @@ const Carousel: React.FC<{t: number; f: number}> = ({t, f}) => {
         );
       })}
       <VPanel x={CX} style={{boxShadow: '0 0 120px rgba(0,0,0,.85)'}}>
-        <FeedLayer t={t} f={f} compact />
+        <FeedLayer t={t} f={f} compact shots={SHOTS} />
         <TopTabs amt={ui} />
         <Gags t={t} />
       </VPanel>
