@@ -200,7 +200,7 @@ const Lyric: React.FC<{t: number; l: Line; idx: number}> = ({t, l, idx}) => {
   const fade = 1 - tw(t, l.e + 0.25, 0.3, 0, 1, Easing.in(Easing.quad));
   const em = EMPH[idx] ?? [];
   return (
-    <div style={{position: 'absolute', left: 60, right: quiet ? 60 : 170, bottom: quiet ? 330 : l.sec === 'bridge' ? 800 : 420, display: 'flex', flexWrap: 'wrap', justifyContent: quiet ? 'center' : 'flex-start', alignItems: 'baseline', columnGap: size * 0.2, rowGap: 0, opacity: fade}}>
+    <div style={{position: 'absolute', left: 60, right: quiet ? 60 : 170, bottom: quiet ? 330 : idx === 34 ? 800 : 420, display: 'flex', flexWrap: 'wrap', justifyContent: quiet ? 'center' : 'flex-start', alignItems: 'baseline', columnGap: size * 0.2, rowGap: 0, opacity: fade}}>
       {toks.map((w, i) => {
         const ts = l.words[i] - 0.05;
         const on = t >= ts;
@@ -379,7 +379,7 @@ export const Feed: React.FC = () => {
         </AbsoluteFill>
         <Storm t={t} a={bar(16)} b={bar(28.5)} n={46} turn={0} seed="a" />
         <Storm t={t} a={bar(44)} b={bar(56.5)} n={62} turn={0.35} seed="b" />
-        <Storm t={t} a={bar(74)} b={bar(88)} n={84} turn={0.95} seed="c" />
+        <Storm t={t} a={bar(74)} b={bar(85.5)} n={76} turn={0.95} seed="c" />
         <TopTabs amt={ui} />
         <Gags t={t} />
         <Lyrics t={t} />

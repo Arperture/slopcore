@@ -58,3 +58,5 @@ More videos (Kling 3.0, 10 s, std, no sound):
 - portrait_2am, 5 s (h0cV56QHsNjWEwOzQz11), from cu_2am
 - portrait_2am file: 336cf424bc6d016eb7fd5ef086767554-942c4cb4-eae6-4f80-992a-f2a572a4d317_c2pa_1796170509158_e721e0dd.mp4
 - portrait_sincere file: 566170057c972ba76ead8eb0a86ab8f5-5f715c43-fd34-4896-886d-a12af68d6ab9_c2pa_1796170537391_a6718899.mp4
+- eyes_motion (PixVerse V6, FBuPP0KtBl6WMssJmDTx): cdcf469b-fe80-4aeb-9b02-8025b26942d9_seed812746409_1796170773692_cef5cc5d.mp4
+- sit_motion (PixVerse V6, QaRwGlf9fqRkXZFiQmht): 617c264e-d219-4a81-a1dc-9136a983e513_seed1334001882_1796170777562_e4295922.mp4
