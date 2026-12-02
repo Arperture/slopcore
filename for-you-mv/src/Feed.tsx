@@ -301,7 +301,7 @@ const Gags: React.FC<{t: number}> = ({t}) => {
       <div style={{position: 'absolute', left: 44, top: 250, opacity: inOut(t, L(17).s, bar(38) - 0.2), display: 'flex', alignItems: 'center', gap: 20}}>
         <Heart size={130} fill={PINK} /><div style={{fontFamily: 'Anton', fontSize: 150, color: WHITE, textShadow: shadow}}>{hearts.toLocaleString('en-US')}</div>
       </div>
-      <div style={{position: 'absolute', left: 44, top: 640, width: 520, opacity: inOut(t, L(18).s, bar(41) - 0.2)}}>
+      <div style={{position: 'absolute', left: 44, top: 760, width: 500, opacity: inOut(t, L(18).s, bar(41) - 0.2)}}>
         {likers.map((u, i) => {
           const bot = u.startsWith('user_');
           const known = t > L(18).words[6] + i * 0.12;
