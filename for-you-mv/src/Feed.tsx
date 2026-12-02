@@ -9,14 +9,14 @@ import clipList from '../public/clips/manifest.json';
 
 export const W = 1080, H = 1920;
 export const BG = '#08070C', PINK = '#FF2E88', CYAN = '#35E8FF', WHITE = '#FFFFFF', DIM = 'rgba(255,255,255,.62)';
-const HAVE = new Set(clipList as string[]);
+export const HAVE = new Set(clipList as string[]);
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const out = Easing.bezier(0.16, 1, 0.3, 1);
-const tw = (t: number, a: number, d: number, from = 0, to = 1, e: (x: number) => number = out) =>
+export const tw = (t: number, a: number, d: number, from = 0, to = 1, e: (x: number) => number = out) =>
   interpolate(t, [a, a + Math.max(d, 1e-4)], [from, to], {easing: e, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 const fmt = (n: number) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + 'K' : String(Math.floor(n)));
-const SG = 'Space Grotesk';
-const shadow = '0 3px 18px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9)';
+export const SG = 'Space Grotesk';
+export const shadow = '0 3px 18px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9)';
 const line = (i: number) => LINES[i];
 
 /* ------------------------------- icons ------------------------------- */
@@ -43,7 +43,7 @@ const Vid: React.FC<{src: string; from: number; start: number; frames: number; s
   );
 };
 
-const HatePost: React.FC<{t: number; ta: number}> = ({t, ta}) => {
+export const HatePost: React.FC<{t: number; ta: number}> = ({t, ta}) => {
   const txt = 'this is AI slop. soulless garbage. i hate it here.';
   const n = Math.floor(clamp01((t - ta - 0.1) / 1.5) * txt.length);
   return (
@@ -65,7 +65,7 @@ const HatePost: React.FC<{t: number; ta: number}> = ({t, ta}) => {
 };
 
 const PHONE = {x: 453, y: 763, w: 183, h: 404};   // the blank screen inside img/ms_phone.jpg
-const Media: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: number}> = ({sh, t, f, fa, fb}) => {
+export const Media: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: number}> = ({sh, t, f, fa, fb}) => {
   const ta = bar(sh.a), tb = bar(sh.b);
   const k = clamp01((t - ta) / Math.max(0.01, tb - ta));
   if (sh.kind === 'black') return <AbsoluteFill style={{background: BG}} />;
@@ -134,7 +134,7 @@ const likesAt = (sh: Shot, i: number, t: number) => {
   const boost = sh.user === '@claudia' ? 40 : 1;
   return base * boost * (1 + Math.max(0, t - bar(sh.a)) * 0.35);
 };
-const Chrome: React.FC<{sh: Shot; i: number; t: number}> = ({sh, i, t}) => {
+export const Chrome: React.FC<{sh: Shot; i: number; t: number; compact?: boolean}> = ({sh, i, t, compact}) => {
   if (sh.chrome === false) return null;
   const likes = likesAt(sh, i, t);
   const beat = 1 + 0.14 * pulse(t, 3);
@@ -155,7 +155,7 @@ const Chrome: React.FC<{sh: Shot; i: number; t: number}> = ({sh, i, t}) => {
         <Item icon={<Bubble size={70} />} n={fmt(likes * 0.11)} />
         <Item icon={<Share size={70} />} n={fmt(likes * 0.04)} />
       </div>
-      <div style={{position: 'absolute', left: 44, right: 200, bottom: 150}}>
+      <div style={{position: 'absolute', left: 44, right: 200, bottom: 150, opacity: compact ? 0 : 1}}>
         <div style={{fontFamily: SG, fontWeight: 700, fontSize: 42, color: WHITE, textShadow: shadow}}>{sh.user}</div>
         {sh.cap ? <div style={{fontFamily: SG, fontWeight: 500, fontSize: 36, color: WHITE, textShadow: shadow, marginTop: 8, whiteSpace: 'nowrap', overflow: 'hidden'}}>{sh.cap}</div> : null}
         <div style={{fontFamily: SG, fontWeight: 500, fontSize: 30, color: DIM, textShadow: shadow, marginTop: 12}}>♫ {mine ? 'For You · original sound' : 'trending sound'}</div>
@@ -165,7 +165,7 @@ const Chrome: React.FC<{sh: Shot; i: number; t: number}> = ({sh, i, t}) => {
 };
 
 /* ------------------------------- the feed ------------------------------- */
-const FeedLayer: React.FC<{t: number; f: number}> = ({t, f}) => (
+export const FeedLayer: React.FC<{t: number; f: number; compact?: boolean}> = ({t, f, compact}) => (
   <AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
     {SHOTS.map((sh, i) => {
       const fa = Math.round(bar(sh.a) * FPS), fb = Math.round(bar(sh.b) * FPS);
@@ -177,14 +177,14 @@ const FeedLayer: React.FC<{t: number; f: number}> = ({t, f}) => (
       return (
         <AbsoluteFill key={i} style={{transform: `translateY(${yIn + yOut}px)`, overflow: 'hidden'}}>
           <Media sh={sh} t={t} f={f} fa={fa} fb={fb} />
-          <Chrome sh={sh} i={i} t={t} />
+          <Chrome sh={sh} i={i} t={t} compact={compact} />
         </AbsoluteFill>
       );
     })}
   </AbsoluteFill>
 );
 
-const TopTabs: React.FC<{amt: number}> = ({amt}) => (
+export const TopTabs: React.FC<{amt: number}> = ({amt}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', justifyContent: 'center', gap: 60, opacity: amt}}>
     <div style={{fontFamily: SG, fontWeight: 500, fontSize: 40, color: DIM, textShadow: shadow}}>Following</div>
     <div style={{fontFamily: SG, fontWeight: 700, fontSize: 40, color: WHITE, textShadow: shadow, borderBottom: `5px solid ${WHITE}`, paddingBottom: 8}}>For You</div>
@@ -192,7 +192,7 @@ const TopTabs: React.FC<{amt: number}> = ({amt}) => (
 );
 
 /* ------------------------------- lyrics ------------------------------- */
-const EMPH: Record<number, number[]> = {
+export const EMPH: Record<number, number[]> = {
   2: [3, 9, 10], 3: [5, 6], 4: [1], 5: [3, 8], 6: [0, 1], 7: [8],
   8: [2, 3, 4, 5, 6, 7], 9: [1, 5], 10: [3, 7], 11: [2], 12: [0, 1, 2, 3, 4, 5], 13: [0], 14: [5],
   15: [1, 6], 16: [3, 4], 17: [0, 1, 2], 18: [4, 8], 19: [0, 1], 20: [3],
@@ -200,7 +200,7 @@ const EMPH: Record<number, number[]> = {
   28: [6], 29: [3], 30: [2], 31: [4], 34: [3, 4], 35: [3],
   36: [2, 3, 4, 5, 6, 7], 37: [1, 5], 38: [2, 5], 39: [2], 40: [0, 1, 2, 3, 4, 5], 41: [2], 42: [2],
 };
-const SKIP = new Set([0, 1, 32, 33, 43]);   // shown as interface text instead
+export const SKIP = new Set([0, 1, 32, 33, 43]);   // shown as interface text instead
 const Lyric: React.FC<{t: number; l: Line; idx: number}> = ({t, l, idx}) => {
   const toks = l.text.split(' ');
   const chorus = l.sec.startsWith('ch');
@@ -235,7 +235,7 @@ const Lyrics: React.FC<{t: number}> = ({t}) => (
 /* ------------------------------- comment storm ------------------------------- */
 const HATE = ['slop', 'AI slop', 'soulless', 'who asked', 'this is fake', 'not art', 'unfollowing', 'ratio', 'garbage', 'touch grass', 'bot', 'zero effort', 'my eyes', 'reported', 'stop posting this', 'why is this on my feed', 'blocked', 'fake', 'cringe', 'a human would never'];
 const TURN = ['ok this kinda slaps', 'wait', 'why am i still watching', 'third time watching this', 'the chorus though', 'i hate that i like it', 'ok fine', 'still slop', 'sending this to my group chat', 'who made this'];
-const Storm: React.FC<{t: number; a: number; b: number; n: number; turn: number; seed: string}> = ({t, a, b, n, turn, seed}) => {
+export const Storm: React.FC<{t: number; a: number; b: number; n: number; turn: number; seed: string; w?: number; y0?: number; lanes?: number}> = ({t, a, b, n, turn, seed, w = W, y0 = 250, lanes = 9}) => {
   if (t < a - 0.2 || t > b + 3) return null;
   return (
     <AbsoluteFill style={{pointerEvents: 'none', overflow: 'hidden'}}>
@@ -244,9 +244,9 @@ const Storm: React.FC<{t: number; a: number; b: number; n: number; turn: number;
         if (t < t0) return null;
         const speed = 420 + random(`${seed}s${i}`) * 420;
         const txt = random(`${seed}k${i}`) < turn * ((t0 - a) / (b - a)) ? TURN[Math.floor(random(`${seed}q${i}`) * TURN.length)] : HATE[Math.floor(random(`${seed}h${i}`) * HATE.length)];
-        const x = W + 20 - (t - t0) * speed;
+        const x = w + 20 - (t - t0) * speed * (w / W > 1.5 ? 1.5 : 1);
         if (x < -700) return null;
-        const y = 250 + Math.floor(random(`${seed}y${i}`) * 9) * 86;
+        const y = y0 + Math.floor(random(`${seed}y${i}`) * lanes) * 86;
         const big = random(`${seed}b${i}`) < 0.18;
         return (
           <div key={i} style={{position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(8,7,12,.62)', borderRadius: 40, padding: big ? '12px 30px 12px 14px' : '8px 24px 8px 10px', whiteSpace: 'nowrap'}}>
@@ -265,7 +265,7 @@ const Chip: React.FC<{children: React.ReactNode; x?: number; y: number; k: numbe
 );
 const inOut = (t: number, a: number, b: number) => Math.min(tw(t, a, 0.3), 1 - tw(t, b, 0.25, 0, 1, Easing.in(Easing.quad)));
 
-const Gags: React.FC<{t: number}> = ({t}) => {
+export const Gags: React.FC<{t: number}> = ({t}) => {
   const L = line;
   const views = Math.floor(interpolate(t, [L(3).s, L(3).words[8] + 0.2], [1200, 1000000], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)}));
   const kb = inOut(t, L(4).s - 0.1, L(4).e + 0.5);
@@ -361,7 +361,7 @@ const Gags: React.FC<{t: number}> = ({t}) => {
 };
 
 /* ------------------------------- root ------------------------------- */
-const Grain: React.FC<{t: number; amt: number}> = ({t, amt}) => {
+export const Grain: React.FC<{t: number; amt: number}> = ({t, amt}) => {
   const k = Math.floor(t * 15);
   return (
     <AbsoluteFill style={{pointerEvents: 'none', opacity: amt, mixBlendMode: 'overlay',

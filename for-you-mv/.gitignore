@@ -6,3 +6,5 @@ raw/
 public/clips/*.mp4
 public/song.wav
 assets/**/*.png
+public/wall/*.mp4
+public/key/*.webm
