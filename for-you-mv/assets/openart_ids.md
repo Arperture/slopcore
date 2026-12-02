@@ -35,3 +35,18 @@ Slop inserts (GPT Image 2.5 Sunburst, 4:5):
 | slop_eagle_bottles | 9hid08uoDSeunT7Tf9BP |
 | slop_quote_sunset | 5rp4XfThJ5Ijk3uTlYVk |
 | slop_spaghetti_cat | DJzAdUVfqZ7pmOfYfnlP |
+| slop_linkedin_synergy | mt2sQdp20OmkJJoKZqkm |
+| slop_luxery_home | 1mgbLZNCYWyg8csFtwIL |
+| slop_movie_algorithm2 | eXj0FPBRqvqxlVYsOOmu |
+| slop_lone_wolf | os3DQab8Nk0lhRJRHp7K |
+
+Video files (under .../create-video/0d4YdTAlQ0pWTlfgC0FS/):
+- dance_studio: e129954dd6f6da80300fd279ec6cd5f9-055cda42-7f2f-4c40-b280-f2a5c1bcace3_c2pa_1796169646484_b003c35c.mp4
+- dance_pink: 2c21cbcbbd26401dbcaf2c8fa5823d21-e7e588dc-bf17-46dd-a670-27d72c7daf86_c2pa_1796169659571_02f30669.mp4
+
+More videos (Kling 3.0, 10 s, std, no sound):
+
+| name | historyId | start frame |
+|---|---|---|
+| dance_bedroom | 0ClnWQokvTy48xwOx43F | fb_bedroom |
+| dance_feed | E0yZn6mAjZc73lVvVcLf | fb_feed |
