@@ -50,3 +50,9 @@ More videos (Kling 3.0, 10 s, std, no sound):
 |---|---|---|
 | dance_bedroom | 0ClnWQokvTy48xwOx43F | fb_bedroom |
 | dance_feed | E0yZn6mAjZc73lVvVcLf | fb_feed |
+- dance_bedroom: 38c9b1d8b011d4ded00df045c1b13830-d5baa541-117b-437d-8e4b-f5facb9ddde3_c2pa_1796169874254_9697b90f.mp4
+- dance_feed: 0686380683277b9bb4acd1ab9b3eddc1-25fc8f1c-30b9-4496-a40d-b5977c13af79_c2pa_1796169871628_40c62d21.mp4
+- dance_rooftop (PdXdbKLYWfKkNoivorxC): e78434ff804875c7feeab46e8871f428-f0eaf635-30dc-47b9-b8de-d26346ec319d_c2pa_1796170033777_9f257b75.mp4
+- groove, waist up (35O9Vd28eVIzRQMQVxyM): c7266b8854ed8a8cb2fa4eee54fa5dde-1f47fb71-abbe-4ca6-af3a-aba7258cca70_c2pa_1796170035681_7d46da4b.mp4
+- portrait_sincere, 10 s (97HXuMjgfHF48nlHwM4G), from mcu_sincere
+- portrait_2am, 5 s (h0cV56QHsNjWEwOzQz11), from cu_2am
