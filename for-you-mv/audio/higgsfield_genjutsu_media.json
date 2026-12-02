@@ -1,0 +1,42 @@
+[
+ {
+  "file": "raw/dance_studio.mp4",
+  "media_id": "341addaa-a20e-4a6d-a9ed-dce9b2d763c3",
+  "type": "video/mp4"
+ },
+ {
+  "file": "raw/dance_pink.mp4",
+  "media_id": "b5addcef-7745-4fe7-adc7-176b4a701b79",
+  "type": "video/mp4"
+ },
+ {
+  "file": "raw/dance_bedroom.mp4",
+  "media_id": "697b92eb-7daa-4ed6-ab7e-a1e2f55a07f6",
+  "type": "video/mp4"
+ },
+ {
+  "file": "raw/dance_rooftop.mp4",
+  "media_id": "384a7bcd-1026-4ad0-a511-561314b74fad",
+  "type": "video/mp4"
+ },
+ {
+  "file": "/root/.claude/uploads/b7cc6556-8f18-5c36-8ac1-c1269c664d80/99d5cb7c-image.png",
+  "media_id": "bce934ac-f39e-4035-97a3-5debe4d60e54",
+  "type": "image/png"
+ },
+ {
+  "file": "/root/.claude/uploads/b7cc6556-8f18-5c36-8ac1-c1269c664d80/5fc40744-image.png",
+  "media_id": "03820076-039e-47b0-8d08-a4ca11944b48",
+  "type": "image/png"
+ },
+ {
+  "file": "/root/.claude/uploads/b7cc6556-8f18-5c36-8ac1-c1269c664d80/c0ce9cba-image.png",
+  "media_id": "e02fa0ed-2588-48c0-b637-7208796ff150",
+  "type": "image/png"
+ },
+ {
+  "file": "/root/.claude/uploads/b7cc6556-8f18-5c36-8ac1-c1269c664d80/5c3bb69f-image.png",
+  "media_id": "32728fe5-5b37-457f-8ab2-5a41f051a250",
+  "type": "image/png"
+ }
+]

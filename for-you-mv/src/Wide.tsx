@@ -95,6 +95,15 @@ const Carousel: React.FC<{t: number; f: number}> = ({t, f}) => {
 
 /* ------------------------------- thirds ------------------------------- */
 const DANCES = ['dance_studio', 'dance_pink', 'dance_bedroom', 'dance_feed', 'dance_rooftop', 'groove'];
+// Guest dancers. While she sings in the middle panel (l02 at bars 20-22, l05 at bars 44-46) the dancers either side
+// are four other characters doing her moves: her dance clips with her swapped out (Higgsfield Genjutsu Lite).
+// key = `${panel}-${segment}` (a segment is two bars), value = [clip, start offset in seconds].
+const GUESTS: Record<string, [string, number]> = {
+  '0-10': ['x_studio', 3.0],
+  '2-10': ['x_pink', 4.0],
+  '0-22': ['x_bedroom', 4.5],
+  '2-22': ['x_rooftop', 1.0],
+};
 const Thirds: React.FC<{t: number; f: number}> = ({t, f}) => {
   const cur = shotAt(f);
   const sh = SHOTS[cur];
@@ -109,7 +118,9 @@ const Thirds: React.FC<{t: number; f: number}> = ({t, f}) => {
     if (src === sh.src) src = DANCES[(seg * 2 + (p === 0 ? 2 : 5)) % 6];
     const start = Math.round(bar(seg * 2 + lag) * FPS);
     const frames = Math.round((bar(seg * 2 + lag + 2) - bar(seg * 2 + lag)) * FPS) + 2;
-    const from = ((seg * 1.3 + p * 1.7) % 5) + 0.3;
+    let from = ((seg * 1.3 + p * 1.7) % 5) + 0.3;
+    const guest = GUESTS[`${p}-${seg}`];
+    if (guest && HAVE.has(guest[0])) { src = guest[0]; from = guest[1]; }
     return (
       <div style={{position: 'absolute', left: p === 0 ? 0 : W - PWD, top: 0, width: PWD, height: H, overflow: 'hidden', background: BG}}>
         <div style={{position: 'absolute', inset: 0, transform: `scale(${kick})`}}>

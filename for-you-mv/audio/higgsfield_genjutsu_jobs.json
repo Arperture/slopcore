@@ -1,0 +1,5 @@
+{"model":"hf_mult_replace_object_flash","resolution":"720p","jobs":{
+ "x_studio":{"job":"c6f3e4a7-40ca-4b48-93d0-172e53a7df82","src":"dance_studio","char":"winged hair, spiked jacket"},
+ "x_pink":{"job":"d355ac0d-cbc8-4dc1-b8c0-6df144e839a3","src":"dance_pink","char":"blonde pompadour, fur coat"},
+ "x_bedroom":{"job":"29224da0-9ffe-4a37-b0d4-79c400cd629d","src":"dance_bedroom","char":"mullet, brown suit"},
+ "x_rooftop":{"job":"3f190584-cab7-4261-b140-d545af0b524d","src":"dance_rooftop","char":"bowl cut, moustache"}}}
