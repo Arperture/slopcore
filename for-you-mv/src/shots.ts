@@ -5,7 +5,7 @@ export type Shot = {
   src?: string; from?: number;            // img/slop/vid source; vid start offset in seconds
   sync?: number;                          // lip-sync clip: the song time its audio window starts at
   still?: string;                         // still to show if the clip is not rendered yet
-  fit?: 'box' | 'tall' | 'sq' | 'wide';   // how a slop post is framed: 4:5 box (default), full frame, square, landscape
+  fit?: 'box' | 'tall' | 'sq' | 'wide' | 'card';   // how a slop post is framed: 4:5 box (default), full frame, square, landscape, 2:3 card
   clip?: string;                          // slop post that is a video clip (src is then its poster still)
   vids?: [string, number][];              // grid tiles
   user?: string; cap?: string;            // post chrome
@@ -46,9 +46,9 @@ export const SHOTS: Shot[] = [
   s(28, 29, 'vid', {src: 'dance_feed', from: 3.2, cut: true, user: C, cap: 'views'}),
   // break 1: slop scroll
   slop(29, 29.75, 'eagle_bottles', '@grandpa.makes', 'made it with my own hands', true),
-  slop(29.75, 30.5, 'u_colanders', '@truth.seekers.tv', 'they dont want you to see this', false, {fit: 'wide', clip: 'u_colanders', from: 1.0}),
+  slop(29.75, 30.5, 'u_spaghetti', '@ai.video.fails', 'it keeps getting better', false, {fit: 'wide', clip: 'u_spaghetti', from: 1.4}),
   slop(30.5, 31.25, 'u_egg_salad', '@nostalgia.core', 'Peak humanity.', false, {fit: 'sq'}),
-  slop(31.25, 32.1, 'spaghetti_cat', '@amazing.pics.daily', 'he is driving'),
+  slop(31.25, 32.1, 'u_couch', '@vhs.memories.1994', 'found this old tape', false, {fit: 'wide', clip: 'u_couch', from: 1.0}),
   // verse 2
   lip(32.1, 36, 'l03', 60.5, 'cu_smirk', {cap: ''}),
   lip(36, 40.3, 'l04', 67.9, 'wu_screens', {cap: 'do you?'}),
@@ -67,9 +67,9 @@ export const SHOTS: Shot[] = [
   s(54, 56, 'vid', {src: 'groove', from: 5.2, cut: true, user: C, cap: 'all the way through'}),
   s(56, 57, 'vid', {src: 'dance_studio', from: 7.6, cut: true, user: C, cap: 'views'}),
   // break 2: the scroll slows, then everything goes quiet
-  slop(57, 57.67, 'bake_sale', '@st.algorithms.hall', 'all proceeds go to proceeds', true),
+  slop(57, 57.67, 'u_bird', '@street.clips.daily', 'he showed up to the block party', true, {fit: 'sq', clip: 'u_bird', from: 9.2}),
   slop(57.67, 58.33, 'u_bull_singer', '@live.music.clips', 'this guy can SING', false, {fit: 'tall'}),
-  slop(58.33, 59, 'movie_algorithm2', '@moviefan_4821', 'this time its personalized'),
+  slop(58.33, 59, 'u_card', '@custom.cards.ai', 'made a card of my favorite guy', false, {fit: 'card'}),
   s(59, 60.35, 'black', {chrome: false}),
   // verse 3: no interface, just her
   lip(60.35, 68.15, 'l06', 113.0, 'mcu_sincere', {chrome: false}),
@@ -90,7 +90,7 @@ export const SHOTS: Shot[] = [
   s(91.5, 92, 'vid', {src: 'dance_studio', from: 0.4, user: C, cap: 'for you'}),
   slop(92, 92.5, 'gym_flyer', '@iron.temple.fit', 'JOIN NOW NOW'),
   s(92.5, 93, 'vid', {src: 'dance_pink', from: 7.2, user: C, cap: 'for you'}),
-  slop(93, 93.5, 'u_paper_city', '@art.daily.ai', 'made this in 4 seconds', false, {fit: 'wide'}),
+  slop(93, 93.5, 'spaghetti_cat', '@amazing.pics.daily', 'he is still driving'),
   s(93.5, 94, 'vid', {src: 'groove', from: 3.4, user: C, cap: 'for you'}),
   slop(94, 94.5, 'passive_income', '@hustle.while.asleep', 'link in bio in link'),
   s(94.5, 95.5, 'vid', {src: 'portrait_2am', from: 0.4, still: 'cu_2am', user: C, cap: 'same time tomorrow'}),

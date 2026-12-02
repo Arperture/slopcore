@@ -77,7 +77,7 @@ const Media: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: number}> 
   if (sh.kind === 'slop') {
     const src = staticFile(`slop/${sh.src}.jpg`);
     // framing: 4:5 box by default; 'tall' fills the frame, 'sq' is a square, 'wide' is a landscape strip
-    const box = sh.fit === 'tall' ? {top: 0, h: H} : sh.fit === 'sq' ? {top: 400, h: W} : sh.fit === 'wide' ? {top: 560, h: 760} : {top: 270, h: 1350};
+    const box = sh.fit === 'tall' ? {top: 0, h: H} : sh.fit === 'sq' ? {top: 400, h: W} : sh.fit === 'wide' ? {top: 560, h: 760} : sh.fit === 'card' ? {top: 150, h: 1620} : {top: 270, h: 1350};
     const fill: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'};
     return (
       <AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
