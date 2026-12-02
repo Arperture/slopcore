@@ -33,7 +33,7 @@ export const SHOTS: Shot[] = [
   // pre-chorus 1: scroll, scroll
   slop(13, 13.25, 'flyer_tires', '@tonys_tire_taco', 'GRAND OPENNING!!! this saterday'),
   slop(13.25, 13.5, 'u_steak_interview', '@pun.news.daily', 'what are you filet?', false, {fit: 'sq'}),
-  slop(13.5, 13.75, 'pumpkin_house', '@cozy.pics.4u', 'why dont pictures like this ever trend'),
+  slop(13.5, 13.75, 'u_egg_salad', '@nostalgia.core', 'Peak humanity.', false, {fit: 'sq'}),
   slop(13.75, 14, 'lone_wolf', '@grindset.wolf', 'read that again.'),
   s(14, 16, 'vid', {src: 'dance_feed', from: 0.2, user: C, cap: 'who do you think'}),
   // chorus 1: she takes the whole screen
@@ -45,18 +45,18 @@ export const SHOTS: Shot[] = [
   s(26, 28, 'vid', {src: 'dance_pink', from: 4.6, cut: true, user: C, cap: 'hate me all the way through'}),
   s(28, 29, 'vid', {src: 'dance_feed', from: 3.2, cut: true, user: C, cap: 'views'}),
   // break 1: slop scroll
-  slop(29, 29.75, 'eagle_bottles', '@grandpa.makes', 'made it with my own hands', true),
-  slop(29.75, 30.5, 'u_spaghetti', '@ai.video.fails', 'it keeps getting better', false, {fit: 'wide', clip: 'u_spaghetti', from: 1.4}),
-  slop(30.5, 31.25, 'u_egg_salad', '@nostalgia.core', 'Peak humanity.', false, {fit: 'sq'}),
-  slop(31.25, 32.1, 'u_couch', '@vhs.memories.1994', 'found this old tape', false, {fit: 'wide', clip: 'u_couch', from: 1.0}),
+  slop(29, 29.75, 'u_spaghetti', '@ai.video.fails', 'it keeps getting better', true, {fit: 'wide', clip: 'u_spaghetti', from: 1.4}),
+  slop(29.75, 30.5, 'u_catphone', '@office.cats.hq', 'per my last email', false, {fit: 'tall', clip: 'u_catphone', from: 1.0}),
+  slop(30.5, 31.25, 'u_couch', '@vhs.memories.1994', 'found this old tape', false, {fit: 'wide', clip: 'u_couch', from: 1.0}),
+  slop(31.25, 32.1, 'u_bigdog', '@dashcam.wild', 'he would not move', false, {fit: 'tall', clip: 'u_bigdog', from: 2.0}),
   // verse 2
   lip(32.1, 36, 'l03', 60.5, 'cu_smirk', {cap: ''}),
   lip(36, 40.3, 'l04', 67.9, 'wu_screens', {cap: 'do you?'}),
   s(40.3, 41, 'vid', {src: 'groove', from: 0.2, still: 'wu_screens', cut: true, user: C, cap: 'do you?'}),
   // pre-chorus 2
   slop(41, 41.34, 'guru_ebook', '@a.i.guru', '10X your 10X'),
-  slop(41.34, 41.67, 'quote_sunset', '@dreams.daily', 'the algorithm will provide'),
-  slop(41.67, 42, 'cabbage_baby', '@amazing.pics.daily', 'so talented'),
+  slop(41.34, 41.67, 'u_card', '@custom.cards.ai', 'made a card of my favorite guy', false, {fit: 'card'}),
+  slop(41.67, 42, 'u_bull_singer', '@live.music.clips', 'this guy can SING', false, {fit: 'tall'}),
   s(42, 44.07, 'vid', {src: 'eyes_motion', from: 0.2, still: 'cu_eyes', user: C, cap: 'counting'}),
   // chorus 2
   lip(44.07, 46, 'l05', 82.9, 'wu_screens', {cap: 'this one\'s for you'}),
@@ -68,8 +68,8 @@ export const SHOTS: Shot[] = [
   s(56, 57, 'vid', {src: 'dance_studio', from: 7.6, cut: true, user: C, cap: 'views'}),
   // break 2: the scroll slows, then everything goes quiet
   slop(57, 57.67, 'u_bird', '@street.clips.daily', 'he showed up to the block party', true, {fit: 'sq', clip: 'u_bird', from: 9.2}),
-  slop(57.67, 58.33, 'u_bull_singer', '@live.music.clips', 'this guy can SING', false, {fit: 'tall'}),
-  slop(58.33, 59, 'u_card', '@custom.cards.ai', 'made a card of my favorite guy', false, {fit: 'card'}),
+  slop(57.67, 58.33, 'u_raccoon', '@trash.panda.tv', 'rough night', false, {fit: 'tall', clip: 'u_raccoon', from: 1.6}),
+  slop(58.33, 59, 'u_crew', '@space.dance.crew', 'logical.', false, {fit: 'tall', clip: 'u_crew', from: 3.0}),
   s(59, 60.35, 'black', {chrome: false}),
   // verse 3: no interface, just her
   lip(60.35, 68.15, 'l06', 113.0, 'mcu_sincere', {chrome: false}),
@@ -86,13 +86,14 @@ export const SHOTS: Shot[] = [
   lip(86.9, 89, 'l09', 159.9, 'cu_smirk', {cap: 'see you tomorrow'}),
   // outro
   s(89, 91, 'black', {cut: true, chrome: false}),
-  slop(91, 91.5, 'wifi_monk', '@inner.peace.daily', 'the wifi is within you', true),
-  s(91.5, 92, 'vid', {src: 'dance_studio', from: 0.4, user: C, cap: 'for you'}),
-  slop(92, 92.5, 'gym_flyer', '@iron.temple.fit', 'JOIN NOW NOW'),
-  s(92.5, 93, 'vid', {src: 'dance_pink', from: 7.2, user: C, cap: 'for you'}),
-  slop(93, 93.5, 'spaghetti_cat', '@amazing.pics.daily', 'he is still driving'),
-  s(93.5, 94, 'vid', {src: 'groove', from: 3.4, user: C, cap: 'for you'}),
-  slop(94, 94.5, 'passive_income', '@hustle.while.asleep', 'link in bio in link'),
-  s(94.5, 95.5, 'vid', {src: 'portrait_2am', from: 0.4, still: 'cu_2am', user: C, cap: 'same time tomorrow'}),
+  slop(91.0000, 91.4625, 'eagle_bottles', '@grandpa.makes', 'nobody will appreciate it', true, {}),
+  slop(91.4625, 91.9250, 'u_wizard', '@gridiron.magic', 'you shall not pass', false, {fit: 'tall', clip: 'u_wizard', from: 1.5}),
+  slop(91.9250, 92.3875, 'pumpkin_house', '@cozy.pics.4u', 'why dont pictures like this ever trend', false, {}),
+  slop(92.3875, 92.8500, 'u_mudrace', '@county.fair.live', 'and theyre off', false, {fit: 'tall', clip: 'u_mudrace', from: 2.6}),
+  slop(92.8500, 93.3125, 'u_news', '@local.news.9', 'restaurant dweller', false, {fit: 'wide', clip: 'u_news', from: 0.3}),
+  slop(93.3125, 93.7750, 'u_boxcar', '@whiskr.motors', 'license and registration', false, {fit: 'tall', clip: 'u_boxcar', from: 3.5}),
+  slop(93.7750, 94.2375, 'wifi_monk', '@inner.peace.daily', 'the wifi is within you', false, {}),
+  slop(94.2375, 94.7000, 'passive_income', '@hustle.while.asleep', 'link in bio in link', false, {}),
+  s(94.7, 95.5, 'vid', {src: 'portrait_2am', from: 0.4, still: 'cu_2am', user: C, cap: 'same time tomorrow'}),
   s(95.5, 97.9, 'black', {chrome: false}),
 ];
