@@ -56,3 +56,5 @@ More videos (Kling 3.0, 10 s, std, no sound):
 - groove, waist up (35O9Vd28eVIzRQMQVxyM): c7266b8854ed8a8cb2fa4eee54fa5dde-1f47fb71-abbe-4ca6-af3a-aba7258cca70_c2pa_1796170035681_7d46da4b.mp4
 - portrait_sincere, 10 s (97HXuMjgfHF48nlHwM4G), from mcu_sincere
 - portrait_2am, 5 s (h0cV56QHsNjWEwOzQz11), from cu_2am
+- portrait_2am file: 336cf424bc6d016eb7fd5ef086767554-942c4cb4-eae6-4f80-992a-f2a572a4d317_c2pa_1796170509158_e721e0dd.mp4
+- portrait_sincere file: 566170057c972ba76ead8eb0a86ab8f5-5f715c43-fd34-4896-886d-a12af68d6ab9_c2pa_1796170537391_a6718899.mp4

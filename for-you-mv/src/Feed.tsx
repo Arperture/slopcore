@@ -31,11 +31,14 @@ const Share: React.FC<{size: number}> = ({size}) => (
 );
 
 /* ------------------------------- media ------------------------------- */
-const Vid: React.FC<{src: string; from: number; start: number; frames: number; style?: React.CSSProperties}> = ({src, from, start, frames, style}) => {
-  if (!HAVE.has(src)) return <Img src={staticFile('img/fb_studio.jpg')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', ...style}} />;
+const Vid: React.FC<{src: string; from: number; start: number; frames: number; sync?: number; still?: string}> = ({src, from, start, frames, sync, still}) => {
+  const fill: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'};
+  if (!HAVE.has(src)) return <Img src={staticFile(`img/${still ?? 'fb_studio'}.jpg`)} style={fill} />;
+  // a lip-sync clip is locked to song time: frame 0 of the clip is the start of its audio window
+  const startFrom = sync === undefined ? Math.round(from * FPS) : Math.max(0, start - Math.round(sync * FPS));
   return (
     <Sequence from={start} durationInFrames={frames} layout="none">
-      <OffthreadVideo src={staticFile(`clips/${src}.mp4`)} startFrom={Math.round(from * FPS)} muted style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', ...style}} />
+      <OffthreadVideo src={staticFile(`clips/${src}.mp4`)} startFrom={startFrom} muted style={fill} />
     </Sequence>
   );
 };
@@ -80,7 +83,7 @@ const Media: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: number}> 
       </AbsoluteFill>
     );
   }
-  if (sh.kind === 'vid') return <Vid src={sh.src!} from={sh.from ?? 0} start={fa - 6} frames={fb - fa + 12} />;
+  if (sh.kind === 'vid') return <Vid src={sh.src!} from={sh.from ?? 0} start={sh.sync === undefined ? fa - 6 : fa} frames={fb - fa + 12} sync={sh.sync} still={sh.still} />;
   if (sh.kind === 'grid') {
     const v = sh.vids ?? [];
     const n = v.length <= 4 ? 2 : 3;
