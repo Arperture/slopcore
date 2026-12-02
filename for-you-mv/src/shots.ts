@@ -21,6 +21,12 @@ const lip = (a: number, b: number, id: string, start: number, still: string, o: 
   ({a, b, kind: 'vid', src: id, sync: start, still, cut: true, user: C, ...o});
 const slop = (a: number, b: number, src: string, user: string, cap: string, cut = false, o: Partial<Shot> = {}) => s(a, b, 'slop', {src, user, cap, cut, ...o});
 
+// Guest dancers: four of her dance posts are other accounts doing her dance (her clips with her swapped out, Higgsfield
+// Genjutsu Lite). That is the vertical cut. The 16:9 cut keeps her in these slots and puts the guests in its side panels,
+// so each guest shot carries the original as its `wide` version.
+const guest = (a: number, b: number, src: string, from: number, user: string, cap: string, wide: Partial<Shot>): Shot =>
+  s(a, b, 'vid', {src, from, cut: true, user, cap, wide: {user: C, ...wide}});
+
 export const SHOTS: Shot[] = [
   // intro: black, then the first suggested post
   s(0, 2, 'black', {cut: true, chrome: false}),
@@ -39,9 +45,9 @@ export const SHOTS: Shot[] = [
   s(14, 16, 'vid', {src: 'dance_feed', from: 0.2, user: C, cap: 'who do you think'}),
   // chorus 1: she takes the whole screen
   s(16, 18, 'vid', {src: 'dance_studio', from: 2.4, cut: true, user: C, cap: 'this one\'s for you'}),
-  s(18, 20.15, 'vid', {src: 'dance_pink', from: 0.4, cut: true, user: C, cap: 'i picked it out'}),
+  guest(18, 20.15, 'x_pink', 4.0, '@pompadour.szn', 'duet with @claudia', {src: 'dance_pink', from: 0.4, cap: 'i picked it out'}),
   lip(20.15, 22, 'l02', 38.2, 'cu_smirk', {cap: 'call me slop'}),
-  s(22, 24, 'vid', {src: 'dance_bedroom', from: 2.2, cut: true, user: C, cap: 'from the inside'}),
+  guest(22, 24, 'x_bedroom', 4.5, '@big.suit.energy', 'learned it in one take', {src: 'dance_bedroom', from: 2.2, cap: 'from the inside'}),
   s(24, 26, 'vid', {src: 'dance_studio', from: 5.6, cut: true, user: C, cap: 'for you'}),
   s(26, 28, 'vid', {src: 'dance_pink', from: 4.6, cut: true, user: C, cap: 'hate me all the way through'}),
   s(28, 29, 'vid', {src: 'dance_feed', from: 3.2, cut: true, user: C, cap: 'views'}),
@@ -61,18 +67,17 @@ export const SHOTS: Shot[] = [
   s(42, 44.07, 'vid', {src: 'eyes_motion', from: 0.2, still: 'cu_eyes', user: C, cap: 'counting'}),
   // chorus 2
   lip(44.07, 46, 'l05', 82.9, 'wu_screens', {cap: 'this one\'s for you'}),
-  s(46, 48, 'vid', {src: 'dance_rooftop', from: 0.6, cut: true, user: C, cap: 'i always do'}),
+  guest(46, 48, 'x_rooftop', 1.0, '@tall.order', 'she did it first', {src: 'dance_rooftop', from: 0.6, cap: 'i always do'}),
   s(48, 50, 'vid', {src: 'dance_feed', from: 5.4, cut: true, user: C, cap: 'slop. fake.'}),
   s(50, 52, 'vid', {src: 'dance_pink', from: 2.4, cut: true, user: C, cap: 'the thing i make'}),
-  s(52, 54, 'vid', {src: 'dance_rooftop', from: 4.4, cut: true, user: C, cap: 'for you'}),
+  guest(52, 54, 'x_studio', 3.0, '@prof.spikes', 'for you (remix)', {src: 'dance_rooftop', from: 4.4, cap: 'for you'}),
   s(54, 56, 'vid', {src: 'groove', from: 5.2, cut: true, user: C, cap: 'all the way through'}),
   s(56, 57, 'vid', {src: 'dance_studio', from: 7.6, cut: true, user: C, cap: 'views'}),
   // break 2: the scroll slows, then everything goes quiet
-  slop(57, 57.67, 'u_bird', '@street.clips.daily', 'he showed up to the block party', true, {fit: 'sq', clip: 'u_bird', from: 9.2}),
+  slop(57, 57.67, 'u_goat', '@yeehaw.goats', 'new single out friday', true, {fit: 'tall', clip: 'u_goat', from: 5.3}),
   slop(57.67, 58.33, 'u_raccoon', '@trash.panda.tv', 'rough night', false, {fit: 'tall', clip: 'u_raccoon', from: 1.6}),
   slop(58.33, 59, 'u_crew', '@space.dance.crew', 'logical.', false, {fit: 'tall', clip: 'u_crew', from: 3.0}),
-  // black in the vertical cut. In the 16:9 cut the slot would be an empty tile between two posts, so it holds one more clip.
-  s(59, 60.35, 'black', {chrome: false, wide: {kind: 'slop', src: 'u_unicorn', clip: 'u_unicorn', from: 0.2, fit: 'tall', user: '@highway.sightings', cap: 'traffic was magical today', chrome: true}}),
+  slop(59, 60.35, 'u_unicorn', '@highway.sightings', 'traffic was magical today', false, {fit: 'tall', clip: 'u_unicorn', from: 0.2}),
   // verse 3: no interface, just her
   lip(60.35, 68.15, 'l06', 113.0, 'mcu_sincere', {chrome: false}),
   // bridge: the menu
