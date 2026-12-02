@@ -60,3 +60,6 @@ More videos (Kling 3.0, 10 s, std, no sound):
 - portrait_sincere file: 566170057c972ba76ead8eb0a86ab8f5-5f715c43-fd34-4896-886d-a12af68d6ab9_c2pa_1796170537391_a6718899.mp4
 - eyes_motion (PixVerse V6, FBuPP0KtBl6WMssJmDTx): cdcf469b-fe80-4aeb-9b02-8025b26942d9_seed812746409_1796170773692_cef5cc5d.mp4
 - sit_motion (PixVerse V6, QaRwGlf9fqRkXZFiQmht): 617c264e-d219-4a81-a1dc-9136a983e513_seed1334001882_1796170777562_e4295922.mp4
+
+More slop (GPT Image 2.5 Sunburst): pumpkin_house (Ky3DiMUSYZFhhWlvc9Ly), gym_flyer (50ifnxMJ0yI7IcUvzZBn), guru_ebook (n23A8j5i0YkAbCvE0qrQ), band_fryday (yWdvA2YIwx2krg1bPv3P)
+Slop round 4: bake_sale (wsrvMOzfqLtLegSAvYmf), wifi_monk (rcCPdPb5vUKdrA3avNL5), cabbage_baby (kCWWzwzWDJtIgj5pJbhK), passive_income (XO6gt6SQNcoJdQQcuPAg)
