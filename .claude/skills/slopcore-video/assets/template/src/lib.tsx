@@ -9,11 +9,13 @@ import {T} from './theme';
 /* ------------------------------- manifest ------------------------------- */
 // public/manifest.json lists what is actually on disk (tools/manifest.py writes it). Anything a shot asks for that
 // is not there yet is drawn as a labelled placeholder, so the edit can be cut before the footage exists.
-type Manifest = {song: boolean; img: string[]; clips: string[]; inserts: string[]; key: string[]; wall: Record<string, number>};
+type Manifest = {song: boolean; img: string[]; clips: string[]; inserts: string[]; key: string[]; wall: Record<string, number>; dur?: Record<string, number>};
 const M = manifest as unknown as Manifest;
 export const HAVE = {song: M.song, img: new Set(M.img), clips: new Set(M.clips), inserts: new Set(M.inserts), key: new Set(M.key)};
 /** Small looping copies for the wall of screens: name -> frame count */
 export const WALL = M.wall;
+/** Length of each clip in seconds: name -> seconds (cut-outs as 'key/<name>') */
+export const DUR: Record<string, number> = M.dur ?? {};
 
 /* ------------------------------- helpers ------------------------------- */
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -50,7 +52,11 @@ export const Still: React.FC<{src: string; pos?: string; zoom?: [number, number]
  *  the clip's source still holds until it does. Other clips start `from` seconds in. */
 export const Vid: React.FC<{src: string; from?: number; start: number; frames: number; sync?: number; still?: string}> = ({src, from = 0, start, frames, sync, still}) => {
   const backup = still && HAVE.img.has(still) ? <Still src={still} /> : null;
-  if (!HAVE.clips.has(src)) return backup ?? <Placeholder label={src} kind={sync === undefined ? 'clip' : 'lip-sync'} />;
+  if (!HAVE.clips.has(src)) {
+    // the clip is not made yet: show its source still, tagged so a contact sheet cannot pass it off as finished
+    if (!backup) return <Placeholder label={src} kind={sync === undefined ? 'clip' : 'lip-sync'} />;
+    return <>{backup}<div style={{position: 'absolute', left: 30, top: 30, background: 'rgba(8,7,12,.8)', color: T.white, fontFamily: T.mono, fontSize: 40, padding: '4px 16px'}}>{sync === undefined ? 'clip' : 'lip-sync'} to make: {src}</div></>;
+  }
   const open = sync === undefined ? start : Math.max(start, Math.round(sync * FPS));     // first frame the clip can play
   const startFrom = sync === undefined ? Math.round(from * FPS) : open - Math.round(sync * FPS);
   return (
@@ -70,9 +76,13 @@ export const Chip: React.FC<{children: React.ReactNode; x?: number; y: number; k
 );
 
 /** Pills of text flying right to left between song times a and b: comments, notifications, error messages.
- *  `turn` (0..1) is how much of the stream has switched from `texts` to `turned` by the end. */
+ *  `turn` (0..1) is the share of pills that say `turned` instead of `texts` once the stream is 60% through; it
+ *  climbs to that from zero, so 1 means the stream has flipped completely for its last 40%.
+ *  The band is y0 downward, `lanes` rows of 86 px. The default sits above her head in most vertical shots; widen
+ *  it only after checking the stills, because a pill across the eyes reads as a mistake. */
 export const Storm: React.FC<{t: number; a: number; b: number; n: number; texts: string[]; turned?: string[]; turn?: number; seed: string; w?: number; y0?: number; lanes?: number}> =
-  ({t, a, b, n, texts, turned = [], turn = 0, seed, w = 1080, y0 = 250, lanes = 9}) => {
+  ({t, a, b, n, texts, turned = [], turn = 0, seed, w = 1080, y0 = 170, lanes = 3}) => {
+    if (b <= a) return null;
     if (t < a - 0.2 || t > b + 3 || !texts.length) return null;
     return (
       <AbsoluteFill style={{pointerEvents: 'none', overflow: 'hidden'}}>
@@ -82,7 +92,7 @@ export const Storm: React.FC<{t: number; a: number; b: number; n: number; texts:
           const speed = (420 + random(`${seed}s${i}`) * 420) * (w > 1600 ? 1.5 : 1);
           const x = w + 20 - (t - t0) * speed;
           if (x < -700) return null;
-          const useTurned = turned.length > 0 && random(`${seed}k${i}`) < turn * ((t0 - a) / (b - a));
+          const useTurned = turned.length > 0 && random(`${seed}k${i}`) < turn * clamp01((t0 - a) / (b - a) / 0.6);
           const txt = useTurned ? turned[Math.floor(random(`${seed}q${i}`) * turned.length)] : texts[Math.floor(random(`${seed}h${i}`) * texts.length)];
           const y = y0 + Math.floor(random(`${seed}y${i}`) * lanes) * 86;
           const big = random(`${seed}b${i}`) < 0.18;
@@ -96,6 +106,17 @@ export const Storm: React.FC<{t: number; a: number; b: number; n: number; texts:
       </AbsoluteFill>
     );
   };
+
+/** Text being typed: the part of `text` on screen at time t, when typing starts at `a` at `cps` characters a second */
+export const typed = (text: string, t: number, a: number, cps = 18) => text.slice(0, Math.max(0, Math.floor((t - a) * cps)));
+
+/** A labelled meter: battery, memory, health score. `v` runs 0..1, `k` is its appearance (0..1) */
+export const Meter: React.FC<{label: string; v: number; x?: number; y: number; w?: number; k?: number; color?: string}> = ({label, v, x = 44, y, w = 420, k = 1, color = T.accent2}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: w, opacity: k, fontFamily: T.mono, fontSize: 40, color: T.white, textShadow: T.shadow}}>
+    <div style={{display: 'flex', justifyContent: 'space-between'}}><span>{label}</span><span>{Math.round(clamp01(v) * 100)}%</span></div>
+    <div style={{height: 14, background: 'rgba(255,255,255,.22)', borderRadius: 7, overflow: 'hidden', marginTop: 4}}><div style={{width: `${clamp01(v) * 100}%`, height: '100%', background: color}} /></div>
+  </div>
+);
 
 /** Film grain, re-seeded 15 times a second */
 export const Grain: React.FC<{t: number; amt: number}> = ({t, amt}) => {

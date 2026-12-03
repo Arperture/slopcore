@@ -6,7 +6,7 @@ export type Line = {sec: string; s: number; e: number; text: string; words: numb
 export const TITLE = timing.title as string;
 export const LINES = timing.lines as unknown as Line[];
 export const D = timing.downbeats as number[];
-/** [name, start seconds, end seconds]. Names: intro, v1, pre1, ch1, br, outro ... (ch* = chorus) */
+/** [name, start seconds, end seconds]. Names are the ones given to tools/build_timing.py: intro, v1, pre1, ch1, bridge, outro ... (ch* = chorus) */
 export const SECTIONS = timing.sections as unknown as [string, number, number][];
 export const DURATION = timing.duration as number;
 export const FPS = 30;
@@ -36,8 +36,10 @@ export const isChorus = (sec: string) => sec.startsWith('ch');
 export const snap = (t: number) => (t <= D[0] || t >= D[D.length - 1] ? t : bar(Math.round(barAt(t))));
 /** Chorus ranges in seconds, snapped to downbeats so the hit on each chorus lands on the one */
 export const CHORUSES: [number, number][] = SECTIONS.filter(([n]) => isChorus(n)).map(([, a, b]) => [snap(a), snap(b)]);
-/** [start, end] of a section in seconds; [0, 0] if there is no section of that name */
+/** [start, end] of a section in seconds. A name that is not in the timing stops the render with a clear message,
+ *  because a silently wrong time puts a gag at the start of the video. */
 export const section = (name: string): [number, number] => {
   const s = SECTIONS.find(([n]) => n === name);
-  return s ? [s[1], s[2]] : [0, 0];
+  if (!s) throw new Error(`No section named "${name}" in data/timing.json. Sections: ${SECTIONS.map(([n]) => n).join(', ')}`);
+  return [s[1], s[2]];
 };

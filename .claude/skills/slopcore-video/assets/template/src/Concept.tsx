@@ -12,7 +12,7 @@ import {AbsoluteFill} from 'remotion';
 import {LINES, TITLE, bar, section} from './data';
 import {Shot} from './shots';
 import {T} from './theme';
-import {Chip, Storm, Placeholder, inOut} from './lib';
+import {Chip, Storm, Placeholder, inOut} from './lib';   // also there: tw, typed, Meter, fmt, clamp01
 
 const DEMO = TITLE === 'Demo';   // the examples below only draw in the untouched template
 
@@ -40,7 +40,8 @@ export const ShotOverlay: React.FC<{sh: Shot; i: number; t: number; compact?: bo
 };
 
 /** Fixed over the frame in the 1080x1920 vertical design: system messages, counters, menus, meters.
- *  In the 16:9 cut it is drawn inside the centre panel during verses. Keep it clear of her face and of the lyric
+ *  In the 16:9 cut it is drawn inside the centre panel, scaled to about 56%, in the carousel (verses) and quiet
+ *  layouts only. Anything that must also show in the 16:9 choruses or over the wall goes in `WideOverlay`. Keep it clear of her face and of the lyric
  *  (lyric sits at the bottom; the top 250-700 px band is usually free). */
 export const Overlay: React.FC<{t: number; f: number}> = ({t}) => {
   if (!DEMO) return null;
@@ -52,6 +53,11 @@ export const Overlay: React.FC<{t: number; f: number}> = ({t}) => {
     </>
   );
 };
+
+/** 16:9 only: drawn over the whole 1920x1080 frame in every layout. `mode` is the layout of the current shot
+ *  ('carousel' | 'thirds' | 'wall' | 'quiet'). Use it for the pieces of interface that the panels would hide or
+ *  shrink: a counter in a corner during the chorus, a meter along the top. The lyric owns the bottom 300 px. */
+export const WideOverlay: React.FC<{t: number; f: number; mode: string}> = () => null;
 
 /** Things that fly across the frame, usually in the choruses. The 16:9 cut passes its own width and lanes. */
 export const Storms: React.FC<{t: number; w?: number; y0?: number; lanes?: number}> = ({t, w, y0, lanes}) => {

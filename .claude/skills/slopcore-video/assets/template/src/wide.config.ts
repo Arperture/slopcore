@@ -5,15 +5,19 @@
 //   wall      sections named in `wall`: rows of small screens sliding in opposite directions, the performer in front
 //   quiet     sections in QUIET (lyrics.ts): one panel over a soft blurred copy of itself
 export const WIDE = {
-  /** Split choruses into thirds. Needs at least two POOL clips on disk; otherwise choruses stay in the carousel. */
+  /** Split choruses into thirds (needs two or more names in POOL; clips not made yet show as placeholders) */
   thirds: true,
-  /** Sections that use the wall of screens, usually the last chorus: e.g. ['ch3']. Needs tools/wall.sh to have run. */
+  /** Sections that use the wall of screens, usually the last chorus: e.g. ['ch3']. Needs at least six wall tiles and inserts together
+   *  (tools/bake.sh <name> --wall makes a tile); until then those sections fall back to the carousel. */
   wall: [] as string[],
   /** Wall tiles to leave out (clip names), e.g. a quiet close-up that does not belong on the wall */
   wallExclude: [] as string[],
   /** The performer cut out in front of the wall: public/key/<src>.webm (tools/key.py), placed in bars.
    *  `sync` = song time of a lip-sync clip's audio window; otherwise `from` = start offset in seconds.
-   *  Without cutouts the current shot floats in a centre panel instead. */
+   *  Without cutouts the current shot floats in a centre panel instead.
+   *  While a cutout is on screen the cut list's own shot is NOT drawn (the wall and the cutout replace it), unless
+   *  its bars are listed in `wallPanels`. One entry plays one stretch of one clip: a 10 s cut-out covers about five
+   *  bars at 120 BPM, so a whole chorus needs several entries (different clips, or the same one from different `from`). */
   cutouts: [] as {src: string; a: number; b: number; from?: number; sync?: number; h?: number; bottom?: number}[],
   /** Bars (within wall sections) where the current shot floats as an opaque centre panel over the cutout: [a, b] */
   wallPanels: [] as [number, number][],

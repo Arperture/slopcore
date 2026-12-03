@@ -33,7 +33,8 @@ export const lip = (a: number, b: number, id: string, start: number, still: stri
 export const insert = (a: number, b: number, src: string, user: string, cap: string, o: Partial<Shot> = {}): Shot =>
   s(a, b, 'insert', {src, user, cap, enter: 'scroll', ...o});
 
-/** Clips that can fill the side panels and the wall in the 16:9 cut: full-body performance, 8 seconds or longer */
+/** Clips that fill the side panels of the 16:9 choruses: full-body performance, 10 seconds long.
+ *  A side panel holds one clip for two bars (about 4 s at 120 BPM, 6 s at 80), starting somewhere inside it. */
 export const POOL: string[] = ['dance_a', 'dance_b', 'dance_c', 'dance_d'];
 
 export const SHOTS: Shot[] = [

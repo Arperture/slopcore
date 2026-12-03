@@ -74,14 +74,17 @@ python3 tools/build_timing.py --title "Title" --suno-id <audio id> \
   --sections intro,v1,pre1,ch1,v2,pre2,ch2,v3,bridge,ch3,outro --add break1@b29,break2@b58
 ```
 
-- One name per stanza, in order. Repeat a name to merge neighbouring stanzas into one section.
+- One name per stanza, in order. Repeat a name to merge neighbouring stanzas into one section. The names are
+  yours (`bridge`, `br`, `drop`): the edit refers to sections by exactly these names, and a misspelled one is
+  reported by the lint or stops the render.
 - Names starting `ch` are choruses: bigger lyric, beat pulse, white hit on the downbeat, thirds in the 16:9 cut.
 - `--add name@bN` (bar number) or `name@seconds` marks a stretch with no lyric: an instrumental break, the outro.
   Find them by looking for gaps between a stanza's last line and the next stanza in the printed table.
 
 It writes `data/timing.json` and prints the table you will work from for the rest of the project: every section
-with its bars, every line with its index, start time and bar. Keep that output (re-run the command to see it
-again).
+with its bars, every line with its index, start and end time and bar. Print it again at any time, in any later
+session, with `python3 tools/table.py` (`--words` adds every word's index and time; `tools/table.py 12 13`
+shows just those lines).
 
 Read its warnings:
 

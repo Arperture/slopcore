@@ -8,14 +8,17 @@ import {WIDE_SHOTS as SHOTS, Shot, POOL} from './shots';
 import {T} from './theme';
 import {QUIET} from './lyrics';
 import {WIDE} from './wide.config';
-import {HAVE, WALL, Still, Placeholder, Grain, tw, clamp01, cover} from './lib';
+import {HAVE, WALL, Still, Placeholder, Grain, tw, clamp01, cover, DUR} from './lib';
 import {Media, ShotLayer, Lyrics, insertBox} from './Stage';
-import {Custom, Overlay, Storms} from './Concept';
+import {Custom, Overlay, Storms, WideOverlay} from './Concept';
 
 const W = 1920, H = 1080;
 const PW = 608;                    // a 9:16 panel at full height
 const ease = Easing.inOut(Easing.cubic);
-const pool = POOL.filter((c) => HAVE.clips.has(c));
+// side-panel clips: the ones on disk, or (before any exist) the whole list drawn as placeholders, so the
+// chorus layout can be judged in previz
+const onDisk = POOL.filter((c) => HAVE.clips.has(c));
+const pool = onDisk.length >= 2 ? onDisk : POOL;
 const wallVids = Object.keys(WALL).filter((k) => !WIDE.wallExclude.includes(k));
 const wallStills = [...HAVE.inserts];
 
@@ -60,7 +63,7 @@ const Poster: React.FC<{sh: Shot}> = ({sh}) => {
     );
   }
   if (sh.kind === 'grid') return <Still src={sh.vids?.[0]?.[0] ?? 'grid'} />;
-  // img, or a clip: its `still`, else a still with the clip's own name (bake one with tools/poster.sh)
+  // img, or a clip: its `still`, else a still with the clip's own name (tools/bake.sh <name> --poster <second> makes one)
   const still = sh.kind === 'img' ? sh.src! : sh.still && HAVE.img.has(sh.still) ? sh.still : sh.src!;
   return <Still src={still} pos={sh.pos} />;
 };
@@ -112,12 +115,16 @@ const Thirds: React.FC<{t: number; f: number}> = ({t, f}) => {
     let from = ((seg * 1.3 + p * 1.7) % 5) + 0.3;
     const guest = WIDE.guests[`${p}-${seg}`];
     if (guest && HAVE.clips.has(guest[0])) { src = guest[0]; from = guest[1]; }
+    // never start so late that the clip runs out before the panel changes
+    if (DUR[src]) from = Math.max(0, Math.min(from, DUR[src] - len / FPS - 0.2));
     return (
       <div style={{position: 'absolute', left: p === 0 ? 0 : W - PWD, top: 0, width: PWD, height: H, overflow: 'hidden', background: T.bg}}>
         <div style={{position: 'absolute', inset: 0, transform: `scale(${kick})`}}>
-          <Sequence key={`${p}-${seg}`} from={start} durationInFrames={len} layout="none">
-            <OffthreadVideo src={staticFile(`clips/${src}.mp4`)} startFrom={Math.round(from * FPS)} muted style={cover} />
-          </Sequence>
+          {HAVE.clips.has(src) ? (
+            <Sequence key={`${p}-${seg}`} from={start} durationInFrames={len} layout="none">
+              <OffthreadVideo src={staticFile(`clips/${src}.mp4`)} startFrom={Math.round(from * FPS)} muted style={cover} />
+            </Sequence>
+          ) : <Placeholder label={src} kind="side panel" />}
         </div>
       </div>
     );
@@ -246,7 +253,8 @@ export const Wide: React.FC = () => {
         {mode === 'thirds' && <Thirds t={t} f={f} />}
         {mode === 'quiet' && <Quiet t={t} f={f} />}
         {mode === 'wall' && <WallScene t={t} f={f} t0={bar(SHOTS[i0].a)} />}
-        <Storms t={t} w={W} y0={70} lanes={7} />
+        <Storms t={t} w={W} y0={36} lanes={2} />
+        <WideOverlay t={t} f={f} mode={mode} />
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,7,12,0) 58%, rgba(8,7,12,.8) 100%)', pointerEvents: 'none', opacity: mode === 'quiet' ? 0.6 : 1}} />
         <Lyrics t={t} wide />
         <AbsoluteFill style={{background: T.white, opacity: flash * 0.5, pointerEvents: 'none'}} />

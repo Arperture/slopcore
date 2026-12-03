@@ -8,8 +8,10 @@ parameters change faster than this file.
 
 ## The shot plan (decision 3)
 
-Write it from the cut list, not from imagination: every `src` in `src/shots.ts` that shows as a placeholder is a
-thing to make. A three-minute video with a lip-synced performer has needed about:
+Write it from the cut list, not from imagination, and save it as `shot_plan.md` in the project.
+`node tools/lint.mjs` lists everything the edit asks for that is not on disk. Add what it cannot see: the
+full-body still each performance clip is generated from, the pink-backdrop source for any cut-out, and the
+thumbnail close-up (`THUMB.img`). A three-minute video with a lip-synced performer has needed about:
 
 | Kind | How many | Where it goes | Notes |
 |---|---|---|---|
@@ -42,7 +44,9 @@ environment documentation and propose adding them; do not work around it).
 
 Start from `assets/claudia/sheet.jpg` (three-panel character sheet; only the right panel shows her face, which
 is what the image model wants) and `assets/claudia/face.jpg`. Upload both once and pass them as
-`image_references` to every still.
+`image_references` to every still. The other two files there are finished stills from For You that can be
+baked and used as they are, for nothing: `cu_smirk.jpg` (close-up, pink backdrop, good for lip-sync and
+thumbnails) and `fb_studio.jpg` (full body, white studio, good for a dance clip).
 
 - Model: `gpt_image_2_6`, `aspect_ratio` 9:16, 2K, high quality. Check `models_explore` if it is refused.
 - One prompt per setting. Open every prompt with the identity block, then the setting, then framing:
@@ -104,9 +108,12 @@ This is what makes it a performance, and it has the most rules.
     {"id": "l02", "s": 38.2, "d": 7, "img": "cu_smirk"}]
    ```
 
-   `s` about half a second before the first word, `d` whole seconds from 4 to 15, covering the last word plus
-   half a second. The shot in the cut list must sit inside the window, so make the window a little longer than
-   the shot. Different stills for neighbouring windows, or cuts between them jump.
+   Set the window from the shot, not the other way round. Decide the shot's bars first (lip-sync shots start on
+   a bar or quarter bar like every other shot). Then `s` = the earlier of the shot's start time and half a
+   second before the first word, rounded down to a tenth; `d` = whole seconds, 4 to 15, reaching past the
+   shot's end and the last word by half a second (`tools/table.py <line>` shows both). The window may be longer
+   than the shot; the shot must not be longer than the window. Different stills for neighbouring windows, or
+   cuts between them jump.
 2. `python3 tools/lip_cut.py` validates and writes `audio/<id>.mp3`.
 3. Upload each mp3 (content type `audio/mpeg`) and make sure each still is uploaded.
 4. Generate with `generate_video_batch`, model `minimax_h3`: `aspect_ratio` 9:16, `duration` = the window's `d`,

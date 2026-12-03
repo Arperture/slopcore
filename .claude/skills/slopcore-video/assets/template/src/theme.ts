@@ -1,6 +1,6 @@
 // The look of this video: change these per concept. Fonts must be loaded in fonts.ts (files in public/fonts).
 export const T = {
-  bg: '#08070C',
+  bg: '#08070C',         // keep this near-black: pill, panel and thumbnail backings are tinted to match it
   accent: '#FF2E88',     // chorus words, hearts, the hot colour
   accent2: '#35E8FF',    // verse emphasis, system text
   white: '#FFFFFF',

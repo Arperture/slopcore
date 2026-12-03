@@ -47,8 +47,9 @@ How the three existing videos fill the slots that matter:
 
 Write the whole lyric before asking. Structure that has worked: spoken intro (two short lines, in the
 interface's own voice: "Suggested for you."), verse, pre-chorus, chorus, verse, pre-chorus, chorus, a quieter
-third verse or bridge, last chorus with the turn, one spoken outro line. Around 40 to 45 lines sings in about
-three minutes at 125 to 130 BPM.
+third verse or bridge, last chorus with the turn, one spoken outro line. Aim for 36 to 40 lines at 125 to 130
+BPM: For You had 44 lines and came out at 3:01, one second too long to post whole as a Short. Slower songs need
+fewer lines still.
 
 - Put a blank line between sections and a tag before each: `[Intro - spoken]`, `[Verse 1]`, `[Pre-Chorus]`,
   `[Chorus]`, `[Bridge - quiet, close]`, `[Outro - spoken]`. The blank lines matter later: the timing tool uses
@@ -58,12 +59,15 @@ three minutes at 125 to 130 BPM.
   cover the picture.
 - Concrete nouns over abstractions ("a post at 2 a.m.", "nine thousand hearts by lunch"). Every concrete image
   is a possible shot or gag.
-- Mark the gag lines in the brief so the edit can find them.
+- List the gag lines in the brief's GAGS slot, quoted, so the edit can find them. Do not put marks or notes
+  inside the lyric itself: the lyric goes to Suno exactly as written and anything in it may be sung.
 - No real people's names, no brand names she could be sued over, nothing that punches down at users: she teases
   "you", she does not sneer at a group.
 
 ## What to send (decision 1)
 
-One message: the brief, then the full lyric, then one line asking for a yes or changes. Lead with your
-recommendation if you are offering alternatives (two titles, two possible turns). Do not start Suno until the
+Save the brief and the lyric as `brief.md` in the project folder (create the project first: the scaffold script
+refuses a folder that already has files in it). Then one message: the brief, then the full lyric, then one line
+asking for a yes or changes. Lead with your recommendation if you are offering alternatives (two titles, two
+possible turns). Do not start Suno until the
 lyric is approved: every regenerated song costs credits and re-times everything.

@@ -42,24 +42,28 @@ aspect ratios, lip-sync locking, thumbnails, encoding, delivery) is the same eve
 
 ## Stages
 
-Read the reference file for a stage when you reach it, not before.
+Read the reference file for a stage when you reach it. Start every new video by creating its project folder:
+the brief, the song tools and everything after live inside it.
+
+```bash
+bash <this skill>/scripts/new_project.sh <repo>/<slug>-mv     # must not exist yet; takes seconds
+```
 
 ### 1. Brief and lyric → `references/brief.md`
 Turn the idea into a one-page brief: the subject, who is singing and to whom, the one interface the video lives
 in, three or four sight gags tied to specific lyric lines, the look, and the sound. Write the full lyric with
-section tags. Send brief and lyric together (decision 1). Nothing else starts until he says yes, because every
-later stage is built on the lyric's exact words.
+section tags. Save both as `brief.md` in the project. Send brief and lyric together (decision 1). Nothing else
+starts until he says yes, because every later stage is built on the lyric's exact words.
 
 ### 2. Song and timing → `references/song.md`
 Generate two takes in Suno, describe each from `audio-listen`, let him pick (decision 2), download, then run
 `tools/song.sh` and `tools/build_timing.py`. The result, `data/timing.json`, is the clock for the whole video:
 every word's time, every bar, every section.
 
-### 3. Project and previz → `references/edit.md`
-Create the project with `scripts/new_project.sh <folder>` as soon as the song is timed. Write the cut list
-(`src/shots.ts`) against the timing table before any footage exists: missing media render as labelled
-placeholders, so the structure of the video can be checked, and the footage list falls out of the cut list
-instead of being guessed.
+### 3. Previz → `references/edit.md`
+Write the cut list (`src/shots.ts`) and the lip-sync windows (`audio/clips.json`) against the timing table
+(`python3 tools/table.py`) before any footage exists: missing media render as labelled placeholders, so the
+structure of the video can be checked, and the footage list falls out of the cut list instead of being guessed.
 
 ### 4. Footage → `references/footage.md`
 From the cut list, write the shot plan: stills of the performer, performance clips, lip-sync windows, slop
@@ -90,9 +94,10 @@ download links (decision 5).
   src/lyrics.ts           emphasised words, skipped lines, quiet sections     <- edit per video
   src/theme.ts            colours and fonts                                   <- edit per video
   src/wide.config.ts      16:9 layout choices                                 <- edit per video
-  src/Thumb.tsx           thumbnail text and placement (THUMB at the top)     <- edit per video
+  src/Thumb.tsx           thumbnail text and placement (THUMB at the top)     <- edit per video (see delivery.md)
+  brief.md  shot_plan.md  the brief with the lyric, and the footage plan      <- written per video
   src/Stage.tsx Wide.tsx Main.tsx lib.tsx data.ts      the engine: leave alone unless the video needs a new device
-  tools/                  song, timing, bake, lip-sync, lint, render, check, deliver, shorts
+  tools/                  song, timing, table, bake, still, lip-sync, lint, render, check, deliver, shorts
   stills.mjs              contact sheets: the main way to look at the edit
 ```
 
@@ -100,7 +105,8 @@ Two rules hold the whole thing together, and breaking either is how videos drift
 
 1. **Everything on screen is a function of song time.** Cuts are written in bars (`bar(n)`), gags are timed from
    lyric words (`LINES[i].words[j]`). Never type a time in seconds into the edit by hand; if the song is re-timed,
-   hand-typed seconds are silently wrong and bar and word references are still right.
+   hand-typed seconds are silently wrong and bar and word references are still right. The stills tool takes the
+   same references (`b16`, `L8.3`), so checking a moment never needs a conversion either.
 2. **Lip-sync clips are locked to the song, not to the shot.** A clip generated from the audio window starting
    at 38.2 s is drawn so its frame N is always at song time 38.2 + N/30, wherever the shot begins. So a lip-sync
    shot can be trimmed freely, but only inside its window. `tools/lint.mjs` enforces this.

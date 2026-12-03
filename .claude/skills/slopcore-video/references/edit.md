@@ -23,8 +23,9 @@ tested on. Leave it unless Drew asks to upgrade.
 
 ## The cut list: `src/shots.ts`
 
-One line per shot, `a` and `b` in bars, shots back to back from bar 0 to the end of the song. Work from the
-section table printed by `tools/build_timing.py`.
+One line per shot, `a` and `b` in bars, shots back to back from bar 0 to the first whole bar at or after the
+end of the song. Work from the timing table: `python3 tools/table.py` prints the sections with their bars, every
+line with its index, and the bar to end on; `--words` adds the word indexes.
 
 ```ts
 perf(16, 18, 'dance_studio', 1.0, 'the hook', {enter: 'glitch'}),   // performance clip, from 1.0 s in
@@ -56,8 +57,11 @@ How the three existing videos are paced, as a starting grammar:
 Rules the engine relies on:
 
 - Shots must not leave gaps or overlap, and the last one must reach the end of the song.
-- A lip-sync shot must lie inside its window (`start` to `start + d`). Quarter-bar starts (20.25) are normal for
-  this; the still holds for the few frames before a window opens.
+- Every `lip()` shot needs its window in `audio/clips.json` (`{"id": "l02", "s": 38.2, "d": 7, "img": "cu_smirk"}`:
+  `s` window start in seconds, `d` whole seconds 4 to 15, `img` the still it will be generated from), written
+  now, at previz, because the lint checks shots against it. `references/footage.md` (Lip-sync, step 1) has the
+  rule for choosing `s` and `d`. The shot must lie inside its window; the `start` argument of `lip()` is the
+  window's `s`.
 - `from + shot length` must not exceed the clip's length.
 - A shot's `wide: {...}` gives a different shot for the same slot in the 16:9 cut (a `tall` insert that does not
   work in a narrow panel, say).
@@ -73,7 +77,7 @@ insert can play a clip inside its frame with `clip: '<name>'`; `src` is then its
 The engine sets every sung line word by word, big, at the bottom, one line at a time. Edit only the exceptions:
 
 - `EMPH`: line index -> word indexes to hit harder (bigger, coloured). Two or three words per line at most: the
-  hook word, the insult, the number. Indexes are in the timing table.
+  hook word, the insult, the number. `python3 tools/table.py --words` lists every word with its index.
 - `SKIP`: lines the concept layer shows itself (a line typed into a chat box should not also appear as lyric).
 - `QUIET`: sections set small and centred with no beat effects.
 - `LYRIC.right`: raise it if the concept has a rail down the right edge, so lines wrap clear of it.
@@ -81,7 +85,7 @@ The engine sets every sung line word by word, big, at the bottom, one line at a 
 
 ## The concept layer: `src/Concept.tsx`
 
-This file is the video's idea. Four hooks, all optional:
+This file is the video's idea. Five hooks, all optional:
 
 | Hook | Drawn | Use it for |
 |---|---|---|
@@ -89,6 +93,7 @@ This file is the video's idea. Four hooks, all optional:
 | `Overlay` | fixed over the whole frame | counters, meters, system messages, menus, the gags |
 | `Storms` | across the frame, usually in choruses | comments, notifications, error toasts flying past |
 | `Custom` | a whole shot (`kind: 'custom'`) | scenes with no footage: a post being typed, a loading screen |
+| `WideOverlay` | 16:9 only, over the whole frame in every layout | what the panels would hide or shrink (see the 16:9 section) |
 
 Time everything from the song:
 
@@ -107,8 +112,10 @@ const [c1a, c1b] = section('ch1');                 // a section, in seconds
 <Storm t={t} a={c3a} b={c3b} n={60} seed="c" texts={HATE} turned={LOVE} turn={0.9} />
 ```
 
-Building blocks in `src/lib.tsx`: `tw` (tween from a time), `inOut` (appear and leave), `Chip` (small label),
-`Storm` (stream of pills), `fmt` (1.2K, 4.8M), `Grain`, `Placeholder`. `pulse(t)` in `data.ts` is 1 on each
+Building blocks in `src/lib.tsx`: `tw` (tween from a time), `inOut` (appear and leave), `Chip` (small label or
+toast), `typed(text, t, start)` (text typing itself out), `Meter` (a labelled bar: battery, memory, score),
+`Storm` (stream of pills), `fmt` (1.2K, 4.8M), `Grain`, `Placeholder`. `section('name')` stops the render if
+the name is not in the timing, so a typo cannot quietly move a gag to the start of the video. `pulse(t)` in `data.ts` is 1 on each
 beat and falls to 0: scale or brighten things with it in choruses.
 
 What makes a gag work here:
@@ -118,14 +125,17 @@ What makes a gag work here:
   autocomplete, an error dialog. No invented widgets that need explaining.
 - **Three or four per video**, each on screen long enough to read (text needs at least half a second per three
   words). More than that and none land.
-- **Keep it off her face.** In the vertical frame the lyric owns the bottom third and her face is usually in the
-  upper middle; the band from 250 to 700 px from the top and the right edge are the safe places. Check every gag
-  in a still at its own time.
+- **Keep it off her face.** Where her face is depends on the shot. In the 1080x1920 frame a close-up has her
+  fringe from about 450 px down, eyes near 780, mouth near 1050; a full-body shot has her head between about 250
+  and 500. The lyric owns roughly 1250 to 1500. So: over close-ups the safe band is the top 150 to 420 px and
+  the strip between chin and lyric; over full-body shots it is the sides and below the knees. `Storm` defaults
+  to three lanes at the very top for this reason. A gag that sits on a particular shot should be placed for that
+  shot, and every gag checked in a still at its own time (`node stills.mjs gags "L21.2,L30"`).
 - **Text is drawn in code, never generated.** Generated footage has blank screens; anything readable is type from
   here, so it is spelled as intended (including the deliberate typos).
 
-A new device that more than one video would want (a meter, a typed line, a toast) belongs in `lib.tsx`, not in
-`Concept.tsx`.
+A new device that more than one video would want belongs in `lib.tsx`, not in `Concept.tsx`; copy it back to the
+skill's template afterwards.
 
 ## The look: `src/theme.ts`
 
@@ -136,8 +146,8 @@ different pair is the fastest way to make a new video not look like the last one
 
 ## The 16:9 cut: `src/wide.config.ts`
 
-Same cut list, same concept layer, laid out as vertical panels because the footage is vertical. Each shot gets a
-layout from the section it starts in:
+Same cut list, laid out as vertical panels because the footage is vertical. Each shot gets a layout from the
+section it starts in:
 
 - **carousel** (verses, default): the shot in the middle with the interface, its neighbours dimmed either side
 - **thirds** (choruses): three panels; side panels play `POOL` clips (shots.ts), changing every two bars
@@ -150,15 +160,39 @@ For the wall, the performer can be a true cut-out: generate or reuse a clip shot
 run `tools/manifest.py`, and list it in `WIDE.cutouts` with its bars. Without cut-outs the current shot floats
 in a centre panel, which is fine.
 
+What the concept layer does in 16:9, which is less than in the vertical cut:
+
+| | carousel | thirds | wall | quiet |
+|---|---|---|---|---|
+| `ShotOverlay` (per-shot interface) | yes, compact | no | no | no |
+| `Overlay` (gags, counters) | inside the centre panel, at 56% size | no | no | inside the panel |
+| `Storms` | two lanes across the top of the whole frame | same | same | same |
+| `WideOverlay` | yes | yes | yes | yes |
+
+So a gag in a verse appears in both cuts, small in 16:9: make its type at least 44 px in the vertical design or
+it is unreadable there. A gag or counter in a chorus does not appear in 16:9 at all unless it is also drawn in
+`WideOverlay`, which gets the full 1920x1080 frame and the current layout name. Decide for each chorus gag
+whether the 16:9 cut needs it; a corner counter usually does, a menu usually does not.
+
+On the wall, a cut-out replaces the cut list's shot for its bars: a lip-sync shot under a cut-out is not seen
+unless those bars are in `WIDE.wallPanels` (which floats the shot as a centre panel) or the cut-out is itself
+the keyed lip-sync clip (give it `sync`). One cut-out entry plays one stretch of one clip, so a chorus needs
+several.
+
 Check the 16:9 cut on its own sheets: lyric lines are longer on one row, panels crop differently, and a gag
-placed for the vertical frame can land on a face in the carousel.
+placed for the vertical frame can land on a face in the carousel. Before footage exists the carousel and thirds
+layouts preview with placeholders; the wall cannot (it is made of the footage), so those sections show as the
+carousel until six tiles and inserts exist. Re-check them when the footage is in.
 
 ## Checking with stills
 
 ```bash
-node stills.mjs v1 "9,11,13,15,17,19,21,23" 4            # vertical, 4 columns
-node stills.mjs ch1-wide "31,33,35,37,39,41" 3 Wide 0.35  # the 16:9 cut
+node stills.mjs v1 "b4,b6,b8,b10,L3,L4.5,b12,b12.5" 4         # vertical, 4 columns
+node stills.mjs ch1-wide "b16,b18,b20,L9.2,b24,b26" 3 Wide 0.35  # the 16:9 cut
 ```
+
+A time is a bar (`b16`, `b16.5`), a lyric line (`L5`: just after line 5 starts), a word (`L5.3`: word 3 of
+line 5) or plain seconds, each optionally shifted (`b16-0.05`, `L5.3+0.4`).
 
 Sheets land in `renders/qa/`. Read them (they are images) at every step; this is the only way you see the video.
 
@@ -166,11 +200,12 @@ Sheets land in `renders/qa/`. Read them (they are images) at every step; this is
   moment of each gag, the last word of long lyric lines (the widest the type gets).
 - Look for: type over a face or over other type, a caption running off the frame, a placeholder left in, a cut
   that lands mid-word, the wrong clip, a still where a clip should be, an empty frame.
-- Around every cut that matters, sample two times a frame apart (for example 30.40 and 30.47) to see both sides.
+- Around every cut that matters, sample both sides: `b16-0.05` and `b16`.
 - Run one render process at a time; several at once hang. A sheet of ten stills takes under a minute.
 
 Send Drew sheets of the vertical cut section by section before the first full render (decision 4), each with one
-line on what he is looking at. Then render (`references/delivery.md`).
+line on what he is looking at. Then render (`references/delivery.md`). The thumbnail (`src/Thumb.tsx`) is set up
+at that stage too; its instructions are in the delivery reference.
 
 ## When the engine needs changing
 

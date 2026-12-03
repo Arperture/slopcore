@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build data/timing.json, the clock the whole video runs on, from Suno's word alignment and beat analysis.
 
-  tools/build_timing.py --title "For You" --suno-id <audio id> --sections intro,v1,pre1,ch1,v2,pre2,ch2,br,ch3
+  tools/build_timing.py --title "For You" --suno-id <audio id> --sections intro,v1,pre1,ch1,v2,pre2,ch2,bridge,ch3
                         [--add break1@55.3,outro@b88] [--align file.json] [--analysis file.json]
 
   --sections  one name per stanza of the lyric, in order (a stanza ends at a blank line). Names starting with "ch"
@@ -11,9 +11,9 @@
               them the script looks through this machine's Claude session logs for the results of those two calls
               for --suno-id, so after making the calls there is nothing to copy by hand.
 
-It prints a table of every line (index, section, start, bar) and every section (bars): keep it open while writing
-the cut list, because shots are placed in bars and lyric gags are addressed by line index."""
-import argparse, glob, json, os, statistics, sys
+It ends by printing the timing table (tools/table.py prints it again at any time, with --words for word indexes):
+shots are placed in bars and lyric gags are addressed by line and word index."""
+import argparse, glob, json, os, statistics, subprocess, sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--title', required=True); ap.add_argument('--suno-id', default='')
@@ -157,9 +157,7 @@ if an.get('time_signature', 4) != 4: print('WARNING: not in 4/4: pulse() in data
 if odd: print(f'WARNING: {len(odd)} bars are not the usual length (bar, seconds): {odd[:8]}. Tempo change or a detection slip: check cuts there by ear or by waveform.')
 low = [t for t in al['words'] if not t.get('success', True) or t.get('p_align', 1) < 0.5]
 if low: print(f'WARNING: {len(low)} word pieces were aligned with low confidence, e.g. {[t["word"].strip() for t in low[:6]]}: check those lines.')
-print('\nsections (bars are what the cut list is written in)')
-for n, s, e in sections: print(f'  {n:8s} {s:7.2f} - {e:7.2f} s   bars {bar_at(s):6.2f} - {bar_at(e):6.2f}   ({bar_at(e) - bar_at(s):.1f} bars)')
-print('\nlines')
-for i, ln in enumerate(lines): print(f'  {i:3d} {ln["sec"]:7s} {ln["s"]:7.2f} s  bar {bar_at(ln["s"]):6.2f}  {ln["text"]}')
+print()
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'table.py')] if a.out == 'data/timing.json' else ['true'])
 if an.get('sections'): print("\nSuno's own section guess, for comparison: " + ', '.join(f'{s["label"]}@{s["start_s"]:.1f}' for s in an['sections']))
 print(f'\nwrote {a.out}')
