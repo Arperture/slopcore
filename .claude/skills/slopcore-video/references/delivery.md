@@ -1,0 +1,108 @@
+# Stage 6: render, check, deliver
+
+`<slug>` below is the short file name of the video (`for-you`, `context-window`).
+
+## Render
+
+```bash
+node tools/lint.mjs                 # must report 0 errors
+tools/render.sh <slug> tall         # renders/<slug>-9x16.mp4
+tools/render.sh <slug> wide         # renders/<slug>-16x9.mp4
+tools/render.sh <slug> thumbs       # renders/<slug>-thumb-16x9.jpg, -thumb-9x16.jpg
+```
+
+- A three-minute cut takes 15 to 30 minutes on four cores. Run each render in the background, one at a time, and
+  do not poll it: use the wait for the thumbnail text and the post copy.
+- Vertical first. Drew sees it (decision 4) before the 16:9 render is spent, since most notes apply to both.
+- These are the masters (H.264, CRF 18, 320 kbps audio): 150 to 450 MB each.
+
+## Check every file
+
+```bash
+tools/check.sh renders/<slug>-9x16.mp4
+```
+
+It prints size, duration, streams and loudness, lists black or frozen stretches, and writes a sheet of frames
+taken from the rendered file to `renders/qa/<slug>-9x16-final.jpg`. Read the sheet. Confirm:
+
+- duration matches the song (within a frame or two) and there is an audio stream with a sane level
+- black only where the cut list has black; no frozen stretch that is not a held still
+- no placeholders, and the frames match what the stills showed
+
+What this does not tell you: whether cuts feel right, whether the lip-sync reads, whether the mix sounds good.
+Say that when you hand it over. The lip-sync numbers from `tools/lip_fetch.py` are the evidence for sync; quote
+them.
+
+## Thumbnails: `src/Thumb.tsx`
+
+Set `THUMB` at the top: a close-up with a readable expression, a two-line hook (small white line, huge accent
+word or two), a small title tab, up to three pills of context. The hook is the line that makes someone stop, not
+the song title.
+
+- Tune `wide` and `tall` image and pill positions, then render the stills and look at both. Nothing may cover
+  her eyes or mouth; the big word may overlap hair or jacket, not the face.
+- The vertical one keeps its text in the middle of the frame, clear of the apps' own buttons at the top and
+  bottom.
+- Check it at phone size: scale the sheet down to about 320 px wide and make sure the big word still reads.
+
+## Upload copies and Shorts
+
+```bash
+tools/deliver.sh <slug>
+```
+
+Writes `renders/download/<slug>-9x16.mp4` and `-16x9.mp4` (fast-start, re-encoded until under 95 MB so GitHub
+accepts them) and copies the thumbnails there.
+
+Shorts, Reels and TikTok clips come from the vertical master:
+
+```bash
+tools/shorts.sh renders/<slug>-9x16.mp4 <slug>-short-1-the-hook 30.42 60.42
+```
+
+- Pick two or three self-contained stretches, each one idea: the first chorus; the verse with the best gag; the
+  turn. Start and end on section or bar boundaries from the timing table, and name each for what it is.
+- If the full vertical cut runs over 3:00 it cannot be a YouTube Short: cut a version that ends on the last
+  chorus's final bar before 2:59, or post the full one as a normal video. `deliver.sh` warns when this applies.
+- Run `tools/check.sh` on each Short as well.
+
+## Post copy
+
+Write `renders/<slug>-social-copy.md`, by platform, ready to paste:
+
+- **YouTube**: title (the hook, a bar, then what it is: "For You | The Algorithm Sings Back to Everyone Who Calls
+  It AI Slop"), description (two-line pitch, a short paragraph on the idea, full lyrics, credits), tags.
+- **YouTube Shorts / TikTok / Instagram Reels**: these have no title field, so the first caption line is the
+  title. One version each, shorter for TikTok, with a handful of hashtags.
+- **Credits**, the same everywhere: song made with Suno; Claudia is an open AI character (credit anabology);
+  video built in code with Remotion; footage generated with Higgsfield.
+- Remind him once that the platforms ask uploaders to label realistic AI-generated content, and that this video
+  should carry that label. The video being openly about AI does not replace the platform's own switch.
+
+Write it in the song's voice, not marketing voice. No claims about views or virality.
+
+## Hand over (decision 5)
+
+1. Commit and push the project: code, `data/timing.json`, `audio/clips.json` and job notes, stills in
+   `public/img` and `public/inserts`, `renders/download/`, `renders/qa/`, the post copy. (Masters, raw clips and
+   baked clips are ignored by git on purpose: too large.)
+2. Give him, in one message:
+   - what is finished, in a short list
+   - a download link for each file in `renders/download/`:
+     `https://github.com/<owner>/<repo>/raw/<branch>/<project>/renders/download/<file>` (works on a phone)
+   - the full-quality masters as chat downloads (send as files; the limit is 400 MB each, so a larger master
+     goes as a lightly recompressed copy: `ffmpeg -i master -c:v libx264 -preset slow -crf 20 -c:a copy`, and
+     say that it is one)
+   - what was checked and how (stills, file checks, lip-sync offsets) and that you have not watched or heard it
+   - anything that exists only in the session and will be lost when it ends (raw and baked clips needed for a
+     re-render), with an offer to send them or note how to regenerate them
+3. Saving straight to his Mac only works when his computer is attached to the session (Claude desktop app,
+   Settings, Claude Code, Remote Control). If it is not, the chat downloads are the way; do not promise a save
+   that cannot happen.
+
+## Changes after delivery
+
+Most notes are one-line edits: a shot swapped in `shots.ts`, a gag moved in `Concept.tsx`, a word added to
+`EMPH`. Make the change, run lint, render stills around it, show him those, then re-render only the cuts
+affected and re-run `check.sh`, `deliver.sh` and any Shorts that include the changed stretch. Keep file names the
+same so his links stay valid.
