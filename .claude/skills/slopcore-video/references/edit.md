@@ -9,12 +9,12 @@ checking with stills · when the engine needs changing
 ## Starting a project
 
 ```bash
-bash <skill>/scripts/new_project.sh <repo>/<slug>-mv
+bash <skill>/scripts/new_project.sh <repo>/<slug>-mv [claudia]   # cast names are optional
 cd <repo>/<slug>-mv
 npx tsc --noEmit && node stills.mjs demo "3,9,17,25,33,41,49,57" 4
 ```
 
-The scaffold copies the template and Claudia's references, links or installs Remotion, and renders at once
+The scaffold copies the template and the named cast folders (`assets/cast/<name>/`), links or installs Remotion, and renders at once
 against a 32-bar demo timing with placeholders. If that sheet (`renders/qa/demo.jpg`) appears, the toolchain
 works. Then put the real song in (`references/song.md`) and replace the demo cut list.
 
@@ -121,12 +121,12 @@ beat and falls to 0: scale or brighten things with it in choruses.
 What makes a gag work here:
 
 - **It fires on the word.** One or two frames early reads as tight; late reads as broken. Use `W(i, j) - 0.05`.
-- **It is the interface's normal behaviour**, applied to her. A view counter, a typing indicator, an
+- **It is the world's normal behaviour**, applied to the singer. A view counter, a typing indicator, an
   autocomplete, an error dialog. No invented widgets that need explaining.
 - **Three or four per video**, each on screen long enough to read (text needs at least half a second per three
   words). More than that and none land.
-- **Keep it off her face.** Where her face is depends on the shot. In the 1080x1920 frame a close-up has her
-  fringe from about 450 px down, eyes near 780, mouth near 1050; a full-body shot has her head between about 250
+- **Keep it off the performer's face.** Where the face is depends on the shot. In the 1080x1920 frame a close-up
+  has the hairline from about 450 px down, eyes near 780, mouth near 1050; a full-body shot has the head between about 250
   and 500. The lyric owns roughly 1250 to 1500. So: over close-ups the safe band is the top 150 to 420 px and
   the strip between chin and lyric; over full-body shots it is the sides and below the knees. `Storm` defaults
   to three lanes at the very top for this reason. A gag that sits on a particular shot should be placed for that

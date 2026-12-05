@@ -19,7 +19,11 @@ Call `audio-create` once; it returns two takes.
   long instrumental intro, heavy autotune warble".
 - Delivery notes can also go in the section tags of the lyric: `[Intro, spoken, dry, deadpan]`,
   `[Verse 3, half-time, quiet]`.
-- `vocal_gender`: female for Claudia. Model: v6 (or the newest the connector lists).
+- `vocal_gender` and the delivery words: from the performer's `profile.md` (VOICE). Claudia is female, deadpan
+  verses, sugary chorus. A new avatar's voice is set in its profile at decision 1; a non-human performer can ask
+  for a vocoded, robotic or pitched voice in the style line. A video with no performer still has a singer: pick
+  the voice that fits whoever the lyric's "I" is. If the connector offers saved voices or characters and the
+  performer has one, use it (`references/cast.md`, Voice). Model: v6 (or the newest the connector lists).
 - **Never pass `duration`.** It does not target a length, it cuts the song off there. Two takes were lost to this.
   Control length with the lyric.
 
