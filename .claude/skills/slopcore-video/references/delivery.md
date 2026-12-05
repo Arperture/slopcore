@@ -40,7 +40,7 @@ word or two), a small title tab, up to three pills of context. The hook is the l
 the song title.
 
 - Tune `wide` and `tall` image and pill positions, then render the stills and look at both. Nothing may cover
-  her eyes or mouth; the big word may overlap hair or jacket, not the face.
+  the performer's eyes or mouth (with no performer, the signature image); the big word may overlap hair or jacket, not the face.
 - The vertical one keeps its text in the middle of the frame, clear of the apps' own buttons at the top and
   bottom.
 - Check it at phone size: scale the sheet down to about 320 px wide and make sure the big word still reads.
@@ -65,6 +65,10 @@ tools/shorts.sh renders/<slug>-9x16.mp4 <slug>-short-1-the-hook 30.42 60.42
 - If the full vertical cut runs over 3:00 it cannot be a YouTube Short: cut a version that ends on the last
   chorus's final bar before 2:59, or post the full one as a normal video. `deliver.sh` warns when this applies.
 - Run `tools/check.sh` on each Short as well.
+- Optional, and very on-genre: a behind-the-scenes Short from `raw/outtakes/` (rejected takes, the generation
+  grid, the prompt that made the signature image) over the hook. Slopcore audiences like seeing the curation.
+  Offer it; build it only on a yes, as it is a small extra edit (`kind: 'grid'` and inserts over a stretch of
+  the song).
 
 ## Post copy
 
@@ -74,8 +78,9 @@ Write `renders/<slug>-social-copy.md`, by platform, ready to paste:
   It AI Slop"), description (two-line pitch, a short paragraph on the idea, full lyrics, credits), tags.
 - **YouTube Shorts / TikTok / Instagram Reels**: these have no title field, so the first caption line is the
   title. One version each, shorter for TikTok, with a handful of hashtags.
-- **Credits**, the same everywhere: song made with Suno; Claudia is an open AI character (credit anabology);
-  video built in code with Remotion; footage generated with Higgsfield.
+- **Credits**, the same everywhere: song made with Suno; the performer's CREDIT line from their `profile.md`
+  (Claudia: "Claudia is an open AI character (credit anabology)"; a new avatar: an original character made for
+  this video); video built in code with Remotion; footage generated with Higgsfield.
 - Remind him once that the platforms ask uploaders to label realistic AI-generated content, and that this video
   should carry that label. The video being openly about AI does not replace the platform's own switch.
 
@@ -96,6 +101,9 @@ Write it in the song's voice, not marketing voice. No claims about views or vira
    - what was checked and how (stills, file checks, lip-sync offsets) and that you have not watched or heard it
    - anything that exists only in the session and will be lost when it ends (raw and baked clips needed for a
      re-render), with an offer to send them or note how to regenerate them
+   - if the video built a new avatar: whether it should join the permanent cast. If yes, package the skill with
+     its folder added under `assets/cast/<name>/` and send it, and say that it only becomes part of the skill
+     if he saves it from the file card
 3. Saving straight to his Mac only works when his computer is attached to the session (Claude desktop app,
    Settings, Claude Code, Remote Control). If it is not, the chat downloads are the way; do not promise a save
    that cannot happen.

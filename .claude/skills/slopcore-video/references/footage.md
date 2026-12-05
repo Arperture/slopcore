@@ -18,8 +18,12 @@ thumbnail close-up (`THUMB.img`). A three-minute video with a lip-synced perform
 | Performer stills | 8-12 | `public/img/` | 4-5 full-body settings, 3-4 close-ups, 1-2 mid shots. 9:16. |
 | Performance clips | 5-7 | `public/clips/` | 10 s each, from the full-body stills: dance, groove, small motion |
 | Lip-sync clips | 8-10 | `public/clips/` | 4-15 s each, 60-80 s in total, from the close-ups |
-| Slop inserts | 12-20 | `public/inserts/` | stills, 4:5; generated, plus Drew's own |
+| Slop inserts | 12-20 | `public/inserts/` | stills, 4:5; generated (3-4 takes per slot, pick), plus Drew's own |
+| Slop-world clips | 0-4 (interface song), 8-15 (slop world, prompt song) | `public/clips/` | 5-10 s, the uncanny in motion: morphs, wrong physics, mashups |
 | Drew's own clips | as offered | `public/clips/` + poster in `public/inserts/` | ask which are allowed |
+
+With no performer, drop the first three rows and move that budget to slop inserts and slop-world clips. With a
+new avatar, the sheet and test stills from `references/cast.md` already exist; count them in.
 
 Before generating: `balance`, then `estimate_image_cost` / `estimate_video_cost` for one of each kind, multiply,
 and send Drew the plan with the total ("about 420 credits of your 3,000") in the same message as the list of his
@@ -42,14 +46,15 @@ environment documentation and propose adding them; do not work around it).
 
 ## Performer stills
 
-Start from `assets/claudia/sheet.jpg` (three-panel character sheet; only the right panel shows her face, which
-is what the image model wants) and `assets/claudia/face.jpg`. Upload both once and pass them as
-`image_references` to every still. The other two files there are finished stills from For You that can be
-baked and used as they are, for nothing: `cu_smirk.jpg` (close-up, pink backdrop, good for lip-sync and
-thumbnails) and `fb_studio.jpg` (full body, white studio, good for a dance clip).
+Work from the performer's folder, `assets/cast/<name>/`: read `profile.md` first. Upload its sheet and face
+images once and pass them as `image_references` to every still. Some performers have finished stills there
+that can be baked and used as they are, for nothing (Claudia: `cu_smirk.jpg`, a close-up on a pink backdrop,
+good for lip-sync and thumbnails, and `fb_studio.jpg`, full body in a white studio, good for a dance clip).
+A new avatar's sheet comes from `references/cast.md`.
 
 - Model: `gpt_image_2_6`, `aspect_ratio` 9:16, 2K, high quality. Check `models_explore` if it is refused.
-- One prompt per setting. Open every prompt with the identity block, then the setting, then framing:
+- One prompt per setting. Open every prompt with the profile's identity block, word for word, then the setting,
+  then framing. With Claudia's block it reads:
 
   > Photorealistic full-body photograph of the exact woman from the reference images: black blunt bob with one
   > orange streak in the fringe, orange star-shaped hair clip, thin flesh-tone headset microphone, freckles, pale
@@ -59,17 +64,22 @@ thumbnails) and `fb_studio.jpg` (full body, white studio, good for a dance clip)
   > space above her head and below her feet. Eye-level camera, 35mm lens. Vertical 9:16. No text, no logos, no
   > watermark.
 
+- The performer stays clean even when the world is slop. Put the wrongness in the setting ("a glossy
+  AI-generated office where the plants are slightly melted and the windows show two different skies"), never
+  in the identity: a performer who changes between shots reads as a broken generator, not as style. The one
+  exception is an uncanny trait that is part of the avatar's design and written into its identity block.
+
 - Settings come from the brief's PERFORMER LOOKS: one neutral studio, one flat-colour backdrop (hot pink keys
   cleanly with `tools/key.py` if a cut-out is wanted for the 16:9 wall), and two or three inside the concept's
   world (For You: an endless dark space of blank glowing phone screens). Screens and signs in the background
   must be blank: "blank glowing panels with no text or images". Generated text in the background reads as
   an error, and real interface text is drawn in code later.
 - Close-ups for lip-sync: head and shoulders, mouth closed or barely open, eyes to camera, even light on the
-  face, headset mic visible. One per mood the song has (deadpan, smirk, sincere, 2 a.m. phone light).
+  face, the profile's signatures visible. One per mood the song has (deadpan, smirk, sincere, 2 a.m. phone light).
 - Full-body stills for dance: whole body with space above the head and below the boots, or the video model
-  crops her feet.
-- Look at every still before using it (Read the image): check the streak, clip, mic, both hands, both feet. Bake
-  with `tools/still.sh <file> <name>`.
+  crops the feet.
+- Look at every still before using it (Read the image): check the profile's SIGNATURES, both hands, both feet.
+  Bake with `tools/still.sh <file> <name>`.
 
 ## Performance clips
 
@@ -77,7 +87,8 @@ From the full-body stills, 10 seconds each, 9:16, no sound. Pick a current image
 `models_explore` (the For You clips were Kling 3.0 made elsewhere; choose the closest listed, estimate one,
 test one clip before batching).
 
-Prompt pattern that produced usable dance:
+Prompt pattern that produced usable dance (written for Claudia; name your performer the way their identity block
+does):
 
 > The woman dances on the spot to an upbeat 128 BPM electro-pop track, performing a tight social-media dance
 > routine: rhythmic hip sways, sharp arm waves, a shoulder shimmy, pointing at the camera on the beat, a small
@@ -91,7 +102,7 @@ Prompt pattern that produced usable dance:
   short shots.
 - "Static locked-off camera ... whole body in frame the entire time, no zoom, no cuts" matters: camera moves
   make the 16:9 side panels and the wall look seasick.
-- Also make two or three quiet clips from close-ups (a slow blink, a breath, eyes moving as she reads) for
+- Also make two or three quiet clips from close-ups (a slow blink, a breath, eyes moving as if reading) for
   verses: 5 seconds is enough.
 - Download each result to `raw/<name>.mp4`, then `tools/bake.sh <name> --wall --poster 2` (wall copy and a
   poster still for the 16:9 cut).
@@ -100,7 +111,7 @@ Prompt pattern that produced usable dance:
 
 This is what makes it a performance, and it has the most rules.
 
-1. **Choose windows** from the timing table: the lines where seeing her sing matters (first verse line, the hook,
+1. **Choose windows** from the timing table: the lines where seeing the performer sing matters (first verse line, the hook,
    the bridge, the last line). Write `audio/clips.json`:
 
    ```json
@@ -126,6 +137,9 @@ This is what makes it a performance, and it has the most rules.
    > silent where the audio is silent, mouth closed and still. Keep her face, hair, headset microphone, jacket,
    > framing, lighting and background exactly as in the reference image. Static camera with a very slow push-in.
    > No text, no captions, no subtitles.
+
+   For another performer, swap in who they are and their SIGNATURES in the "Keep ..." sentence. For a creature
+   or object, generate one window first and measure it before batching (`references/cast.md`).
 
 5. Poll with `jobs_wait` (15 seconds at a time). Results download from the Higgsfield CDN; write
    `audio/urls_1.json` as `{"l01": "<address>", ...}` and run:
@@ -153,9 +167,36 @@ in the idioms the brief's SLOP slot names. What has worked:
   thought-leadership card, a luxury real-estate ad
 - one or two that plant the song's own words in the scenery
 
+- the classic tells, worn proudly: a too-wide smile, a hand with seven fingers giving a thumbs up, plastic-sheen
+  skin, a family photo where everyone has the same face, a "real estate agent" whose arm merges into the door
+- mashups that state the song's subject sideways: a cathedral built of phones, a cat chairing a board meeting
+  about "engagement", a wedding cake shaped like a loading spinner
+
 Ask the image model for the bad spelling explicitly and quote the exact wrong text. Keep every piece of text
-invented: no real businesses, people, brands or logos. Bake with `tools/still.sh <file> <name> insert`. Give
-each a made-up account handle and a caption in the cut list; those are half the joke.
+invented: no real businesses, people, brands or logos. Make three or four takes per slot (stills are cheap) and
+keep the one whose wrongness reads fastest; the rest go to `raw/outtakes/`. Follow the brief's slop ladder:
+inserts for verse 1 are almost plausible, last-chorus inserts are fully deranged. Bake with
+`tools/still.sh <file> <name> insert`. Give each a made-up account handle and a caption in the cut list; those
+are half the joke.
+
+## Slop-world clips
+
+The uncanny in motion: the main footage of a slop-world or prompt-song video, and a few accents in an interface
+song. 5 to 10 seconds, 9:16, no sound; a current image-to-video or text-to-video model from `models_explore`
+(Higgsfield's own presets for morphs and effects are worth a look: `get_presets`). What works:
+
+- **Morphs**: start and end frame on two stills that should not connect (a boardroom becomes a ball pit, the
+  performer's backdrop becomes the feed). Cut them in on a downbeat; they make strong chorus entrances.
+- **Almost-right physics**: coffee pouring upward, a crowd applauding out of sync, a car parallel-parking itself
+  into a wall forever. Describe the wrong motion precisely; vague prompts give mush, not slop.
+- **The generation grid**: the same prompt made four times, played as a `grid` shot, each tile wrong
+  differently. Ideal for a prompt song or for a line about "regenerate".
+- **Escalating sets**: the same location generated once per section, each prompt a step further up the slop
+  ladder, so the world visibly degrades across the song.
+
+Keep the camera locked off or moving slowly (the 16:9 panels exaggerate camera moves), keep real-looking people
+generic (no likenesses), and keep readable text out: it is drawn in code. Test one clip of each kind before
+batching, curate as for inserts, then `tools/bake.sh <name> --wall --poster 2`.
 
 ## Drew's own slop
 
@@ -177,9 +218,10 @@ landscape clip that should not be cropped), then copy the poster to an insert:
 
 For a "everyone is doing the dance" beat, swap the performer in a finished dance clip for another character:
 model `hf_mult_replace_object_flash`, 720p, medias `[{role: "video_references", value: <clip>},
-{role: "image_references", value: <character image>}]`, prompt "Replace the dancing woman with the person from
-the reference image: <their look>. Keep her exact dance moves and timing, the camera, the backdrop and the
-lighting unchanged." Use only characters Drew owns or supplies. Guests appear in the 16:9 side panels
+{role: "image_references", value: <character image>}]`, prompt "Replace the dancer with the person from
+the reference image: <their look>. Keep the exact dance moves and timing, the camera, the backdrop and the
+lighting unchanged." Use only characters Drew owns or supplies, or avatars built for this video
+(`references/cast.md`); a crowd of swapped guests is the cheap way to an ensemble. Guests appear in the 16:9 side panels
 (`guests` in `src/wide.config.ts`) or as grid tiles.
 
 ## Keeping track

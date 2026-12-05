@@ -20,7 +20,7 @@ export type Shot = {
 };
 
 /** The performer's handle, used by the per-shot overlay */
-export const HOST = '@claudia';
+export const HOST = '@host';             // set to the performer's handle from the brief (cast/<name>/profile.md)
 
 const s = (a: number, b: number, kind: Shot['kind'], o: Partial<Shot> = {}): Shot => ({a, b, kind, ...o});
 /** A performance clip that is not lip-synced: dance, walk, look */

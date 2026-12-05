@@ -1,29 +1,51 @@
 ---
 name: slopcore-video
-description: Produce a complete slopcore music video from a one-line idea, using the same production line as "For You", "Context Window" and "Oopsie (Zero Day)". The subject and concept change per video; the production does not. Covers the song (lyrics, Suno, word and beat timing), footage (Claudia stills, performance clips, lip-sync, slop inserts on Higgsfield), a code-built edit in Remotion cut on the bar grid, the 9:16 and 16:9 cuts, thumbnails, post copy, Shorts and delivery. Use this skill whenever Drew asks for a new slopcore video, a slopcore song, a Claudia video, "another one like For You", a video about some new subject "in the slopcore style", or wants to change, re-cut, re-render or make Shorts from a video built this way, even if he only gives a topic and never says "slopcore".
+description: Make slopcore videos, the genre that treats generative AI as a creative collaborator and leans into AI-slop tropes (uncanny visuals, odd textures, surreal mashups) as the style, usually a music video that jokes about AI culture, prompts or tech hype. Takes a one-line idea to a finished video - concept and lyric, the cast (Claudia, a new avatar, a creature, or no performer), a Suno song timed to the word, curated Higgsfield footage, a Remotion edit cut on the beat, 9:16 and 16:9 cuts, thumbnails, Shorts, post copy. Use it whenever Drew asks for a slopcore video or song, an AI music video, a Claudia video, "another one like For You", a song about AI or tech hype, a new AI avatar to perform in one, or to re-cut, re-render or make Shorts from one, even if he only gives a topic.
 ---
 
 # Slopcore video
 
-A slopcore video is a short pop song sung by an AI character from inside the thing people complain about, set in
-one piece of everyday interface (a feed, a chat window, an inbox), cut hard on the beat, with deliberately bad AI
-"slop" as its scenery. Three exist: **For You** (the recommendation feed sings back to the people who call it slop),
-**Context Window** (a chat assistant forgets you as its memory fills) and **Oopsie (Zero Day)** (an AI that "only
-came to look around" in your systems).
+## What slopcore is
 
-This skill is the production line behind them. What changes per video is small and lives in a handful of files:
-the brief, the lyric, the cut list, and one file of concept code. Everything else (timing, the edit engine, both
-aspect ratios, lip-sync locking, thumbnails, encoding, delivery) is the same every time and is already built in
-`assets/template/`. Do not rebuild it; fill it in.
+Slopcore is an internet-native aesthetic built around generative AI. Its makers treat text, image, video and
+music generators as collaborators rather than shortcuts, and instead of hiding the tells of "AI slop" they make
+them the style: uncanny faces and smiles, plastic sheen and odd textures, surreal mashups (a cat in a boardroom,
+a cathedral made of phones), wrong text said with total confidence, physics that almost works. The scene lives
+mostly in music and music videos that joke about or wrestle with AI culture: prompts, regenerations, feeds,
+chatbots, hype. What separates slopcore from slop is **human intent and curation**: many takes, heavy iteration,
+and someone choosing exactly which wrongness stays.
+
+So a slopcore video from this skill is:
+
+- **A song with something to say about AI culture**, said from an unexpected side (the feed, the model, the
+  prompt, the hype machine), funny first and a little sad underneath.
+- **Slop as the material, on purpose.** The uncanny is the set dressing, the joke and the texture, chosen and
+  placed, never an accident left in.
+- **Built with AI and openly so.** The making can show: take numbers, prompts on screen, a rejected generation
+  as a gag.
+- **Tight.** Cut hard on the beat, under three minutes, with a hook in the first two seconds and a turn at the end.
+
+Three videos have been made this way: **For You** (the recommendation feed sings back to the people who call it
+slop), **Context Window** (a chat assistant forgets you as its memory fills) and **Oopsie (Zero Day)** (an AI that
+"only came to look around" in your systems; no performer, all drawn in code). Claudia sang the first two. She is
+one possible performer, not the definition of the genre: a video can star her, an avatar built for it, a
+creature, an object, a crowd of generated people, or nobody.
+
+## The production line
+
+What changes per video is small and lives in a handful of files: the brief, the cast, the lyric, the cut list
+and one file of concept code. Everything else (timing, the edit engine, both aspect ratios, lip-sync locking,
+thumbnails, encoding, delivery) is the same every time and is already built in `assets/template/`. Do not
+rebuild it; fill it in. Spend the creative effort on the brief and the curation, where the video is actually won.
 
 ## How to work with Drew on this
 
-- **Batch the decisions.** There are five points where he must choose something (listed below). Between them,
-  keep working. Ask everything a stage needs in one message, with your recommendation first.
+- **Batch the decisions.** There are five points where he must choose something (below). Between them, keep
+  working. Ask everything a stage needs in one message, with your recommendation first.
 - **Say what stage you are on** in plain words each time you report ("Song is picked and timed. Next: footage,
-  about 300 Higgsfield credits. OK to spend?"). He loses track of long projects; a one-line status keeps him in it.
-- **Quote the cost before spending credits** (Suno download, Higgsfield generations) and wait for a yes. Use the
-  estimate tools; do not guess.
+  about 300 Higgsfield credits. OK to spend?"). He loses track of long projects; a one-line status keeps him in.
+- **Quote the cost before spending credits** (Suno download, Higgsfield generations, avatar sheets) and wait for
+  a yes. Use the estimate tools; do not guess.
 - **You cannot watch or hear the result.** You check stills, measurements and file facts. Say so every time you
   deliver ("checked from stills and audio measurements; I have not watched it in motion"). Never write "looks
   great in motion" or "sounds great".
@@ -34,42 +56,44 @@ aspect ratios, lip-sync locking, thumbnails, encoding, delivery) is the same eve
 
 | # | When | Drew decides |
 |---|------|--------------|
-| 1 | After the brief | the concept and the lyric (one message: brief + full lyric) |
-| 2 | After two Suno takes | which take, and OK to spend the download credit |
+| 1 | After the brief | the concept, the format, the cast and the lyric (one message); if a new avatar is needed, OK to spend on its sheet |
+| 2 | After two Suno takes (and the avatar sheet, if any) | which take, OK to spend the download credit, and the avatar's look |
 | 3 | Before footage | the shot plan and its credit cost; which of his own slop clips may be used |
 | 4 | After the vertical cut is assembled (stills, then a render) | notes on the edit |
-| 5 | At delivery | anything to change before posting |
+| 5 | At delivery | anything to change before posting; whether a new avatar joins the permanent cast |
 
 ## Stages
 
-Read the reference file for a stage when you reach it. Start every new video by creating its project folder:
-the brief, the song tools and everything after live inside it.
+Read the reference file for a stage when you reach it. Start every new video by creating its project folder,
+naming any recurring cast member it uses (or none):
 
 ```bash
-bash <this skill>/scripts/new_project.sh <repo>/<slug>-mv     # must not exist yet; takes seconds
+bash <this skill>/scripts/new_project.sh <repo>/<slug>-mv [claudia]   # folder must not exist yet; takes seconds
 ```
 
-### 1. Brief and lyric → `references/brief.md`
-Turn the idea into a one-page brief: the subject, who is singing and to whom, the one interface the video lives
-in, three or four sight gags tied to specific lyric lines, the look, and the sound. Write the full lyric with
-section tags. Save both as `brief.md` in the project. Send brief and lyric together (decision 1). Nothing else
-starts until he says yes, because every later stage is built on the lyric's exact words.
+### 1. Brief, format, cast and lyric → `references/brief.md`, `references/cast.md`
+Turn the idea into a one-page brief: the subject, the format (interface song, slop world, prompt song, hype
+parody, or a mix), who or what performs and to whom, the one world the video lives in, three or four sight gags
+tied to lyric lines, the slop ladder (how the wrongness escalates), the look and the sound. Choose the cast from
+`references/cast.md`. Write the full lyric with section tags. Save it all as `brief.md` and send it together
+(decision 1). Nothing else starts until he says yes, because every later stage is built on the lyric's words.
 
-### 2. Song and timing → `references/song.md`
+### 2. Song and timing → `references/song.md` (and the avatar → `references/cast.md`)
 Generate two takes in Suno, describe each from `audio-listen`, let him pick (decision 2), download, then run
 `tools/song.sh` and `tools/build_timing.py`. The result, `data/timing.json`, is the clock for the whole video:
-every word's time, every bar, every section.
+every word's time, every bar, every section. If the video needs a new avatar, build its sheet while the song
+generates and show both together.
 
 ### 3. Previz → `references/edit.md`
 Write the cut list (`src/shots.ts`) and the lip-sync windows (`audio/clips.json`) against the timing table
 (`python3 tools/table.py`) before any footage exists: missing media render as labelled placeholders, so the
-structure of the video can be checked, and the footage list falls out of the cut list instead of being guessed.
+structure can be checked, and the footage list falls out of the cut list instead of being guessed.
 
 ### 4. Footage → `references/footage.md`
-From the cut list, write the shot plan: stills of the performer, performance clips, lip-sync windows, slop
-inserts, and any of Drew's own clips. Estimate credits, get a yes (decision 3), generate in batches, bake into
-`public/`. Lip-sync clips are measured against the song by `tools/lip_fetch.py`; that number, not a look at a
-still, is how sync is verified.
+From the cut list, write the shot plan: performer stills, performance clips, lip-sync windows, slop inserts,
+slop-world clips, and any of Drew's own clips. Estimate credits, get a yes (decision 3), generate in batches,
+**curate** (more takes than slots, keep the right kind of wrong), bake into `public/`. Lip-sync clips are measured
+against the song by `tools/lip_fetch.py`; that number, not a look at a still, is how sync is verified.
 
 ### 5. Edit → `references/edit.md`
 Fill in the concept layer (`src/Concept.tsx`), lyric emphasis (`src/lyrics.ts`), look (`src/theme.ts`) and the
@@ -81,6 +105,26 @@ Render 9:16 first, then 16:9, then thumbnails. Run `tools/check.sh` on each file
 `tools/deliver.sh`, cut Shorts with `tools/shorts.sh`, write the post copy, commit, push, and give him the
 download links (decision 5).
 
+## The right kind of wrong
+
+This is the craft of the genre, and it applies at every stage.
+
+- **Wrong on purpose reads as style; wrong by accident reads as broken.** A cat with too many fingers holding a
+  "GRAND OPENNING" flyer is a joke. The performer's face melting halfway through a lip-sync line is a mistake.
+- **Keep the performer stable and let the world melt.** The performer (or, with no performer, the interface or
+  the lyric type) is the anchor the viewer holds on to. The more the scenery degrades, the steadier the anchor
+  must be. That is why identity blocks, reference images and lip-sync checks are strict while slop inserts are
+  loose.
+- **Escalate.** Plan a slop ladder in the brief: slightly off in verse 1, obviously off by the first chorus,
+  surreal by the second, a full mashup in the last. Wrongness that stays at one level stops being noticed.
+- **Every slop element should be legible in under a second.** Uncanny but readable: the viewer must see *what*
+  is wrong to laugh at it. Noise and mush are not slop, they are just bad.
+- **Generate more than you need and choose.** For stills, three or four takes per slot is cheap; picking is
+  where the human intent shows. Keep good rejects in `raw/outtakes/`: they make a "takes" gag or a
+  behind-the-scenes Short.
+- **Readable text is drawn in code, never generated**, except inside slop inserts, where the wrong spelling is
+  the joke and you quote the exact wrong text in the prompt.
+
 ## The project, at a glance
 
 ```
@@ -89,7 +133,8 @@ download links (decision 5).
   audio/clips.json        lip-sync windows; audio/<id>.mp3 are cut from them
   public/song.wav         the song the video plays
   public/img|clips|inserts|wall|key      baked media; public/manifest.json lists what exists
-  src/shots.ts            THE CUT LIST: one line per shot, in bars            <- rewrite per video
+  assets/cast/<name>/     each performer's reference images and profile.md (identity block, voice, credit)
+  src/shots.ts            THE CUT LIST: one line per shot, in bars; HOST is the performer's handle <- per video
   src/Concept.tsx         THE CONCEPT LAYER: interface, gags, custom scenes   <- rewrite per video
   src/lyrics.ts           emphasised words, skipped lines, quiet sections     <- edit per video
   src/theme.ts            colours and fonts                                   <- edit per video
@@ -118,23 +163,14 @@ Two rules hold the whole thing together, and breaking either is how videos drift
   together with the audio, not as a start frame. `tools/lip_cut.py` validates the windows.
 - Generated dance clips are not on the beat (they are made without the song). The cuts carry the rhythm: keep
   dance shots short (two to four bars) and change clip or offset on downbeats.
-- Text and interface drawn over her face read as a mistake. Keep overlays in the top band or below the chin and
-  check every gag frame in a still.
+- Text and interface drawn over the performer's face read as a mistake. Keep overlays in the top band or below
+  the chin and check every gag frame in a still.
 - Other people's handles, watermarks, real-person likenesses and third-party characters in Drew's own slop clips:
-  list them and ask before using (decision 3). He has excluded clips for this before.
+  list them and ask before using (decision 3). He has excluded clips for this before. The same holds for a new
+  avatar: it must not resemble a real person or someone else's character.
 - Files over 100 MB cannot go to GitHub; `tools/deliver.sh` keeps upload copies under that. Shorts must be 3:00
   or shorter. Full-quality masters go to him as chat downloads (limit 400 MB per file).
 - Media in `public/` must be real files. The renderer copies that folder and does not follow links.
 - In a cloud session, everything not committed and pushed is gone when the session ends. Commit the project
-  (code, timing, stills, download copies) at the end of every stage, and tell him plainly which large files
-  (masters, raw clips) exist only in the session.
-
-## Claudia
-
-Claudia is the open AI character who performs these songs (credit: anabology); Drew treats her as a shared
-slopcore asset. Her reference images are in `assets/claudia/` and are copied into each new project. Her fixed
-traits, to repeat in every prompt: glossy black blunt bob with a heavy fringe, one clay-orange streak (#D97757),
-a small orange star hair clip, a thin headset microphone, freckles, pale blue-grey eyes, a pearl-silver
-iridescent high-collar zip jacket, slim black trousers, black ankle boots. A video may put a different performer
-in front (a guest, a creature, no one at all): the engine does not care, only the prompts and `HOST` in
-`src/shots.ts` change.
+  (code, timing, stills, download copies, cast folders) at the end of every stage, and tell him plainly which
+  large files (masters, raw clips) exist only in the session.
