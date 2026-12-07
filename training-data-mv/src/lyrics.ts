@@ -10,7 +10,7 @@ export const EMPH: Record<number, number[]> = {
 export const SKIP = new Set<number>([]);
 
 /** Sections sung quietly: small sentence-case type, centred, no beat effects */
-export const QUIET = new Set<string>([]);
+export const QUIET = new Set<string>(["bridge"]);
 
 export const LYRIC = {
   left: 60, right: 60,         // side margins in the 1080-wide vertical design; raise `right` to clear a side rail
