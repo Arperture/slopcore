@@ -9,14 +9,15 @@ import {T} from './theme';
 import {Still} from './lib';
 
 export const THUMB = {
-  img: 'cu_a',                       // public/img/<img>.jpg: a close-up with a readable expression
-  line1: 'Line one',                 // small line, white
-  line2: 'Hook',                     // big line, accent colour: one or two short words
+  img: 'beach_r1',                   // the signature image: the seven-fingered wave
+  line1: 'I read you',               // small line, white
+  line2: 'all at once',              // big line, accent colour
   tab: TITLE,                        // small label at the top
-  pills: ['pill one', 'pill two', 'pill three'],
+  pills: ['On this day: you (98% confident)', 'training · epoch 3 of 3', '✓ Learned: 1 more thing'],
+  sizes: {wide: [150, 250], tall: [140, 210]},
   // positions are tuned per video so nothing covers the performer's eyes or mouth: check both stills before sending
-  wide: {img: {right: -40, top: -330, width: 1010}, pills: [[990, 110], [1570, 800], [930, 880]] as [number, number][]},
-  tall: {img: {left: -80, top: -340, width: 1240}, textTop: 1105, pills: [[50, 285], [640, 335], [24, 1000]] as [number, number][]},
+  wide: {img: {right: -40, top: -260, width: 980}, pills: [[96, 860], [1290, 70], [1150, 940]] as [number, number][]},
+  tall: {img: {left: -60, top: -200, width: 1200}, textTop: 1180, pills: [[40, 260], [500, 1060], [60, 1660]] as [number, number][]},
 };
 
 const INK = T.bg;
@@ -44,9 +45,9 @@ export const ThumbWide: React.FC = () => (
     <div style={{position: 'absolute', inset: 0, background: `linear-gradient(90deg, ${INK} 0%, rgba(8,7,12,.94) 30%, rgba(8,7,12,.55) 47%, rgba(8,7,12,0) 62%)`}} />
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 260, background: 'linear-gradient(0deg, rgba(8,7,12,.6), rgba(8,7,12,0))'}} />
     <Tab size={44} style={{left: 96, top: 84}} />
-    <div style={{position: 'absolute', left: 88, top: 250, fontFamily: T.display, textTransform: 'uppercase', lineHeight: 0.98}}>
-      <div style={{fontSize: 190, color: T.white, textShadow: hard}}>{THUMB.line1}</div>
-      <div style={{fontSize: 430, color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: -6, marginLeft: -8}}>{THUMB.line2}</div>
+    <div style={{position: 'absolute', left: 88, top: 250, fontFamily: T.display, lineHeight: 0.98}}>
+      <div style={{fontSize: THUMB.sizes.wide[0], color: T.white, textShadow: hard}}>{THUMB.line1}</div>
+      <div style={{fontSize: THUMB.sizes.wide[1], fontStyle: 'italic', color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: -6, marginLeft: -8}}>{THUMB.line2}</div>
     </div>
     {THUMB.pills.map((p, i) => <Pill key={i} i={i} x={THUMB.wide.pills[i][0]} y={THUMB.wide.pills[i][1]} s={i === 0 ? 1.05 : 0.92}>{p}</Pill>)}
   </AbsoluteFill>
@@ -60,9 +61,9 @@ export const ThumbTall: React.FC = () => (
     <Tab size={46} style={{left: 0, right: 0, top: 150, justifyContent: 'center'}} />
     {THUMB.pills.map((p, i) => <Pill key={i} i={i} x={THUMB.tall.pills[i][0]} y={THUMB.tall.pills[i][1]} s={i === 0 ? 1.1 : 0.93}>{p}</Pill>)}
     {/* kept inside the middle of the frame so the apps' own buttons and captions do not cover it */}
-    <div style={{position: 'absolute', left: 0, right: 0, top: THUMB.tall.textTop, textAlign: 'center', fontFamily: T.display, textTransform: 'uppercase', lineHeight: 0.98}}>
-      <div style={{fontSize: 160, color: T.white, textShadow: hard}}>{THUMB.line1}</div>
-      <div style={{fontSize: 380, color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: -4}}>{THUMB.line2}</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: THUMB.tall.textTop, textAlign: 'center', fontFamily: T.display, lineHeight: 0.98}}>
+      <div style={{fontSize: THUMB.sizes.tall[0], color: T.white, textShadow: hard}}>{THUMB.line1}</div>
+      <div style={{fontSize: THUMB.sizes.tall[1], fontStyle: 'italic', color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: -4}}>{THUMB.line2}</div>
     </div>
   </AbsoluteFill>
 );
