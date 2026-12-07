@@ -18,6 +18,13 @@ export const LYRIC = {
   quietBottom: 330,
   size: {verse: 100, chorus: 124, quiet: 74},
   wideSize: {verse: 122, chorus: 150, quiet: 62},
+  /** Type options (all optional): upper false keeps sentence case; weight sets the display weight;
+   *  quietFont / quietWeight / quietItalic restyle the quiet sections (e.g. T.display, 600, true for a serif italic) */
+  upper: undefined as boolean | undefined,
+  weight: undefined as number | undefined,
+  quietFont: undefined as string | undefined,
+  quietWeight: undefined as number | undefined,
+  quietItalic: undefined as boolean | undefined,
   /** Move single lines out of the way of something on screen: line index -> CSS position */
   place: {} as Record<number, {bottom?: number; top?: number}>,
   widePlace: {} as Record<number, {bottom?: number; top?: number}>,
