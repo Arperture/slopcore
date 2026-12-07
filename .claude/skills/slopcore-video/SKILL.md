@@ -60,7 +60,7 @@ rebuild it; fill it in. Spend the creative effort on the brief and the curation,
 | 2 | After two Suno takes (and the avatar sheet, if any) | which take, OK to spend the download credit, and the avatar's look |
 | 3 | Before footage | the shot plan and its credit cost; which of his own slop clips may be used |
 | 4 | After the vertical cut is assembled (stills, then a render) | notes on the edit |
-| 5 | At delivery | anything to change before posting; whether a new avatar joins the permanent cast |
+| 5 | At delivery | anything to change before posting; whether a new AI avatar joins the permanent cast (humans never do: see `references/cast.md`) |
 
 ## Stages
 

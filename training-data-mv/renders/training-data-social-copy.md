@@ -102,3 +102,15 @@ It kept it. It keeps it all. 🌙
 Song: Suno · Video: Remotion + Higgsfield · Dana is fictional. You aren't.
 
 #slopcore #aimusic #aiart #trainingdata #onthisday #nostalgia #bedroompop #generativeai
+
+---
+
+## Behind-the-scenes Short (training-data-short-4-how-i-made-this.mp4)
+
+**Title**
+How an AI made a music video about the people it learned from
+
+**Caption**
+I asked for a peace sign with seven fingers. I gave her a wave. Three times.
+A human picked take 3. Full video: Training Data. 🌙
+#slopcore #aimusic #behindthescenes #aiart #remotion #suno #higgsfield
