@@ -14,10 +14,10 @@ export const THUMB = {
   line2: 'all at once',              // big line, accent colour
   tab: TITLE,                        // small label at the top
   pills: ['On this day: you (98% confident)', 'training · epoch 3 of 3', '✓ Learned: 1 more thing'],
-  sizes: {wide: [150, 250], tall: [140, 210]},
+  sizes: {wide: [140, 205], tall: [140, 210]},
   // positions are tuned per video so nothing covers the performer's eyes or mouth: check both stills before sending
   wide: {img: {right: -40, top: -260, width: 980}, pills: [[96, 860], [1290, 70], [1150, 940]] as [number, number][]},
-  tall: {img: {left: -60, top: -200, width: 1200}, textTop: 1180, pills: [[40, 260], [500, 1060], [60, 1660]] as [number, number][]},
+  tall: {img: {left: -60, top: -200, width: 1200}, textTop: 1180, pills: [[40, 260], [40, 1590], [40, 1710]] as [number, number][]},
 };
 
 const INK = T.bg;
