@@ -9,9 +9,9 @@ export const WIDE = {
   thirds: true,
   /** Sections that use the wall of screens, usually the last chorus: e.g. ['ch3']. Needs at least six wall tiles and inserts together
    *  (tools/bake.sh <name> --wall makes a tile); until then those sections fall back to the carousel. */
-  wall: [] as string[],
+  wall: ['ch3'] as string[],
   /** Wall tiles to leave out (clip names), e.g. a quiet close-up that does not belong on the wall */
-  wallExclude: [] as string[],
+  wallExclude: ['l06', 'l07'] as string[],
   /** The performer cut out in front of the wall: public/key/<src>.webm (tools/key.py), placed in bars.
    *  `sync` = song time of a lip-sync clip's audio window; otherwise `from` = start offset in seconds.
    *  Without cutouts the current shot floats in a centre panel instead.

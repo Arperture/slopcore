@@ -65,8 +65,8 @@ export const SHOTS: Shot[] = [
   // verse 2: gags 2 and 3
   lip(28, 30, 'l03', 52.1, 'cu_coins', {enter: 'glitch'}),
   custom(30, 32, 'balance_zero'),
-  custom(32, 35, 'wallet_walk'),
-  insert(35, 36, 'ins_loan', '@quick.cash.now', 'APPROVED in 5 min no questoins'),
+  custom(32, 35.5, 'wallet_walk'),
+  insert(35.5, 36, 'ins_loan', '@quick.cash.now', 'APPROVED in 5 min no questoins'),
   // pre-chorus 2
   lip(36, 39, 'l04', 66.8, 'cu_app'),
   // chorus 2
@@ -76,8 +76,8 @@ export const SHOTS: Shot[] = [
   perf(45.5, 48, 'dance_b', 5.0, 'leave it to me'),
   // bridge (quiet): gag 4, the 3 a.m. vague post
   lip(48, 50, 'l06', 89.2, 'cu_night'),
-  custom(50, 52, 'vague_post'),
-  lip(52, 56, 'l07', 96.0, 'cu_night2'),
+  custom(50, 52.5, 'vague_post'),
+  lip(52.5, 56, 'l07', 96.0, 'cu_night2'),
   // chorus 3: the turn, faster
   perf(56, 58, 'dance_c', 1.0, 'all done! ✅', {enter: 'glitch'}),
   lip(58, 60.5, 'l08', 107.8, 'cu_coins', {cap: 'told your boss 👋'}),

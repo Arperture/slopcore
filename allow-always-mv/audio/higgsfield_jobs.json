@@ -5,7 +5,7 @@
  "ins_family": "678e4d40-53d3-4c7d-acee-b68a4888ae88",
  "ins_winner": "4969cb35-80ef-43de-a798-5ec2aa8379f0",
  "ins_sunrise": "9fd8164e-3e35-4a6b-895a-bd32f304f55a",
- "ins_crypto": "d4ed8ef0-a054-4761-be90-c60f12a8e34c",
+ "ins_crypto": "8735f66a-08e9-40bb-8437-1ced3dd82e17",
  "ins_agent_ad": "5193af7b-58fb-4cb2-b950-2873d134fd13",
  "ins_loan": "5fb9e629-cee7-4cb6-82d3-91a474366781",
  "cu_app": "ac3a550d-2b3d-4710-8c20-637ca4db0564",
@@ -16,5 +16,18 @@
  "fb_studio": "a0153f4a-7e26-48f8-ab02-7f7b4b887f7f",
  "fb_keyboard": "169fc24d-f279-4063-9a2f-93c9fccbbe86",
  "fb_coins": "324c0dfd-6634-4d9a-9b64-9396b5f9f148",
- "fb_notifs": "8983b54a-cf2d-4d9a-b5f4-c5386c6132ae"
+ "fb_notifs": "8983b54a-cf2d-4d9a-b5f4-c5386c6132ae",
+ "dance_a": "37c3bef9-2716-4ed8-a70c-51f5ec64de9d",
+ "dance_b": "c5e02f6d-b409-465e-b97d-ba23212088ff",
+ "dance_c": "61c493da-a69d-42ac-828d-8e031851807e",
+ "dance_d": "577132d5-56fb-4830-824d-b368ecafbc6d",
+ "l01": "55b94551-2462-4437-82b2-e36ce545e277",
+ "l02": "7b981f68-613d-4aab-8707-2eddebeae2ec",
+ "l03": "72957219-90a5-418e-b617-40f4b58cbda9",
+ "l04": "55bb7a74-916e-44bd-acb9-baa0066a4298",
+ "l05": "599a52ad-bda1-4315-a0d1-0b89be96d599",
+ "l06": "918cadb8-74f9-41b4-8c7c-dc42ab736dd5",
+ "l07": "a2a79659-38ee-418f-8da3-269759a0822d",
+ "l08": "71358cda-4e79-4f1e-be0a-97c314583f52",
+ "l09": "1efb6f0b-cd63-453f-9041-f11c7ea18085"
 }
