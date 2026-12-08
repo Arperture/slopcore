@@ -1,0 +1,15 @@
+node_modules
+input/*.wav
+raw/*
+!raw/.gitkeep
+renders/*.mp4
+renders/tmp
+public/song.wav
+public/clips/*.mp4
+public/wall/*.mp4
+public/key/*.webm
+audio/*.mp3
+assets/**/*.png
+.DS_Store
+renders/archive
+renders/download/*-200mb.mp4

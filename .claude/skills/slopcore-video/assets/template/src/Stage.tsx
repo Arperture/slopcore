@@ -109,7 +109,7 @@ export const Lyric: React.FC<{t: number; l: Line; idx: number; wide?: boolean; u
         const k = tw(t, ts, 0.22);
         const hot = em.includes(i);
         return (
-          <span key={i} style={{fontFamily: quiet ? T.text : T.display, fontWeight: quiet ? 700 : 400, fontSize: hot && !quiet ? size * 1.14 : size, lineHeight: 1.05, whiteSpace: 'nowrap', textTransform: quiet ? 'none' : 'uppercase',
+          <span key={i} style={{fontFamily: quiet ? (LYRIC.quietFont ?? T.text) : T.display, fontWeight: quiet ? (LYRIC.quietWeight ?? 700) : (LYRIC.weight ?? 400), fontStyle: quiet && LYRIC.quietItalic ? 'italic' : 'normal', fontSize: hot && !quiet ? size * 1.14 : size, lineHeight: 1.05, whiteSpace: 'nowrap', textTransform: quiet || LYRIC.upper === false ? 'none' : 'uppercase',
             color: hot ? (chorus ? T.accent : T.accent2) : T.white, opacity: t >= ts ? k : 0, transform: `translateY(${(1 - k) * 30}px) scale(${0.86 + 0.14 * k}) rotate(${hot && !quiet ? (random(`r${idx}${i}`) - 0.5) * 5 : 0}deg)`,
             textShadow: '0 5px 26px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.95)', WebkitTextStroke: quiet ? undefined : '2px rgba(8,7,12,.55)'}}>
             {w}

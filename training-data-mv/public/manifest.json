@@ -1,0 +1,57 @@
+{
+ "song": true,
+ "img": [
+  "beach_2009",
+  "beach_cropped",
+  "beach_inpaint",
+  "beach_live",
+  "beach_r1",
+  "beach_r2",
+  "birthday_r1",
+  "birthday_r2",
+  "candle_live",
+  "concert_2012",
+  "crush_r1",
+  "crush_r2",
+  "dorm_2010",
+  "face_avg",
+  "mosaic",
+  "rain_2015",
+  "sandwich_2011",
+  "sandwich_live",
+  "sandwich_r1",
+  "sunset_2014",
+  "sunset_r1",
+  "sunset_r2",
+  "waves_live"
+ ],
+ "clips": [
+  "beach_live",
+  "candle_live",
+  "sandwich_live",
+  "waves_live"
+ ],
+ "inserts": [
+  "ins_beach_a",
+  "ins_beach_b",
+  "ins_beach_c",
+  "ins_beach_d",
+  "ins_sand_a",
+  "ins_sand_b",
+  "ins_sand_c",
+  "ins_sand_d"
+ ],
+ "key": [],
+ "wall": {
+  "beach_live": 198,
+  "candle_live": 198,
+  "sandwich_live": 198,
+  "waves_live": 198
+ },
+ "dur": {
+  "beach_live": 6.6,
+  "candle_live": 6.6,
+  "sandwich_live": 6.6,
+  "waves_live": 6.6
+ }
+}
