@@ -67,7 +67,7 @@ rebuild it; fill it in. Spend the creative effort on the brief and the curation,
 | 1 | After the brief | the concept, the format, the cast and the full lyric (one message); if a new avatar is needed, OK to spend on its sheet |
 | 2 | After two Suno takes (and the avatar sheet, if any) | which take, by ear; OK to spend the download and stem credits; the avatar's look |
 | 3 | Before footage | the shot plan and its credit cost; which of his own slop clips may be used |
-| 3b | After the stills, before any video | "is this her?" on the stills; the video prompts and their cost |
+| 3b | After the stills, before any video | "is this them?" on the performer stills; the video prompts and their cost |
 | 4 | After the vertical cut is assembled (stills, then a render) | notes on the edit |
 | 5 | At delivery | anything to change before posting; whether a new AI avatar joins the permanent cast (humans never do: see `references/cast.md`) |
 
