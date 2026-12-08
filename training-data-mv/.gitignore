@@ -11,3 +11,4 @@ public/key/*.webm
 audio/*.mp3
 assets/**/*.png
 .DS_Store
+renders/archive
