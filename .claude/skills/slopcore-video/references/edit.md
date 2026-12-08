@@ -39,8 +39,12 @@ s(0, 2, 'black', {overlay: false}),
 
 How the three existing videos are paced, as a starting grammar:
 
-- **Intro**: black or one establishing still under the spoken lines. Let the first interface element arrive
-  with the first word.
+- **Intro**: a hook, not a mood. People meet the video muted in a feed and decide in about a second. By 1.0 s
+  the frame shows her face and one readable line that states the premise; the premise is complete by 3 s; the
+  first joke lands by about 10 s; each bar of the intro adds one new thing. If the song opens on spoken lines,
+  their words are on screen from the first frame. Open on black only as a deliberate build, and say so in the
+  brief. (The first videos opened on black or an establishing still; one of her own films had its opening sent back
+  for being a mood.)
 - **Verses**: a lip-sync shot on the lines that matter, stills and quiet clips between, shots of two to four
   bars. End a verse with a run of slop inserts at half a bar or one bar each (`enter: 'scroll'`), like thumbing
   through a feed.
@@ -53,6 +57,30 @@ How the three existing videos are paced, as a starting grammar:
   contrast is what makes the last chorus land.
 - **Last chorus**: the turn. Faster cuts, the guests, the wall in 16:9, the storm of comments flipping.
 - **Outro**: the last spoken line on a close-up or on black; the video fades over the final 0.9 s by itself.
+
+Pacing checks, from the notes her own films kept getting (`references/claudia.md`, The edit). Slopcore cuts
+harder than they do, so treat these as the guard rail:
+
+- **Length by what the shot holds.** Her face or a simple image: from two beats. A scene with one idea: three
+  beats. A new place, readable text or several things happening: a bar or more. A payoff: longer, and held a
+  beat past its line.
+- **Nothing under a second except a run**: three or four simple images on the beat for a musical reason, with a
+  held shot before and after. The slop scroll at the end of a verse is a run. A lone half-second shot dropped
+  between two others is not.
+- **Put accents inside the shot before reaching for another cut.** The concept layer is built for this: a
+  counter ticks, a menu opens, a meter slams on the word. Over-cutting was the most repeated note across her
+  films ("linger"), and a fast song is not a cut rate.
+- **The quietest section is not cut fastest.** Match the cut rate to the song's energy, section by section.
+- **A story picture arrives with its line**, on the line's pickup, not a beat into it.
+- **No jump cuts inside a scene.** Two clips of the same setup never sit end to end: cut to a different still's
+  clip, or hold.
+- **Never slow a clip.** Below real speed the motion steps. Use another clip, a later offset, or a new take.
+- **Never start a shot on a clip's first two frames** when the clip was made from a start image: they are the
+  input still, sharper than what follows, and pop. Lip-sync windows open before their shot for this reason.
+- **A device that is new in the first chorus is old by the third.** Escalate it or change it; that is half of
+  what the turn is for.
+- **She is on screen for most of it**: aim for seven tenths of the runtime, and no stretch without her longer
+  than two bars unless the video has no performer.
 
 Rules the engine relies on:
 
@@ -133,6 +161,14 @@ What makes a gag work here:
   shot, and every gag checked in a still at its own time (`node stills.mjs gags "L21.2,L30"`).
 - **Text is drawn in code, never generated.** Generated footage has blank screens; anything readable is type from
   here, so it is spelled as intended (including the deliberate typos).
+- **The interface is built to the real one's measurements.** Margins, corner radii, gaps and type sizes taken
+  from the real app, containers that grow to fit their text, nothing slicing a word. An interface drawn by eye
+  was sent back in her films as "margins weird"; a faithful one is most of why these videos read at a glance.
+- **At most two accent-coloured things in a frame**, and two readouts of one number (a counter and its badge)
+  are driven from one value so they can never disagree.
+- **A flash is a cut's first frame, not a strobe.** No more than three full-frame flashes in any second, and a
+  hit drawn for a single frame reads as a glitch: ramp it over three. `tools/check.sh` counts both in the
+  rendered file.
 
 A new device that more than one video would want belongs in `lib.tsx`, not in `Concept.tsx`; copy it back to the
 skill's template afterwards.
@@ -195,6 +231,7 @@ A time is a bar (`b16`, `b16.5`), a lyric line (`L5`: just after line 5 starts),
 line 5) or plain seconds, each optionally shifted (`b16-0.05`, `L5.3+0.4`).
 
 Sheets land in `renders/qa/`. Read them (they are images) at every step; this is the only way you see the video.
+A sheet nobody opened is not a check.
 
 - One sheet per section, times chosen on purpose: the first frame of each shot (`bar(a)` plus a few frames), the
   moment of each gag, the last word of long lyric lines (the widest the type gets).
@@ -202,6 +239,13 @@ Sheets land in `renders/qa/`. Read them (they are images) at every step; this is
   that lands mid-word, the wrong clip, a still where a clip should be, an empty frame.
 - Around every cut that matters, sample both sides: `b16-0.05` and `b16`.
 - Run one render process at a time; several at once hang. A sheet of ten stills takes under a minute.
+
+**Fresh eyes before Drew's.** Having made every frame, you stop seeing what a viewer sees. Before he gets a
+cut, give two subagents who know nothing about the video the sheets, shot by shot, half each, with only this
+brief: "These are frames from a music video, in order. Report what breaks it and what a careful viewer would
+notice: a wrong face or hand, type over a face, stray lettering, something that reads as a mistake." Fix the
+clear faults. List the rest for Drew as proposals, marked as a reviewer's opinion; he decides. A reviewer that
+returns nothing has failed, not passed.
 
 Send Drew sheets of the vertical cut section by section before the first full render (decision 4), each with one
 line on what he is looking at. Then render (`references/delivery.md`). The thumbnail (`src/Thumb.tsx`) is set up
