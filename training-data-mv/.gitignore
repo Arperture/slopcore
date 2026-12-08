@@ -12,3 +12,4 @@ audio/*.mp3
 assets/**/*.png
 .DS_Store
 renders/archive
+renders/download/*-200mb.mp4
