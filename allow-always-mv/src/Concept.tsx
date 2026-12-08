@@ -185,7 +185,7 @@ const WalletWalk: React.FC<{t: number; ta: number}> = ({t, ta}) => {
         <div style={{position: 'absolute', left: 110, top: 70, width: 26, height: 34, borderRadius: 14, background: INK}} />
         <div style={{position: 'absolute', left: 200, top: 70, width: 26, height: 34, borderRadius: 14, background: INK}} />
       </div>
-      <div style={{position: 'absolute', left: 60, right: 60, top: 1260, textAlign: 'center', fontFamily: T.text, fontWeight: 700, fontSize: 44, color: 'rgba(43,34,51,.55)', opacity: tw(t, go + 0.8, 0.3)}}>Pip: it wanted to see the world 🥹</div>
+      <div style={{position: 'absolute', left: 60, right: 60, top: 600, textAlign: 'center', fontFamily: T.text, fontWeight: 700, fontSize: 44, color: 'rgba(43,34,51,.55)', opacity: tw(t, go + 0.8, 0.3)}}>Pip: it wanted to see the world 🥹</div>
     </AbsoluteFill>
   );
 };

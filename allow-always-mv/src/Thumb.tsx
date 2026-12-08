@@ -9,13 +9,13 @@ import {T} from './theme';
 import {Still} from './lib';
 
 export const THUMB = {
-  img: 'cu_a',                       // public/img/<img>.jpg: a close-up with a readable expression
-  line1: 'Line one',                 // small line, white
-  line2: 'Hook',                     // big line, accent colour: one or two short words
+  img: 'cu_coins',                       // public/img/<img>.jpg: a close-up with a readable expression
+  line1: 'my AI agent took',                 // small line, white
+  line2: 'IT ALL',                     // big line, accent colour: one or two short words
   tab: TITLE,                        // small label at the top
-  pills: ['pill one', 'pill two', 'pill three'],
+  pills: ['$0.00', 'Allow Always', '3:12 AM post'],
   // positions are tuned per video so nothing covers her eyes or mouth: check both stills before sending
-  wide: {img: {right: -40, top: -330, width: 1010}, pills: [[990, 110], [1570, 800], [930, 880]] as [number, number][]},
+  wide: {img: {right: -300, top: -330, width: 1010}, pills: [[1250, 60], [1380, 800], [930, 880]] as [number, number][]},
   tall: {img: {left: -80, top: -340, width: 1240}, textTop: 1105, pills: [[50, 285], [640, 335], [24, 1000]] as [number, number][]},
 };
 
