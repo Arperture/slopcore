@@ -31,14 +31,14 @@
   "l09"
  ],
  "inserts": [
-  "ins_agent_ad",
-  "ins_crypto",
-  "ins_family",
-  "ins_freedom",
-  "ins_giveaway",
-  "ins_loan",
-  "ins_sunrise",
-  "ins_winner"
+  "md_bet",
+  "md_car",
+  "md_chat",
+  "md_forum",
+  "md_nft",
+  "md_pizza",
+  "md_shop",
+  "md_work"
  ],
  "key": [],
  "wall": {

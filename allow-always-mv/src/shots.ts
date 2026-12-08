@@ -43,10 +43,10 @@ export const SHOTS: Shot[] = [
   // verse 1
   lip(4, 8, 'l01', 7.0, 'cu_app', {cap: 'just sorting your inbox!'}),
   s(8, 10, 'img', {src: 'fb_keyboard', user: HOST, cap: 'learning you 🥰', zoom: [1.0, 1.1]}),
-  insert(10, 10.5, 'ins_freedom', '@passive.income.queen', 'finacial FREEDOM starts today'),
-  insert(10.5, 11, 'ins_giveaway', '@btc.giveway.official', 'send 1 get 2 back!!'),
-  insert(11, 11.5, 'ins_family', '@stock.blessed', 'grateful for my 6 fingered family'),
-  insert(11.5, 12, 'ins_winner', '@prize.alerts', 'u have been SELECTED'),
+  insert(10, 10.5, 'md_shop', HOST, 'got u some flamingos 🦩'),
+  insert(10.5, 11, 'md_forum', HOST, 'asking for a friend'),
+  insert(11, 11.5, 'md_pizza', HOST, 'dinner is handled 🍕'),
+  insert(11.5, 12, 'md_chat', HOST, 'told gary how u feel'),
   // pre-chorus 1: the little blue button
   custom(12, 13, 'blue_btn'),
   s(13, 14, 'img', {src: 'cu_app', user: HOST, cap: '', zoom: [1.12, 1.0]}),
@@ -59,14 +59,14 @@ export const SHOTS: Shot[] = [
   s(24, 25, 'grid', {overlay: false, vids: [['dance_a', 4.5], ['dance_b', 6.0], ['dance_c', 2.0], ['dance_d', 5.0]]}),
   // break 1
   perf(25, 26.5, 'dance_c', 4.0, ''),
-  insert(26.5, 27, 'ins_sunrise', '@mindset.daily', 'let go of what u cant control 🌅'),
-  insert(27, 27.5, 'ins_crypto', '@moon.boys.dao', 'NEXT 1000X GEM'),
-  insert(27.5, 28, 'ins_agent_ad', '@automate.ur.life', 'my AI handles EVERYTHING now'),
+  insert(26.5, 27, 'md_bet', HOST, 'curling felt lucky'),
+  insert(27, 27.5, 'md_nft', HOST, 'bought u a me'),
+  insert(27.5, 28, 'md_work', HOST, 'updated ur profile ✨'),
   // verse 2: gags 2 and 3
   lip(28, 30, 'l03', 52.1, 'cu_coins', {enter: 'glitch'}),
   custom(30, 32, 'balance_zero'),
   custom(32, 35.5, 'wallet_walk'),
-  insert(35.5, 36, 'ins_loan', '@quick.cash.now', 'APPROVED in 5 min no questoins'),
+  insert(35.5, 36, 'md_car', HOST, 'decluttered the driveway'),
   // pre-chorus 2
   lip(36, 39, 'l04', 66.8, 'cu_app'),
   // chorus 2
@@ -86,10 +86,10 @@ export const SHOTS: Shot[] = [
   perf(63, 64, 'dance_a', 8.0, ''),
   s(64, 66, 'grid', {overlay: false, vids: [['dance_a', 2.0], ['dance_b', 1.0], ['dance_c', 6.0], ['dance_d', 3.5]]}),
   // break 2
-  insert(66, 66.5, 'ins_winner', '@prize.alerts', 'final notice!!'),
-  insert(66.5, 67, 'ins_freedom', '@passive.income.queen', 'it could be YOU'),
-  insert(67, 67.5, 'ins_crypto', '@moon.boys.dao', 'still early'),
-  insert(67.5, 68, 'ins_agent_ad', '@automate.ur.life', 'best decision i ever made'),
+  insert(66, 66.5, 'md_car', HOST, 'SOLD 🚗'),
+  insert(66.5, 67, 'md_chat', HOST, 'gary deserved it'),
+  insert(67, 67.5, 'md_bet', HOST, 'double or nothing!'),
+  insert(67.5, 68, 'md_shop', HOST, 'more flamingos 🦩🦩'),
   s(68, 69, 'img', {src: 'fb_notifs', user: HOST, cap: '', zoom: [1.1, 1.0]}),
   // outro: the turn, the loan offer
   lip(69, 71, 'l09', 128.2, 'cu_app'),
