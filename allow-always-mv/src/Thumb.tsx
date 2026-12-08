@@ -66,3 +66,23 @@ export const ThumbTall: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/** Cover for one Short (1080x1920). Rendered with --props: {img, line1, line2, pills, imgTop?} */
+export type ShortThumbProps = {img: string; line1: string; line2: string; pills: string[]; imgTop?: number};
+export const ShortThumb: React.FC<ShortThumbProps> = ({img, line1, line2, pills, imgTop = -300}) => {
+  const big = Math.min(330, Math.floor(1000 / (line2.length * 0.46)));
+  const pos: [number, number][] = [[50, 270], [560, 990], [40, 1010]];
+  return (
+    <AbsoluteFill style={{background: INK}}>
+      <div style={{position: 'absolute', width: 1240, height: 1240 * 16 / 9, left: -80, top: imgTop}}><Still src={img} pos="50% 50%" /></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 420, background: 'linear-gradient(180deg, rgba(8,7,12,.72), rgba(8,7,12,0))'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 1000, background: `linear-gradient(0deg, ${INK} 0%, ${INK} 14%, rgba(8,7,12,.9) 42%, rgba(8,7,12,0) 100%)`}} />
+      <Tab size={46} style={{left: 0, right: 0, top: 150, justifyContent: 'center'}} />
+      {pills.map((p, i) => <Pill key={i} i={i} x={pos[i][0]} y={pos[i][1]} s={i === 0 ? 1.05 : 0.92}>{p}</Pill>)}
+      <div style={{position: 'absolute', left: 30, right: 30, top: 1120, textAlign: 'center', fontFamily: T.display, textTransform: 'uppercase', lineHeight: 0.98}}>
+        <div style={{fontSize: 140, color: T.white, textShadow: hard}}>{line1}</div>
+        <div style={{fontSize: big, color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: 6}}>{line2}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
