@@ -51,6 +51,15 @@ Pick one, or mix two. All of them run on the same engine; they differ in where t
 A slop-world or prompt-song video leans on generated clips more than an interface song does; say so in the
 LENGTH/BUDGET line of the brief so the footage cost is not a surprise at decision 3.
 
+Three tests from Claudia's own films (`references/claudia.md`), which hold here too:
+
+- **One idea, legible in a second.** Someone meeting the video muted in a feed gets the premise from one frame.
+- **A new video, a new device and a new sound.** A follow-up that reuses the last one's trick (another counter
+  that climbs, another meter that fills) reads as a copy. The interface, the turn and the sound are this
+  video's own.
+- **One sincere line.** She is wry all the way through and means one thing. Wry, not cruel: no digs at real
+  people, groups or anyone's ideals.
+
 ## The brief (fill every slot; one page)
 
 ```
@@ -65,8 +74,14 @@ GAGS (3-4)       sight gags, each tied to a lyric line: "line 'Not interested': 
 SLOP LADDER      verse 1 / chorus 1 / chorus 2 / last chorus: how wrong the world is at each, one line each
 SIGNATURE IMAGE  the one frame that is the thumbnail
 SEAMS            how the making shows, if at all (take counter, prompt on screen, rejected take)
-LOOK             palette (2 accent colours), type, grain/glitch level, one sentence on the feel
+LOOK             palette (2 accent colours), type, grain/glitch level, one sentence on the feel, and the STYLE LINE:
+                 one closing line of light, colour and finish pasted unchanged onto every picture prompt
+WORLDS           2-4 concrete places the video visits, each in a sentence (what stands where, what it is made of)
+PERFORMER LOOK   the performer's house look (Claudia: silver jacket, black trousers, boots, headset mic) or a look
+                 for this world: ask
 PERFORMER LOOKS  4-6 settings for the stills (studio, flat-colour backdrop, 2 a.m. phone light, inside the world)
+THE OPENING      what is on screen in the first second: the performer (or the world) and the line that states the
+                 premise
 SLOP             kinds of insert and slop-world clip this subject suggests (flyers? LinkedIn posts? morphs?)
 SOUND            genre, tempo, voice, two reference feelings ("glitchy electroclash, deadpan, 128 BPM")
 LENGTH / BUDGET  target under 3:00 so the vertical cut is also a valid Short; rough credit estimate
@@ -98,22 +113,36 @@ bridge, last chorus with the turn, one spoken outro line. Aim for 36 to 40 lines
   `[Chorus]`, `[Bridge - quiet, close]`, `[Outro - spoken]`. The blank lines matter later: the timing tool uses
   them to find sections.
 - The chorus must contain the title or hook phrase, repeated. That phrase is the thumbnail and the Short.
-- Short lines. Each line is on screen as big type for two or three seconds; long lines wrap to three rows and
-  cover the picture.
+- **The subject is obvious in the first two lines, and the hook arrives in the first ten seconds.** People stop
+  listening by then. A song can open on its chorus.
+- **Line lengths that Suno can sing.** It gives each spoken or talk-sung verse line its own two-bar slot: write
+  natural sentences of 10 to 13 syllables with the stresses where speech puts them. Shorter lines get dragged
+  into choppy fragments; keep those for a deliberate punch. Sung hook lines get one to one and a half bars:
+  write them at 6 to 7 syllables, all in one shape. A longer hook line has its words crushed (one film measured
+  "baby" at six hundredths of a second) and a song planned at 2:19 came out at 5:06 when the slots were not
+  counted. These lengths also fit the screen: a 13-syllable line sets in two rows of big type.
+- **Every sung couplet rings**: a rhyme, a slant rhyme or a shared vowel at the line ends. Spoken lines can stay
+  unrhymed.
+- **Spell it as it is sung.** Numbers and acronyms written out ("A G I", "nine thousand"), a name Suno
+  mispronounces respelled for the lyric field only. The screen keeps the real spelling: note the difference in
+  the brief so the edit can show "AGI".
+- Keep the lyric field under about 2,400 characters; past roughly 3,000 Suno rushes or drops lines silently.
 - Concrete nouns over abstractions ("a post at 2 a.m.", "nine thousand hearts by lunch", "seven fingers on the
   CEO"). Every concrete image is a possible shot, gag or slop insert.
 - AI culture's own vocabulary is good material when used precisely: prompts, tokens, context, regenerate,
   hallucinate, fine-tune, engagement. Not as buzzword soup: each one should mean something in its line.
 - List the gag lines in the brief's GAGS slot, quoted, so the edit can find them. Do not put marks or notes
   inside the lyric itself: the lyric goes to Suno exactly as written and anything in it may be sung.
-- No real people's names, no brand names the singer could be sued over, nothing that punches down at users: the
-  singer teases "you", it does not sneer at a group.
+- No real people's names, no real AI product names or logos, no brand names the singer could be sued over,
+  nothing that punches down at users: the singer teases "you", it does not sneer at a group.
+- Every reference lands in one listen. Trivia that needs explaining goes into the picture, not the lyric.
 
 ## What to send (decision 1)
 
 Save the brief and the lyric as `brief.md` in the project folder (create the project first: the scaffold script
 refuses a folder that already has files in it). Then one message: the brief, then the full lyric, then one line
 asking for a yes or changes. Lead with your recommendation if you are offering alternatives (two titles, two
-possible turns, Claudia or a new avatar). If the cast is a new avatar, include its draft profile and the credit
-estimate for the sheet in the same message. Do not start Suno until the lyric is approved: every regenerated
-song costs credits and re-times everything.
+possible turns, Claudia or a new avatar). If he gave only a topic, offer up to three pitches first, each under
+120 words: the premise, the format, the turn, the singer's one sincere line and one risk. If the cast is a new
+avatar, include its draft profile and the credit estimate for the sheet in the same message. Do not start Suno
+until the lyric is approved: every regenerated song costs credits and re-times everything.

@@ -5,6 +5,13 @@ the scenery goes wrong around it. Pick the cast in the brief (decision 1), from 
 what the song's "I" is. If the singer is the feed, the feed can sing through a person, a mascot or its own
 interface. The choice changes the footage budget more than anything else.
 
+**House rule (Drew, after Training Data): slopcore is written from the machine's side.** The "I" is always an
+AI, a feed, a model, a bot or a mascot of one, never a regular human. There is no recurring human cast. A person
+can appear only as the machine's material (a user it read, a face it averaged, a crowd it generated), made up
+for that one video, unnamed in the cast list and never carried to the next. Claudia is the house avatar of AI:
+reusable whenever an AI speaking for itself fits, but not in every video; choosing someone or something else is
+normal.
+
 Contents: the options · recurring cast (`assets/cast/`) · building a new avatar · non-human and no-performer
 videos · voice
 
@@ -20,7 +27,7 @@ videos · voice
 
 Recommend one in the brief, with the reason, and say what it costs in credits roughly. When in doubt between
 Claudia and a new avatar: if the song's "I" is an AI being honest about itself, Claudia fits; if the "I" is a
-different kind of character (a salesman, a mascot, a meme, a user), build someone new, because forcing Claudia
+different kind of character (a salesman bot, a mascot, a meme, a feed), build someone new, because forcing Claudia
 into it blurs who she is.
 
 ## Recurring cast: `assets/cast/`
@@ -44,7 +51,8 @@ CREDIT            the line for the post copy
 NEVER             what would make them stop being them
 ```
 
-Claudia's profile is in `assets/cast/claudia/profile.md`.
+Claudia's profile is in `assets/cast/claudia/profile.md`; how her own films direct her, and her fixed identity
+text, are in `references/claudia.md`.
 
 ## Building a new avatar
 

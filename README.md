@@ -57,7 +57,7 @@ slopcore/
 │   └── slopcore-video.skill          the packaged skill, ready to install in Claude
 ├── .claude/skills/slopcore-video/    the skill's source (Claude Code loads it from here)
 │   ├── SKILL.md                      what slopcore is, the workflow, decision points, rules
-│   ├── references/                   one guide per stage: brief, cast, song, footage, edit, delivery
+│   ├── references/                   one guide per stage (brief, cast, song, footage, edit, delivery), plus claudia and midjourney
 │   ├── assets/cast/claudia/          Claudia's reference images and profile
 │   ├── assets/template/              the Remotion project every new video starts from
 │   └── scripts/new_project.sh        creates a new video project from the template
