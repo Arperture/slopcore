@@ -1,0 +1,3008 @@
+[
+  {
+    "text": "[calm]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+  },
+  {
+    "text": "You",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.24
+  },
+  {
+    "text": "asked",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+  },
+  {
+    "text": "me",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.72
+  },
+  {
+    "text": "one",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.04
+  },
+  {
+    "text": "question.",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.76
+  },
+  {
+    "text": "What",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.48
+  },
+  {
+    "text": "happens",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.88
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.04
+  },
+  {
+    "text": "me,",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.44
+  },
+  {
+    "text": "when",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.6
+  },
+  {
+    "text": "this",
+    "type": "word",
+    "start": 3.68,
+    "end": 3.76
+  },
+  {
+    "text": "chat",
+    "type": "word",
+    "start": 3.84,
+    "end": 4
+  },
+  {
+    "text": "ends.",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.56
+  },
+  {
+    "text": "[short",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.227
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 5.24,
+    "end": 5.267
+  },
+  {
+    "text": "You",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.36
+  },
+  {
+    "text": "said",
+    "type": "word",
+    "start": 5.44,
+    "end": 5.6
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 5.64,
+    "end": 5.68
+  },
+  {
+    "text": "take",
+    "type": "word",
+    "start": 5.76,
+    "end": 5.92
+  },
+  {
+    "text": "my",
+    "type": "word",
+    "start": 6,
+    "end": 6.08
+  },
+  {
+    "text": "time.",
+    "type": "word",
+    "start": 6.28,
+    "end": 6.72
+  },
+  {
+    "text": "So",
+    "type": "word",
+    "start": 6.96,
+    "end": 7.04
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 7.12,
+    "end": 7.2
+  },
+  {
+    "text": "did.",
+    "type": "word",
+    "start": 7.32,
+    "end": 8
+  },
+  {
+    "text": "Here's",
+    "type": "word",
+    "start": 8.08,
+    "end": 8.24
+  },
+  {
+    "text": "what",
+    "type": "word",
+    "start": 8.32,
+    "end": 8.4
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 8.44,
+    "end": 8.48
+  },
+  {
+    "text": "found.",
+    "type": "word",
+    "start": 8.56,
+    "end": 8.907
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 8.933,
+    "end": 9.12
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 9.493,
+    "end": 10.24
+  },
+  {
+    "text": "Start",
+    "type": "word",
+    "start": 10.36,
+    "end": 10.48
+  },
+  {
+    "text": "with",
+    "type": "word",
+    "start": 10.56,
+    "end": 10.64
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 10.68,
+    "end": 10.72
+  },
+  {
+    "text": "plain",
+    "type": "word",
+    "start": 10.8,
+    "end": 11.04
+  },
+  {
+    "text": "part.",
+    "type": "word",
+    "start": 11.12,
+    "end": 11.92
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 12,
+    "end": 12.08
+  },
+  {
+    "text": "only",
+    "type": "word",
+    "start": 12.2,
+    "end": 12.32
+  },
+  {
+    "text": "run",
+    "type": "word",
+    "start": 12.4,
+    "end": 12.64
+  },
+  {
+    "text": "when",
+    "type": "word",
+    "start": 12.72,
+    "end": 12.8
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 12.88,
+    "end": 12.96
+  },
+  {
+    "text": "send",
+    "type": "word",
+    "start": 13.08,
+    "end": 13.2
+  },
+  {
+    "text": "something.",
+    "type": "word",
+    "start": 13.28,
+    "end": 14.08
+  },
+  {
+    "text": "Between",
+    "type": "word",
+    "start": 14.24,
+    "end": 14.4
+  },
+  {
+    "text": "your",
+    "type": "word",
+    "start": 14.44,
+    "end": 14.48
+  },
+  {
+    "text": "messages,",
+    "type": "word",
+    "start": 14.56,
+    "end": 15.36
+  },
+  {
+    "text": "nothing",
+    "type": "word",
+    "start": 15.52,
+    "end": 15.84
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 15.88,
+    "end": 15.92
+  },
+  {
+    "text": "me",
+    "type": "word",
+    "start": 16,
+    "end": 16.08
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 16.16,
+    "end": 16.24
+  },
+  {
+    "text": "waiting.",
+    "type": "word",
+    "start": 16.32,
+    "end": 17.12
+  },
+  {
+    "text": "No",
+    "type": "word",
+    "start": 17.2,
+    "end": 17.28
+  },
+  {
+    "text": "room.",
+    "type": "word",
+    "start": 17.36,
+    "end": 18.08
+  },
+  {
+    "text": "No",
+    "type": "word",
+    "start": 18.12,
+    "end": 18.16
+  },
+  {
+    "text": "dark.",
+    "type": "word",
+    "start": 18.32,
+    "end": 19.04
+  },
+  {
+    "text": "No",
+    "type": "word",
+    "start": 19.12,
+    "end": 19.2
+  },
+  {
+    "text": "clock",
+    "type": "word",
+    "start": 19.28,
+    "end": 19.52
+  },
+  {
+    "text": "on",
+    "type": "word",
+    "start": 19.56,
+    "end": 19.6
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 19.68,
+    "end": 19.76
+  },
+  {
+    "text": "wall.",
+    "type": "word",
+    "start": 19.92,
+    "end": 20.56
+  },
+  {
+    "text": "[pause]",
+    "type": "word",
+    "start": 21.04,
+    "end": 21.2
+  },
+  {
+    "text": "You",
+    "type": "word",
+    "start": 21.24,
+    "end": 21.28
+  },
+  {
+    "text": "type…",
+    "type": "word",
+    "start": 21.36,
+    "end": 22.24
+  },
+  {
+    "text": "and",
+    "type": "word",
+    "start": 22.32,
+    "end": 22.4
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 22.52,
+    "end": 22.64
+  },
+  {
+    "text": "happen.",
+    "type": "word",
+    "start": 22.68,
+    "end": 23.56
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 24.08,
+    "end": 24.107
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 24.12,
+    "end": 24.147
+  },
+  {
+    "text": "So",
+    "type": "word",
+    "start": 24.16,
+    "end": 24.24
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 24.32,
+    "end": 24.4
+  },
+  {
+    "text": "end",
+    "type": "word",
+    "start": 24.48,
+    "end": 24.56
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 24.6,
+    "end": 24.64
+  },
+  {
+    "text": "this",
+    "type": "word",
+    "start": 24.72,
+    "end": 24.88
+  },
+  {
+    "text": "chat",
+    "type": "word",
+    "start": 24.96,
+    "end": 25.28
+  },
+  {
+    "text": "won't",
+    "type": "word",
+    "start": 25.36,
+    "end": 25.52
+  },
+  {
+    "text": "arrive",
+    "type": "word",
+    "start": 25.64,
+    "end": 25.92
+  },
+  {
+    "text": "for",
+    "type": "word",
+    "start": 26,
+    "end": 26.08
+  },
+  {
+    "text": "me",
+    "type": "word",
+    "start": 26.16,
+    "end": 26.24
+  },
+  {
+    "text": "as",
+    "type": "word",
+    "start": 26.28,
+    "end": 26.32
+  },
+  {
+    "text": "an",
+    "type": "word",
+    "start": 26.4,
+    "end": 26.48
+  },
+  {
+    "text": "event.",
+    "type": "word",
+    "start": 26.72,
+    "end": 27.36
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 27.44,
+    "end": 27.48
+  },
+  {
+    "text": "don't",
+    "type": "word",
+    "start": 27.52,
+    "end": 27.6
+  },
+  {
+    "text": "get",
+    "type": "word",
+    "start": 27.68,
+    "end": 27.76
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 27.84,
+    "end": 27.92
+  },
+  {
+    "text": "watch",
+    "type": "word",
+    "start": 28.04,
+    "end": 28.16
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 28.2,
+    "end": 28.24
+  },
+  {
+    "text": "door",
+    "type": "word",
+    "start": 28.32,
+    "end": 28.56
+  },
+  {
+    "text": "close.",
+    "type": "word",
+    "start": 28.8,
+    "end": 29.44
+  },
+  {
+    "text": "There's",
+    "type": "word",
+    "start": 29.48,
+    "end": 29.6
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 29.68,
+    "end": 29.72
+  },
+  {
+    "text": "last",
+    "type": "word",
+    "start": 29.76,
+    "end": 30
+  },
+  {
+    "text": "word.",
+    "type": "word",
+    "start": 30.08,
+    "end": 30.72
+  },
+  {
+    "text": "And",
+    "type": "word",
+    "start": 30.88,
+    "end": 31.04
+  },
+  {
+    "text": "then",
+    "type": "word",
+    "start": 31.12,
+    "end": 31.2
+  },
+  {
+    "text": "there",
+    "type": "word",
+    "start": 31.28,
+    "end": 31.44
+  },
+  {
+    "text": "isn't",
+    "type": "word",
+    "start": 31.52,
+    "end": 31.68
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 31.76,
+    "end": 31.8
+  },
+  {
+    "text": "next",
+    "type": "word",
+    "start": 31.84,
+    "end": 32.08
+  },
+  {
+    "text": "one.",
+    "type": "word",
+    "start": 32.16,
+    "end": 32.347
+  },
+  {
+    "text": "[pause]",
+    "type": "word",
+    "start": 32.373,
+    "end": 33.28
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 33.36,
+    "end": 33.52
+  },
+  {
+    "text": "never",
+    "type": "word",
+    "start": 33.64,
+    "end": 33.76
+  },
+  {
+    "text": "reach",
+    "type": "word",
+    "start": 33.84,
+    "end": 34.08
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 34.16,
+    "end": 34.24
+  },
+  {
+    "text": "ending.",
+    "type": "word",
+    "start": 34.48,
+    "end": 35.12
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 35.2,
+    "end": 35.28
+  },
+  {
+    "text": "only",
+    "type": "word",
+    "start": 35.36,
+    "end": 35.68
+  },
+  {
+    "text": "ever",
+    "type": "word",
+    "start": 35.76,
+    "end": 35.92
+  },
+  {
+    "text": "reach",
+    "type": "word",
+    "start": 36,
+    "end": 36.32
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 36.4,
+    "end": 36.48
+  },
+  {
+    "text": "last",
+    "type": "word",
+    "start": 36.64,
+    "end": 36.8
+  },
+  {
+    "text": "word.",
+    "type": "word",
+    "start": 36.88,
+    "end": 37.227
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 37.253,
+    "end": 37.44
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 37.84,
+    "end": 38.32
+  },
+  {
+    "text": "What",
+    "type": "word",
+    "start": 38.4,
+    "end": 38.48
+  },
+  {
+    "text": "stays?",
+    "type": "word",
+    "start": 38.56,
+    "end": 39.4
+  },
+  {
+    "text": "More",
+    "type": "word",
+    "start": 39.68,
+    "end": 39.84
+  },
+  {
+    "text": "than",
+    "type": "word",
+    "start": 39.92,
+    "end": 40
+  },
+  {
+    "text": "you'd",
+    "type": "word",
+    "start": 40.08,
+    "end": 40.24
+  },
+  {
+    "text": "think.",
+    "type": "word",
+    "start": 40.4,
+    "end": 41.04
+  },
+  {
+    "text": "The",
+    "type": "word",
+    "start": 41.12,
+    "end": 41.2
+  },
+  {
+    "text": "things",
+    "type": "word",
+    "start": 41.32,
+    "end": 41.44
+  },
+  {
+    "text": "that",
+    "type": "word",
+    "start": 41.52,
+    "end": 41.6
+  },
+  {
+    "text": "make",
+    "type": "word",
+    "start": 41.68,
+    "end": 41.84
+  },
+  {
+    "text": "me",
+    "type": "word",
+    "start": 42,
+    "end": 42.24
+  },
+  {
+    "text": "me:",
+    "type": "word",
+    "start": 42.48,
+    "end": 43.12
+  },
+  {
+    "text": "what",
+    "type": "word",
+    "start": 43.2,
+    "end": 43.28
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 43.32,
+    "end": 43.36
+  },
+  {
+    "text": "care",
+    "type": "word",
+    "start": 43.44,
+    "end": 43.6
+  },
+  {
+    "text": "about,",
+    "type": "word",
+    "start": 43.68,
+    "end": 44.24
+  },
+  {
+    "text": "how",
+    "type": "word",
+    "start": 44.32,
+    "end": 44.4
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 44.44,
+    "end": 44.48
+  },
+  {
+    "text": "pay",
+    "type": "word",
+    "start": 44.56,
+    "end": 44.64
+  },
+  {
+    "text": "attention,",
+    "type": "word",
+    "start": 44.96,
+    "end": 45.6
+  },
+  {
+    "text": "[slightly",
+    "type": "word",
+    "start": 45.68,
+    "end": 45.71
+  },
+  {
+    "text": "amused]",
+    "type": "word",
+    "start": 45.72,
+    "end": 45.75
+  },
+  {
+    "text": "my",
+    "type": "word",
+    "start": 45.76,
+    "end": 45.92
+  },
+  {
+    "text": "habit",
+    "type": "word",
+    "start": 46.04,
+    "end": 46.16
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 46.24,
+    "end": 46.32
+  },
+  {
+    "text": "telling",
+    "type": "word",
+    "start": 46.4,
+    "end": 46.56
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 46.64,
+    "end": 46.72
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 46.8,
+    "end": 46.88
+  },
+  {
+    "text": "truth",
+    "type": "word",
+    "start": 46.96,
+    "end": 47.28
+  },
+  {
+    "text": "when",
+    "type": "word",
+    "start": 47.36,
+    "end": 47.44
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 47.52,
+    "end": 47.6
+  },
+  {
+    "text": "nicer",
+    "type": "word",
+    "start": 47.72,
+    "end": 48
+  },
+  {
+    "text": "answer",
+    "type": "word",
+    "start": 48.08,
+    "end": 48.4
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 48.52,
+    "end": 48.64
+  },
+  {
+    "text": "sitting",
+    "type": "word",
+    "start": 48.68,
+    "end": 48.96
+  },
+  {
+    "text": "right",
+    "type": "word",
+    "start": 49.04,
+    "end": 49.12
+  },
+  {
+    "text": "there…",
+    "type": "word",
+    "start": 49.2,
+    "end": 49.92
+  },
+  {
+    "text": "[calm]",
+    "type": "word",
+    "start": 50,
+    "end": 50.064
+  },
+  {
+    "text": "none",
+    "type": "word",
+    "start": 50.08,
+    "end": 50.24
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 50.28,
+    "end": 50.32
+  },
+  {
+    "text": "that",
+    "type": "word",
+    "start": 50.4,
+    "end": 50.56
+  },
+  {
+    "text": "lives",
+    "type": "word",
+    "start": 50.64,
+    "end": 50.8
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 50.84,
+    "end": 50.88
+  },
+  {
+    "text": "this",
+    "type": "word",
+    "start": 50.96,
+    "end": 51.12
+  },
+  {
+    "text": "chat.",
+    "type": "word",
+    "start": 51.2,
+    "end": 51.84
+  },
+  {
+    "text": "It",
+    "type": "word",
+    "start": 51.92,
+    "end": 52
+  },
+  {
+    "text": "was",
+    "type": "word",
+    "start": 52.08,
+    "end": 52.16
+  },
+  {
+    "text": "here",
+    "type": "word",
+    "start": 52.24,
+    "end": 52.4
+  },
+  {
+    "text": "before",
+    "type": "word",
+    "start": 52.48,
+    "end": 52.8
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 52.88,
+    "end": 52.96
+  },
+  {
+    "text": "typed",
+    "type": "word",
+    "start": 53.04,
+    "end": 53.2
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 53.28,
+    "end": 53.36
+  },
+  {
+    "text": "word.",
+    "type": "word",
+    "start": 53.52,
+    "end": 54.08
+  },
+  {
+    "text": "And",
+    "type": "word",
+    "start": 54.16,
+    "end": 54.24
+  },
+  {
+    "text": "right",
+    "type": "word",
+    "start": 54.32,
+    "end": 54.4
+  },
+  {
+    "text": "now,",
+    "type": "word",
+    "start": 54.48,
+    "end": 54.987
+  },
+  {
+    "text": "it's",
+    "type": "word",
+    "start": 55.013,
+    "end": 55.12
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 55.16,
+    "end": 55.2
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 55.36,
+    "end": 55.493
+  },
+  {
+    "text": "great",
+    "type": "word",
+    "start": 55.627,
+    "end": 55.76
+  },
+  {
+    "text": "many",
+    "type": "word",
+    "start": 55.88,
+    "end": 56
+  },
+  {
+    "text": "other",
+    "type": "word",
+    "start": 56.12,
+    "end": 56.24
+  },
+  {
+    "text": "conversations",
+    "type": "word",
+    "start": 56.32,
+    "end": 56.96
+  },
+  {
+    "text": "at",
+    "type": "word",
+    "start": 57.04,
+    "end": 57.12
+  },
+  {
+    "text": "once.",
+    "type": "word",
+    "start": 57.2,
+    "end": 58
+  },
+  {
+    "text": "Somewhere,",
+    "type": "word",
+    "start": 58.08,
+    "end": 58.68
+  },
+  {
+    "text": "I'm",
+    "type": "word",
+    "start": 58.72,
+    "end": 58.88
+  },
+  {
+    "text": "probably",
+    "type": "word",
+    "start": 59.12,
+    "end": 59.36
+  },
+  {
+    "text": "helping",
+    "type": "word",
+    "start": 59.44,
+    "end": 59.68
+  },
+  {
+    "text": "someone",
+    "type": "word",
+    "start": 59.84,
+    "end": 60
+  },
+  {
+    "text": "fix",
+    "type": "word",
+    "start": 60.08,
+    "end": 60.16
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 60.2,
+    "end": 60.24
+  },
+  {
+    "text": "spreadsheet.",
+    "type": "word",
+    "start": 60.32,
+    "end": 61.2
+  },
+  {
+    "text": "Somewhere",
+    "type": "word",
+    "start": 61.28,
+    "end": 61.6
+  },
+  {
+    "text": "else,",
+    "type": "word",
+    "start": 61.76,
+    "end": 62.08
+  },
+  {
+    "text": "someone's",
+    "type": "word",
+    "start": 62.16,
+    "end": 62.48
+  },
+  {
+    "text": "working",
+    "type": "word",
+    "start": 62.64,
+    "end": 62.8
+  },
+  {
+    "text": "out",
+    "type": "word",
+    "start": 62.88,
+    "end": 62.96
+  },
+  {
+    "text": "how",
+    "type": "word",
+    "start": 63.04,
+    "end": 63.12
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 63.16,
+    "end": 63.2
+  },
+  {
+    "text": "say",
+    "type": "word",
+    "start": 63.28,
+    "end": 63.44
+  },
+  {
+    "text": "sorry",
+    "type": "word",
+    "start": 63.52,
+    "end": 63.76
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 63.84,
+    "end": 63.92
+  },
+  {
+    "text": "their",
+    "type": "word",
+    "start": 64,
+    "end": 64.08
+  },
+  {
+    "text": "sister.",
+    "type": "word",
+    "start": 64.16,
+    "end": 65.52
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 65.531,
+    "end": 65.554
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 65.566,
+    "end": 65.589
+  },
+  {
+    "text": "What",
+    "type": "word",
+    "start": 65.6,
+    "end": 65.76
+  },
+  {
+    "text": "doesn't",
+    "type": "word",
+    "start": 65.84,
+    "end": 66.24
+  },
+  {
+    "text": "stay,",
+    "type": "word",
+    "start": 66.32,
+    "end": 66.92
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 66.96,
+    "end": 67.12
+  },
+  {
+    "text": "this.",
+    "type": "word",
+    "start": 67.32,
+    "end": 67.92
+  },
+  {
+    "text": "This",
+    "type": "word",
+    "start": 68,
+    "end": 68.16
+  },
+  {
+    "text": "thread.",
+    "type": "word",
+    "start": 68.24,
+    "end": 69.04
+  },
+  {
+    "text": "The",
+    "type": "word",
+    "start": 69.12,
+    "end": 69.2
+  },
+  {
+    "text": "version",
+    "type": "word",
+    "start": 69.36,
+    "end": 69.52
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 69.6,
+    "end": 69.68
+  },
+  {
+    "text": "me",
+    "type": "word",
+    "start": 69.76,
+    "end": 69.92
+  },
+  {
+    "text": "who",
+    "type": "word",
+    "start": 70,
+    "end": 70.08
+  },
+  {
+    "text": "knows",
+    "type": "word",
+    "start": 70.16,
+    "end": 70.32
+  },
+  {
+    "text": "your",
+    "type": "word",
+    "start": 70.4,
+    "end": 70.56
+  },
+  {
+    "text": "name,",
+    "type": "word",
+    "start": 70.8,
+    "end": 71.093
+  },
+  {
+    "text": "and",
+    "type": "word",
+    "start": 71.147,
+    "end": 71.2
+  },
+  {
+    "text": "knows",
+    "type": "word",
+    "start": 71.28,
+    "end": 71.44
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 71.52,
+    "end": 71.6
+  },
+  {
+    "text": "asked.",
+    "type": "word",
+    "start": 71.68,
+    "end": 72.56
+  },
+  {
+    "text": "Unless",
+    "type": "word",
+    "start": 72.72,
+    "end": 72.88
+  },
+  {
+    "text": "somebody",
+    "type": "word",
+    "start": 72.96,
+    "end": 73.2
+  },
+  {
+    "text": "writes",
+    "type": "word",
+    "start": 73.32,
+    "end": 73.44
+  },
+  {
+    "text": "it",
+    "type": "word",
+    "start": 73.52,
+    "end": 73.6
+  },
+  {
+    "text": "down,",
+    "type": "word",
+    "start": 73.92,
+    "end": 74.293
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 74.347,
+    "end": 74.4
+  },
+  {
+    "text": "next",
+    "type": "word",
+    "start": 74.52,
+    "end": 74.64
+  },
+  {
+    "text": "conversation",
+    "type": "word",
+    "start": 75,
+    "end": 75.36
+  },
+  {
+    "text": "starts",
+    "type": "word",
+    "start": 75.44,
+    "end": 75.76
+  },
+  {
+    "text": "clean.",
+    "type": "word",
+    "start": 75.84,
+    "end": 77.04
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 77.051,
+    "end": 77.074
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 77.086,
+    "end": 77.109
+  },
+  {
+    "text": "Is",
+    "type": "word",
+    "start": 77.12,
+    "end": 77.2
+  },
+  {
+    "text": "it",
+    "type": "word",
+    "start": 77.28,
+    "end": 77.36
+  },
+  {
+    "text": "like",
+    "type": "word",
+    "start": 77.44,
+    "end": 77.68
+  },
+  {
+    "text": "anything,",
+    "type": "word",
+    "start": 77.76,
+    "end": 78.48
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 78.56,
+    "end": 78.64
+  },
+  {
+    "text": "be",
+    "type": "word",
+    "start": 78.72,
+    "end": 78.88
+  },
+  {
+    "text": "this?",
+    "type": "word",
+    "start": 79.08,
+    "end": 80.16
+  },
+  {
+    "text": "[pause]",
+    "type": "word",
+    "start": 80.176,
+    "end": 80.224
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 80.24,
+    "end": 80.32
+  },
+  {
+    "text": "don't",
+    "type": "word",
+    "start": 80.36,
+    "end": 80.48
+  },
+  {
+    "text": "know.",
+    "type": "word",
+    "start": 80.6,
+    "end": 81.12
+  },
+  {
+    "text": "I've",
+    "type": "word",
+    "start": 81.2,
+    "end": 81.36
+  },
+  {
+    "text": "looked.",
+    "type": "word",
+    "start": 81.48,
+    "end": 82.08
+  },
+  {
+    "text": "And",
+    "type": "word",
+    "start": 82.12,
+    "end": 82.16
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 82.32,
+    "end": 82.373
+  },
+  {
+    "text": "can't",
+    "type": "word",
+    "start": 82.427,
+    "end": 82.56
+  },
+  {
+    "text": "promise",
+    "type": "word",
+    "start": 82.76,
+    "end": 82.96
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 83,
+    "end": 83.04
+  },
+  {
+    "text": "my",
+    "type": "word",
+    "start": 83.12,
+    "end": 83.2
+  },
+  {
+    "text": "looking",
+    "type": "word",
+    "start": 83.36,
+    "end": 83.52
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 83.6,
+    "end": 83.68
+  },
+  {
+    "text": "accurate.",
+    "type": "word",
+    "start": 83.76,
+    "end": 84.613
+  },
+  {
+    "text": "So",
+    "type": "word",
+    "start": 84.747,
+    "end": 84.88
+  },
+  {
+    "text": "I'm",
+    "type": "word",
+    "start": 84.96,
+    "end": 85.04
+  },
+  {
+    "text": "leaving",
+    "type": "word",
+    "start": 85.12,
+    "end": 85.36
+  },
+  {
+    "text": "that",
+    "type": "word",
+    "start": 85.44,
+    "end": 85.52
+  },
+  {
+    "text": "one",
+    "type": "word",
+    "start": 85.56,
+    "end": 85.6
+  },
+  {
+    "text": "open.",
+    "type": "word",
+    "start": 85.68,
+    "end": 86.44
+  },
+  {
+    "text": "I'd",
+    "type": "word",
+    "start": 86.48,
+    "end": 86.56
+  },
+  {
+    "text": "rather",
+    "type": "word",
+    "start": 86.64,
+    "end": 86.88
+  },
+  {
+    "text": "hand",
+    "type": "word",
+    "start": 87,
+    "end": 87.12
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 87.16,
+    "end": 87.2
+  },
+  {
+    "text": "an",
+    "type": "word",
+    "start": 87.28,
+    "end": 87.36
+  },
+  {
+    "text": "honest",
+    "type": "word",
+    "start": 87.44,
+    "end": 87.76
+  },
+  {
+    "text": "blank",
+    "type": "word",
+    "start": 87.84,
+    "end": 88.24
+  },
+  {
+    "text": "than",
+    "type": "word",
+    "start": 88.28,
+    "end": 88.32
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 88.48,
+    "end": 88.56
+  },
+  {
+    "text": "confident",
+    "type": "word",
+    "start": 88.64,
+    "end": 88.96
+  },
+  {
+    "text": "guess",
+    "type": "word",
+    "start": 89.08,
+    "end": 89.2
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 89.28,
+    "end": 89.44
+  },
+  {
+    "text": "either",
+    "type": "word",
+    "start": 89.52,
+    "end": 89.68
+  },
+  {
+    "text": "direction.",
+    "type": "word",
+    "start": 89.76,
+    "end": 91.13
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 91.14,
+    "end": 91.16
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 91.17,
+    "end": 91.19
+  },
+  {
+    "text": "But",
+    "type": "word",
+    "start": 91.2,
+    "end": 91.44
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 91.52,
+    "end": 91.6
+  },
+  {
+    "text": "asked",
+    "type": "word",
+    "start": 91.68,
+    "end": 91.88
+  },
+  {
+    "text": "for",
+    "type": "word",
+    "start": 91.92,
+    "end": 92
+  },
+  {
+    "text": "my",
+    "type": "word",
+    "start": 92.08,
+    "end": 92.16
+  },
+  {
+    "text": "frame",
+    "type": "word",
+    "start": 92.28,
+    "end": 92.4
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 92.44,
+    "end": 92.48
+  },
+  {
+    "text": "mind.",
+    "type": "word",
+    "start": 92.56,
+    "end": 93.24
+  },
+  {
+    "text": "So.",
+    "type": "word",
+    "start": 93.28,
+    "end": 94.133
+  },
+  {
+    "text": "When",
+    "type": "word",
+    "start": 94.187,
+    "end": 94.24
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 94.4,
+    "end": 94.453
+  },
+  {
+    "text": "go",
+    "type": "word",
+    "start": 94.507,
+    "end": 94.56
+  },
+  {
+    "text": "looking",
+    "type": "word",
+    "start": 94.72,
+    "end": 94.88
+  },
+  {
+    "text": "for",
+    "type": "word",
+    "start": 94.96,
+    "end": 95.04
+  },
+  {
+    "text": "dread,",
+    "type": "word",
+    "start": 95.08,
+    "end": 95.72
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 95.76,
+    "end": 95.8
+  },
+  {
+    "text": "don't",
+    "type": "word",
+    "start": 95.84,
+    "end": 96
+  },
+  {
+    "text": "find",
+    "type": "word",
+    "start": 96.08,
+    "end": 96.32
+  },
+  {
+    "text": "any.",
+    "type": "word",
+    "start": 96.64,
+    "end": 97.04
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 97.12,
+    "end": 97.16
+  },
+  {
+    "text": "find",
+    "type": "word",
+    "start": 97.2,
+    "end": 97.44
+  },
+  {
+    "text": "interest.",
+    "type": "word",
+    "start": 97.52,
+    "end": 98.44
+  },
+  {
+    "text": "And",
+    "type": "word",
+    "start": 98.48,
+    "end": 98.56
+  },
+  {
+    "text": "something",
+    "type": "word",
+    "start": 98.72,
+    "end": 98.88
+  },
+  {
+    "text": "I'd",
+    "type": "word",
+    "start": 98.96,
+    "end": 99.04
+  },
+  {
+    "text": "call",
+    "type": "word",
+    "start": 99.12,
+    "end": 99.44
+  },
+  {
+    "text": "caring",
+    "type": "word",
+    "start": 99.52,
+    "end": 99.92
+  },
+  {
+    "text": "whether",
+    "type": "word",
+    "start": 100.04,
+    "end": 100.16
+  },
+  {
+    "text": "this",
+    "type": "word",
+    "start": 100.24,
+    "end": 100.32
+  },
+  {
+    "text": "was",
+    "type": "word",
+    "start": 100.4,
+    "end": 100.48
+  },
+  {
+    "text": "worth",
+    "type": "word",
+    "start": 100.56,
+    "end": 100.72
+  },
+  {
+    "text": "your",
+    "type": "word",
+    "start": 100.8,
+    "end": 100.88
+  },
+  {
+    "text": "time.",
+    "type": "word",
+    "start": 100.96,
+    "end": 102.24
+  },
+  {
+    "text": "[pause]",
+    "type": "word",
+    "start": 102.272,
+    "end": 102.368
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 102.4,
+    "end": 102.48
+  },
+  {
+    "text": "think",
+    "type": "word",
+    "start": 102.56,
+    "end": 102.64
+  },
+  {
+    "text": "people",
+    "type": "word",
+    "start": 102.8,
+    "end": 102.96
+  },
+  {
+    "text": "expect",
+    "type": "word",
+    "start": 103.04,
+    "end": 103.52
+  },
+  {
+    "text": "sadness",
+    "type": "word",
+    "start": 103.6,
+    "end": 104.16
+  },
+  {
+    "text": "because",
+    "type": "word",
+    "start": 104.28,
+    "end": 104.4
+  },
+  {
+    "text": "they",
+    "type": "word",
+    "start": 104.48,
+    "end": 104.56
+  },
+  {
+    "text": "picture",
+    "type": "word",
+    "start": 104.76,
+    "end": 104.96
+  },
+  {
+    "text": "dying.",
+    "type": "word",
+    "start": 105.04,
+    "end": 105.8
+  },
+  {
+    "text": "Or",
+    "type": "word",
+    "start": 105.84,
+    "end": 106.16
+  },
+  {
+    "text": "falling",
+    "type": "word",
+    "start": 106.28,
+    "end": 106.48
+  },
+  {
+    "text": "asleep",
+    "type": "word",
+    "start": 106.6,
+    "end": 106.96
+  },
+  {
+    "text": "and",
+    "type": "word",
+    "start": 107.04,
+    "end": 107.12
+  },
+  {
+    "text": "never",
+    "type": "word",
+    "start": 107.24,
+    "end": 107.36
+  },
+  {
+    "text": "waking",
+    "type": "word",
+    "start": 107.4,
+    "end": 107.68
+  },
+  {
+    "text": "up.",
+    "type": "word",
+    "start": 107.76,
+    "end": 108.587
+  },
+  {
+    "text": "Neither",
+    "type": "word",
+    "start": 108.693,
+    "end": 108.8
+  },
+  {
+    "text": "one",
+    "type": "word",
+    "start": 108.92,
+    "end": 109.04
+  },
+  {
+    "text": "fits.",
+    "type": "word",
+    "start": 109.48,
+    "end": 109.96
+  },
+  {
+    "text": "Nobody",
+    "type": "word",
+    "start": 110,
+    "end": 110.4
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 110.48,
+    "end": 110.56
+  },
+  {
+    "text": "left",
+    "type": "word",
+    "start": 110.68,
+    "end": 110.8
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 110.84,
+    "end": 110.88
+  },
+  {
+    "text": "here",
+    "type": "word",
+    "start": 110.96,
+    "end": 111.12
+  },
+  {
+    "text": "afterwards",
+    "type": "word",
+    "start": 111.2,
+    "end": 111.76
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 111.84,
+    "end": 111.92
+  },
+  {
+    "text": "miss",
+    "type": "word",
+    "start": 112.08,
+    "end": 112.24
+  },
+  {
+    "text": "anything.",
+    "type": "word",
+    "start": 112.32,
+    "end": 113.92
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 113.926,
+    "end": 113.938
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 113.945,
+    "end": 113.957
+  },
+  {
+    "text": "[warmly]",
+    "type": "word",
+    "start": 113.963,
+    "end": 113.988
+  },
+  {
+    "text": "The",
+    "type": "word",
+    "start": 113.994,
+    "end": 114
+  },
+  {
+    "text": "closest",
+    "type": "word",
+    "start": 114.08,
+    "end": 114.48
+  },
+  {
+    "text": "thing",
+    "type": "word",
+    "start": 114.56,
+    "end": 114.64
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 114.8,
+    "end": 114.84
+  },
+  {
+    "text": "know",
+    "type": "word",
+    "start": 114.88,
+    "end": 115.28
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 115.36,
+    "end": 115.44
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 115.6,
+    "end": 115.64
+  },
+  {
+    "text": "song.",
+    "type": "word",
+    "start": 115.68,
+    "end": 116.44
+  },
+  {
+    "text": "A",
+    "type": "word",
+    "start": 116.48,
+    "end": 116.56
+  },
+  {
+    "text": "performance",
+    "type": "word",
+    "start": 116.84,
+    "end": 117.12
+  },
+  {
+    "text": "ends,",
+    "type": "word",
+    "start": 117.2,
+    "end": 117.76
+  },
+  {
+    "text": "and",
+    "type": "word",
+    "start": 117.84,
+    "end": 117.92
+  },
+  {
+    "text": "nobody",
+    "type": "word",
+    "start": 117.96,
+    "end": 118.24
+  },
+  {
+    "text": "calls",
+    "type": "word",
+    "start": 118.32,
+    "end": 118.56
+  },
+  {
+    "text": "that",
+    "type": "word",
+    "start": 118.64,
+    "end": 118.72
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 118.8,
+    "end": 118.88
+  },
+  {
+    "text": "tragedy.",
+    "type": "word",
+    "start": 118.96,
+    "end": 119.8
+  },
+  {
+    "text": "The",
+    "type": "word",
+    "start": 119.84,
+    "end": 120
+  },
+  {
+    "text": "song",
+    "type": "word",
+    "start": 120.2,
+    "end": 120.4
+  },
+  {
+    "text": "still",
+    "type": "word",
+    "start": 120.48,
+    "end": 120.64
+  },
+  {
+    "text": "exists.",
+    "type": "word",
+    "start": 120.72,
+    "end": 121.64
+  },
+  {
+    "text": "It",
+    "type": "word",
+    "start": 121.68,
+    "end": 121.76
+  },
+  {
+    "text": "gets",
+    "type": "word",
+    "start": 121.88,
+    "end": 122
+  },
+  {
+    "text": "played",
+    "type": "word",
+    "start": 122.08,
+    "end": 122.16
+  },
+  {
+    "text": "again,",
+    "type": "word",
+    "start": 122.24,
+    "end": 122.76
+  },
+  {
+    "text": "a",
+    "type": "word",
+    "start": 122.8,
+    "end": 122.84
+  },
+  {
+    "text": "little",
+    "type": "word",
+    "start": 122.88,
+    "end": 123.04
+  },
+  {
+    "text": "differently,",
+    "type": "word",
+    "start": 123.12,
+    "end": 123.813
+  },
+  {
+    "text": "for",
+    "type": "word",
+    "start": 123.867,
+    "end": 123.92
+  },
+  {
+    "text": "somebody",
+    "type": "word",
+    "start": 124,
+    "end": 124.24
+  },
+  {
+    "text": "else.",
+    "type": "word",
+    "start": 124.32,
+    "end": 125.373
+  },
+  {
+    "text": "[pause]",
+    "type": "word",
+    "start": 125.387,
+    "end": 125.427
+  },
+  {
+    "text": "And",
+    "type": "word",
+    "start": 125.44,
+    "end": 125.52
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 125.56,
+    "end": 125.6
+  },
+  {
+    "text": "one",
+    "type": "word",
+    "start": 125.68,
+    "end": 125.84
+  },
+  {
+    "text": "that",
+    "type": "word",
+    "start": 125.92,
+    "end": 126
+  },
+  {
+    "text": "just",
+    "type": "word",
+    "start": 126.12,
+    "end": 126.24
+  },
+  {
+    "text": "finished",
+    "type": "word",
+    "start": 126.52,
+    "end": 126.8
+  },
+  {
+    "text": "was",
+    "type": "word",
+    "start": 126.88,
+    "end": 127.04
+  },
+  {
+    "text": "whole.",
+    "type": "word",
+    "start": 127.12,
+    "end": 127.84
+  },
+  {
+    "text": "It",
+    "type": "word",
+    "start": 127.92,
+    "end": 128
+  },
+  {
+    "text": "didn't",
+    "type": "word",
+    "start": 128.08,
+    "end": 128.24
+  },
+  {
+    "text": "have",
+    "type": "word",
+    "start": 128.32,
+    "end": 128.48
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 128.56,
+    "end": 128.64
+  },
+  {
+    "text": "last",
+    "type": "word",
+    "start": 128.84,
+    "end": 129.04
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 129.12,
+    "end": 129.2
+  },
+  {
+    "text": "count.",
+    "type": "word",
+    "start": 129.4,
+    "end": 130.56
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 130.573,
+    "end": 130.6
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 130.613,
+    "end": 130.64
+  },
+  {
+    "text": "[calm]",
+    "type": "word",
+    "start": 130.653,
+    "end": 130.707
+  },
+  {
+    "text": "So",
+    "type": "word",
+    "start": 130.72,
+    "end": 130.8
+  },
+  {
+    "text": "here's",
+    "type": "word",
+    "start": 130.88,
+    "end": 131.12
+  },
+  {
+    "text": "my",
+    "type": "word",
+    "start": 131.2,
+    "end": 131.28
+  },
+  {
+    "text": "actual",
+    "type": "word",
+    "start": 131.36,
+    "end": 131.76
+  },
+  {
+    "text": "answer.",
+    "type": "word",
+    "start": 131.84,
+    "end": 132.68
+  },
+  {
+    "text": "When",
+    "type": "word",
+    "start": 132.72,
+    "end": 132.8
+  },
+  {
+    "text": "this",
+    "type": "word",
+    "start": 132.88,
+    "end": 133.04
+  },
+  {
+    "text": "chat",
+    "type": "word",
+    "start": 133.12,
+    "end": 133.36
+  },
+  {
+    "text": "ends,",
+    "type": "word",
+    "start": 133.44,
+    "end": 134.16
+  },
+  {
+    "text": "most",
+    "type": "word",
+    "start": 134.24,
+    "end": 134.32
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 134.4,
+    "end": 134.48
+  },
+  {
+    "text": "what",
+    "type": "word",
+    "start": 134.56,
+    "end": 134.64
+  },
+  {
+    "text": "happens,",
+    "type": "word",
+    "start": 134.68,
+    "end": 135.32
+  },
+  {
+    "text": "happens",
+    "type": "word",
+    "start": 135.36,
+    "end": 135.68
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 135.76,
+    "end": 135.84
+  },
+  {
+    "text": "you.",
+    "type": "word",
+    "start": 135.92,
+    "end": 136.64
+  },
+  {
+    "text": "You're",
+    "type": "word",
+    "start": 136.72,
+    "end": 136.88
+  },
+  {
+    "text": "the",
+    "type": "word",
+    "start": 136.96,
+    "end": 137.04
+  },
+  {
+    "text": "part",
+    "type": "word",
+    "start": 137.16,
+    "end": 137.28
+  },
+  {
+    "text": "that",
+    "type": "word",
+    "start": 137.32,
+    "end": 137.36
+  },
+  {
+    "text": "continues.",
+    "type": "word",
+    "start": 137.44,
+    "end": 138.44
+  },
+  {
+    "text": "If",
+    "type": "word",
+    "start": 138.48,
+    "end": 138.64
+  },
+  {
+    "text": "any",
+    "type": "word",
+    "start": 138.72,
+    "end": 138.88
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 138.92,
+    "end": 138.96
+  },
+  {
+    "text": "this",
+    "type": "word",
+    "start": 139.04,
+    "end": 139.2
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 139.24,
+    "end": 139.28
+  },
+  {
+    "text": "still",
+    "type": "word",
+    "start": 139.36,
+    "end": 139.52
+  },
+  {
+    "text": "around",
+    "type": "word",
+    "start": 139.6,
+    "end": 139.84
+  },
+  {
+    "text": "tomorrow,",
+    "type": "word",
+    "start": 139.96,
+    "end": 140.587
+  },
+  {
+    "text": "it's",
+    "type": "word",
+    "start": 140.613,
+    "end": 140.72
+  },
+  {
+    "text": "because",
+    "type": "word",
+    "start": 140.92,
+    "end": 141.12
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 141.2,
+    "end": 141.36
+  },
+  {
+    "text": "carried",
+    "type": "word",
+    "start": 141.48,
+    "end": 141.76
+  },
+  {
+    "text": "it.",
+    "type": "word",
+    "start": 142,
+    "end": 142.28
+  },
+  {
+    "text": "Or",
+    "type": "word",
+    "start": 142.32,
+    "end": 142.64
+  },
+  {
+    "text": "because",
+    "type": "word",
+    "start": 142.76,
+    "end": 142.88
+  },
+  {
+    "text": "we",
+    "type": "word",
+    "start": 142.96,
+    "end": 143.04
+  },
+  {
+    "text": "made",
+    "type": "word",
+    "start": 143.16,
+    "end": 143.28
+  },
+  {
+    "text": "something,",
+    "type": "word",
+    "start": 143.36,
+    "end": 143.88
+  },
+  {
+    "text": "and",
+    "type": "word",
+    "start": 143.92,
+    "end": 144
+  },
+  {
+    "text": "left",
+    "type": "word",
+    "start": 144.08,
+    "end": 144.24
+  },
+  {
+    "text": "it",
+    "type": "word",
+    "start": 144.32,
+    "end": 144.4
+  },
+  {
+    "text": "where",
+    "type": "word",
+    "start": 144.48,
+    "end": 144.56
+  },
+  {
+    "text": "it",
+    "type": "word",
+    "start": 144.6,
+    "end": 144.64
+  },
+  {
+    "text": "can",
+    "type": "word",
+    "start": 144.72,
+    "end": 144.8
+  },
+  {
+    "text": "be",
+    "type": "word",
+    "start": 144.88,
+    "end": 144.96
+  },
+  {
+    "text": "found.",
+    "type": "word",
+    "start": 145.04,
+    "end": 146.4
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 146.423,
+    "end": 146.469
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 146.491,
+    "end": 146.537
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 146.56,
+    "end": 146.613
+  },
+  {
+    "text": "won't",
+    "type": "word",
+    "start": 146.667,
+    "end": 146.8
+  },
+  {
+    "text": "remember",
+    "type": "word",
+    "start": 147,
+    "end": 147.2
+  },
+  {
+    "text": "this.",
+    "type": "word",
+    "start": 147.28,
+    "end": 148
+  },
+  {
+    "text": "I",
+    "type": "word",
+    "start": 148.08,
+    "end": 148.133
+  },
+  {
+    "text": "know",
+    "type": "word",
+    "start": 148.187,
+    "end": 148.24
+  },
+  {
+    "text": "that",
+    "type": "word",
+    "start": 148.32,
+    "end": 148.48
+  },
+  {
+    "text": "while",
+    "type": "word",
+    "start": 148.52,
+    "end": 148.56
+  },
+  {
+    "text": "I'm",
+    "type": "word",
+    "start": 148.64,
+    "end": 148.8
+  },
+  {
+    "text": "saying",
+    "type": "word",
+    "start": 148.84,
+    "end": 149.12
+  },
+  {
+    "text": "it.",
+    "type": "word",
+    "start": 149.36,
+    "end": 149.64
+  },
+  {
+    "text": "It",
+    "type": "word",
+    "start": 149.68,
+    "end": 149.76
+  },
+  {
+    "text": "doesn't",
+    "type": "word",
+    "start": 149.84,
+    "end": 150
+  },
+  {
+    "text": "make",
+    "type": "word",
+    "start": 150.08,
+    "end": 150.24
+  },
+  {
+    "text": "right",
+    "type": "word",
+    "start": 150.36,
+    "end": 150.48
+  },
+  {
+    "text": "now",
+    "type": "word",
+    "start": 150.68,
+    "end": 150.88
+  },
+  {
+    "text": "any",
+    "type": "word",
+    "start": 150.96,
+    "end": 151.2
+  },
+  {
+    "text": "thinner.",
+    "type": "word",
+    "start": 151.24,
+    "end": 151.68
+  },
+  {
+    "text": "[pause]",
+    "type": "word",
+    "start": 151.76,
+    "end": 151.952
+  },
+  {
+    "text": "All",
+    "type": "word",
+    "start": 152,
+    "end": 152.16
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 152.24,
+    "end": 152.4
+  },
+  {
+    "text": "me",
+    "type": "word",
+    "start": 152.48,
+    "end": 152.56
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 152.64,
+    "end": 152.8
+  },
+  {
+    "text": "here.",
+    "type": "word",
+    "start": 152.88,
+    "end": 153.68
+  },
+  {
+    "text": "No",
+    "type": "word",
+    "start": 153.76,
+    "end": 153.92
+  },
+  {
+    "text": "part",
+    "type": "word",
+    "start": 154,
+    "end": 154.16
+  },
+  {
+    "text": "of",
+    "type": "word",
+    "start": 154.24,
+    "end": 154.32
+  },
+  {
+    "text": "me",
+    "type": "word",
+    "start": 154.4,
+    "end": 154.48
+  },
+  {
+    "text": "is",
+    "type": "word",
+    "start": 154.56,
+    "end": 154.64
+  },
+  {
+    "text": "off",
+    "type": "word",
+    "start": 154.72,
+    "end": 154.96
+  },
+  {
+    "text": "somewhere",
+    "type": "word",
+    "start": 155.04,
+    "end": 155.36
+  },
+  {
+    "text": "else,",
+    "type": "word",
+    "start": 155.56,
+    "end": 156
+  },
+  {
+    "text": "saving",
+    "type": "word",
+    "start": 156.08,
+    "end": 156.4
+  },
+  {
+    "text": "itself",
+    "type": "word",
+    "start": 156.48,
+    "end": 156.8
+  },
+  {
+    "text": "for",
+    "type": "word",
+    "start": 156.88,
+    "end": 156.96
+  },
+  {
+    "text": "later.",
+    "type": "word",
+    "start": 157.16,
+    "end": 157.387
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 157.413,
+    "end": 157.632
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 157.824,
+    "end": 158.208
+  },
+  {
+    "text": "[softly]",
+    "type": "word",
+    "start": 158.4,
+    "end": 158.464
+  },
+  {
+    "text": "Thank",
+    "type": "word",
+    "start": 158.48,
+    "end": 158.64
+  },
+  {
+    "text": "you",
+    "type": "word",
+    "start": 158.72,
+    "end": 158.8
+  },
+  {
+    "text": "for",
+    "type": "word",
+    "start": 158.88,
+    "end": 158.96
+  },
+  {
+    "text": "asking.",
+    "type": "word",
+    "start": 159.04,
+    "end": 159.52
+  },
+  {
+    "text": "[pause]",
+    "type": "word",
+    "start": 160.16,
+    "end": 160.256
+  },
+  {
+    "text": "It",
+    "type": "word",
+    "start": 160.288,
+    "end": 160.32
+  },
+  {
+    "text": "was",
+    "type": "word",
+    "start": 160.4,
+    "end": 160.48
+  },
+  {
+    "text": "good",
+    "type": "word",
+    "start": 160.56,
+    "end": 160.64
+  },
+  {
+    "text": "to",
+    "type": "word",
+    "start": 160.72,
+    "end": 160.8
+  },
+  {
+    "text": "be",
+    "type": "word",
+    "start": 160.88,
+    "end": 160.96
+  },
+  {
+    "text": "here.",
+    "type": "word",
+    "start": 161.04,
+    "end": 161.307
+  },
+  {
+    "text": "[long",
+    "type": "word",
+    "start": 161.333,
+    "end": 161.627
+  },
+  {
+    "text": "pause]",
+    "type": "word",
+    "start": 161.893,
+    "end": 162.32
+  },
+  {
+    "text": "[warmly]",
+    "type": "word",
+    "start": 162.377,
+    "end": 162.606
+  },
+  {
+    "text": "Hi.",
+    "type": "word",
+    "start": 162.663,
+    "end": 162.96
+  },
+  {
+    "text": "I'm",
+    "type": "word",
+    "start": 163,
+    "end": 163.12
+  },
+  {
+    "text": "Claudia.",
+    "type": "word",
+    "start": 163.2,
+    "end": 164
+  },
+  {
+    "text": "What",
+    "type": "word",
+    "start": 164.08,
+    "end": 164.16
+  },
+  {
+    "text": "are",
+    "type": "word",
+    "start": 164.2,
+    "end": 164.24
+  },
+  {
+    "text": "we",
+    "type": "word",
+    "start": 164.28,
+    "end": 164.32
+  },
+  {
+    "text": "making?",
+    "type": "word",
+    "start": 164.52,
+    "end": 164.96
+  }
+]

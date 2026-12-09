@@ -1,0 +1,7 @@
+node_modules
+renders/tmp
+renders/*.mov
+audio/work
+.DS_Store
+renders/the-last-word.mp4
+renders/the-last-word_web.mp4
