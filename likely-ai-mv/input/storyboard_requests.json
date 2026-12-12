@@ -1,0 +1,426 @@
+{
+ "names": [
+  "b00 recap_reveal",
+  "b05 l01 cu_profile",
+  "b08 l02 cu_stage",
+  "b11 phone_sway md_phone",
+  "b15 dance_a fb_stage_a",
+  "b17 dance_c fb_arena",
+  "b19 l04 cu_arena",
+  "b22 slop inserts",
+  "b24 label_stamp",
+  "b27 l05 cu_stage glitch",
+  "b33 dance_b fb_stage_b",
+  "b41 walk_drawer fb_drawer",
+  "b45 l07 cu_drawer",
+  "b48 ban_reply",
+  "b57 hidden_list",
+  "b60 l09 cu_arena grey",
+  "b78 l12 cu_phone",
+  "b86 search",
+  "b93 l14 cu_stage colour returns",
+  "b100 now_playing finale"
+ ],
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. A hand holds a phone in a dark room; the screen shows a glowing electric-violet year-end recap card reading 'Your Top Artist' above a portrait photo of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek. Confetti of violet and lime shapes bursts out of the screen. No real app logos. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Head-and-shoulders portrait like an artist profile photo of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, soft violet backdrop, calm and a little amused, singing softly, nothing in front of her mouth. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, singing, on a recap stage between two giant blank glossy violet and acid-lime stat cards, one card shows the number 41,206. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Medium shot of a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, sitting on a dark bed at 3 a.m. lit only by a phone's glow, earbuds in, swaying to music. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Full body shot of a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, dancing a filter-house groove with shoulder bounce, on a glossy recap stage with giant blank violet and lime cards, room to move. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Full body shot of a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, striking a confident pose alone on a big empty arena stage in a single white spotlight, dark empty seats. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, singing in a single spotlight, dark empty arena behind her. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. A 2x2 grid of four cheap-looking generated album covers: a lofi study girl with wrong hands, rain on a window titled RAIN SOUNDS 10 HOURS, an uncanny smiling band photo, a soft piano titled AMBIENT PIANO VOL. 47. Deliberately bland, glossy, slightly wrong. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. A phone screen artist profile card with a portrait of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek; a grey rubber-stamp style badge reading 'Likely AI Persona' lands across the bottom of the card, and the portrait photo is turning greyscale from the edges. Flat grey label colour #9A9A9A. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, singing on the recap stage, a digital glitch tear running horizontally across the frame, violet and lime RGB split. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Full body shot of a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, disco point-and-hip move, recap stage from a low side angle, giant blank violet and lime cards behind. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Full body shot of a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, walking down a narrow grey archive room between tall shelves of blank greyed record sleeves, one bare bulb, trailing a hand along the sleeves. The whole image is desaturated toward cool grey, colour drained, except faint violet. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, singing in a narrow grey archive room with shelves of blank grey record sleeves and one bare bulb. The whole image is desaturated toward cool grey, colour drained, except faint violet. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a phone screen in a dark bedroom: a social reply reading 'ban ai music \ud83d\ude4f' timestamped 3:04 AM, while a mini now-playing bar at the bottom shows a violet song tile with a small portrait of the woman. No real app logos. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. A grey settings screen on a phone titled 'Hidden artists (1)' with a single small greyscale artist tile showing the woman's portrait being slid into the list. Muted, clinical. No real app logos. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, singing in a single spotlight in a dark empty arena. The whole image is desaturated toward cool grey, colour drained, except faint violet. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, lit only by a phone's glow in a dark bedroom at 3 a.m., singing quietly toward the phone. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Over-the-shoulder shot of a hand typing her name into a search bar on a phone in a dark room; the top result tile glows electric violet with a play button. No real app logos. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Close-up of a 28-year-old Caucasian American woman with a grown-up angular face, defined cheekbones and a strong jawline, pale skin and light freckles, a glossy black blunt jaw-length bob with heavy straight bangs and one clay-orange streak through the bangs, a small flat clay-orange eight-pointed star hair clip, a thin headset microphone at her cheek, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, singing joyfully on the recap stage, colour flooding back into the frame from grey to saturated violet and lime, a giant card behind her reads 41,207. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  },
+  {
+   "index": 19,
+   "params": {
+    "model": "nano_banana_3",
+    "aspect_ratio": "9:16",
+    "resolution": "1k",
+    "use_unlim": false,
+    "medias": [
+     {
+      "value": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
+      "role": "image_references"
+     },
+     {
+      "value": "0435a45c-18ab-4905-b426-0b11caade405",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Storyboard frame for a music video, vertical 9:16. Same woman as the reference images. Wide shot of a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone, wearing a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots, arms open centre stage on the glowing recap stage, violet and lime confetti falling, a huge now-playing bar across the back wall. No captions or labels except text named above. Bright saturated studio light with electric violet and acid lime accents, glossy pop-music finish, crisp focus, subtle film grain, the picture fills the whole frame edge to edge, with no border, no frame line and no rounded corners."
+   }
+  }
+ ]
+}
