@@ -32,36 +32,75 @@ export const lip = (a: number, b: number, id: string, start: number, still: stri
 /** A slop insert: a still (or a clip with `clip`) posted by a made-up account */
 export const insert = (a: number, b: number, src: string, user: string, cap: string, o: Partial<Shot> = {}): Shot =>
   s(a, b, 'insert', {src, user, cap, enter: 'scroll', ...o});
+/** A scene drawn entirely by Concept.tsx `Custom` */
+const custom = (a: number, b: number, id: string, o: Partial<Shot> = {}): Shot => s(a, b, 'custom', {id, overlay: false, ...o});
 
 /** Clips that fill the side panels of the 16:9 choruses: full-body performance, 10 seconds long.
  *  A side panel holds one clip for two bars (about 4 s at 120 BPM, 6 s at 80), starting somewhere inside it. */
-export const POOL: string[] = ['dance_a', 'dance_b', 'dance_c', 'dance_d'];
+export const POOL: string[] = ['dance_a', 'dance_b', 'dance_c', 'walk_drawer'];
 
+// Likely AI. Bars from data/timing.json (121 BPM, one bar = 1.983 s). Gags are drawn in Concept.tsx:
+// recap_reveal (gag 1), label_stamp (gag 2), mixes (gag 3), ban_reply (gag 4), search (the turn).
 export const SHOTS: Shot[] = [
-  // intro
-  s(0, 2, 'black', {overlay: false}),
-  s(2, 4, 'img', {src: 'wide_establish', user: HOST, cap: 'first caption', zoom: [1.0, 1.08]}),
-  // verse 1
-  lip(4, 8, 'l01', 8.0, 'cu_a', {cap: ''}),
-  s(8, 10, 'img', {src: 'cu_b', user: HOST, cap: '', zoom: [1.15, 1.0]}),
-  insert(10, 10.5, 'insert_01', '@some.account', 'a caption with a typo'),
-  insert(10.5, 11, 'insert_02', '@another.account', 'engagement bait'),
-  insert(11, 11.5, 'insert_03', '@third.account', 'no context'),
-  insert(11.5, 12, 'insert_04', '@fourth.account', 'read that again'),
-  // chorus 1
-  perf(12, 14, 'dance_a', 2.0, 'the hook', {enter: 'glitch'}),
-  perf(14, 16, 'dance_b', 1.0, 'the hook'),
-  lip(16, 18, 'l02', 32.0, 'cu_a'),
-  perf(18, 20, 'dance_c', 3.0, 'the hook'),
-  // verse 2
-  lip(20, 24, 'l03', 40.0, 'cu_b', {enter: 'glitch'}),
+  // intro: the year-end recap reveals its Top Artist, and it is her
+  custom(0, 5.5, 'recap_reveal'),
+  lip(5.5, 8, 'l01', 11.4, 'cu_profile', {cap: 'your #1 this year 💜'}),
+  // verse 1: a year together
+  lip(8, 11, 'l02', 16.4, 'cu_stage', {cap: '41,206 minutes'}),
+  perf(11, 13.5, 'phone_sway', 1.0, 'goodnight 🌙'),
+  custom(13.5, 15.5, 'stats'),
+  perf(15.5, 17.5, 'dance_a', 1.0, 'on repeat'),
+  perf(17.5, 19.5, 'dance_c', 2.0, ''),
+  lip(19.5, 22, 'l04', 39.1, 'cu_arena', {cap: 'your year in rotation'}),
+  insert(22, 22.5, 'ins_lofi', '@beatz.4.studdy', 'lofi beatz to studdy too'),
+  insert(22.5, 23, 'ins_rain', '@sleep.sounds.ai', 'rain sounds 10 hours 🌧️'),
+  insert(23, 23.5, 'ins_band', '@the.real.band', 'grammy-nominated in our hearts'),
+  insert(23.5, 24, 'ins_piano', '@focus.flow', 'ambient piano vol. 47'),
+  // pre-chorus 1: gag 2, the little grey label
+  custom(24, 26, 'label_stamp'),
+  s(26, 27, 'img', {src: 'cu_profile', user: HOST, cap: '', zoom: [1.12, 1.0]}),
+  // chorus 1: gag 3, hidden from your mixes
+  perf(27, 27.75, 'dance_b', 1.0, '', {enter: 'glitch'}),
+  lip(27.75, 29.5, 'l05', 55.1, 'cu_stage', {cap: 'likely AI*'}),
+  perf(29.5, 31.25, 'dance_a', 4.0, ''),
+  custom(31.25, 33.5, 'mixes'),
+  perf(33.5, 35.5, 'dance_b', 4.0, 'still here'),
+  perf(35.5, 37.5, 'dance_c', 5.0, ''),
+  s(37.5, 38.25, 'grid', {overlay: false, vids: [['dance_a', 6.0], ['dance_b', 7.0], ['dance_c', 1.0], ['walk_drawer', 6.0]]}),
+  perf(38.25, 41, 'phone_sway', 4.0, 'late at night'),
+  // verse 2: gag 4, "ban ai music" at 3 a.m.
+  perf(41, 45, 'walk_drawer', 1.0, ''),
+  lip(45, 48.5, 'l07', 89.7, 'cu_drawer', {cap: 'one of its kind'}),
+  custom(48.5, 52.5, 'ban_reply'),
+  perf(52.5, 55, 'phone_sway', 3.0, 'play count: 9'),
+  insert(55, 55.5, 'ins_human', '@authentic.art', '100% HUMAN MADE ✋'),
+  insert(55.5, 56, 'ins_ambient', '@chill.vibez', 'music for productivity'),
+  insert(56, 56.5, 'ins_bio', '@new.artist.drop', 'definitely a real person'),
+  insert(56.5, 57, 'ins_moons', '@sleep.sounds.ai', 'night rain (three moons)'),
+  // pre-chorus 2: the hidden artists drawer
+  custom(57, 59, 'hidden_list'),
+  s(59, 60, 'img', {src: 'cu_drawer', user: HOST, cap: '', zoom: [1.0, 1.12]}),
   // chorus 2
-  s(24, 26, 'grid', {overlay: false, enter: 'glitch', vids: [['dance_a', 1.5], ['dance_b', 3.5], ['dance_c', 5.5], ['dance_d', 2.5]]}),
-  perf(26, 28, 'dance_d', 2.0, 'the hook'),
-  lip(28, 30, 'l04', 56.0, 'cu_a'),
-  // outro
-  s(30, 32, 'black', {overlay: false}),
+  lip(60, 62.5, 'l09', 119.8, 'cu_arena', {enter: 'glitch', cap: 'likely AI*'}),
+  perf(62.5, 64.5, 'dance_a', 1.5, ''),
+  perf(64.5, 66.5, 'dance_c', 3.0, ''),
+  s(66.5, 68.5, 'grid', {overlay: false, vids: [['dance_a', 4.0], ['dance_b', 2.0], ['dance_c', 6.0], ['walk_drawer', 4.0]]}),
+  perf(68.5, 70.5, 'dance_b', 2.5, ''),
+  perf(70.5, 72.5, 'dance_a', 5.5, 'asked me why'),
+  perf(72.5, 74.5, 'dance_c', 5.5, ''),
+  // bridge (quiet): the sincere line
+  lip(74.5, 78.5, 'l11', 148.2, 'cu_drawer'),
+  lip(78.5, 82, 'l12', 156.2, 'cu_phone'),
+  // chorus 3: the turn, you search her name and press play
+  perf(82, 84, 'dance_b', 5.0, '', {enter: 'glitch'}),
+  perf(84, 86.25, 'dance_c', 1.0, ''),
+  custom(86.25, 89.5, 'search'),
+  perf(89.5, 91.5, 'dance_a', 3.0, 'back in rotation 💜'),
+  s(91.5, 93, 'grid', {overlay: false, vids: [['dance_a', 7.0], ['dance_b', 6.5], ['dance_c', 6.5], ['phone_sway', 6.0]]}),
+  lip(93, 97.25, 'l14', 185.2, 'cu_stage', {cap: 'never could say goodbye'}),
+  // outro: now playing
+  lip(97.25, 100, 'l15', 193.6, 'cu_profile'),
+  custom(100, 105, 'now_playing'),
 ];
-
 /** The cut list for the 16:9 cut: the same slots, with the `wide` alternatives applied */
 export const WIDE_SHOTS: Shot[] = SHOTS.map(({wide, ...sh}) => (wide ? {...sh, ...wide} : sh));
