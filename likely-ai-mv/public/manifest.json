@@ -1,8 +1,28 @@
 {
  "song": true,
- "img": [],
+ "img": [
+  "cu_arena",
+  "cu_drawer",
+  "cu_phone",
+  "cu_profile",
+  "cu_stage",
+  "fb_arena",
+  "fb_drawer",
+  "fb_stage_a",
+  "fb_stage_b",
+  "md_phone"
+ ],
  "clips": [],
- "inserts": [],
+ "inserts": [
+  "ins_ambient",
+  "ins_band",
+  "ins_bio",
+  "ins_human",
+  "ins_lofi",
+  "ins_moons",
+  "ins_piano",
+  "ins_rain"
+ ],
  "key": [],
  "wall": {},
  "dur": {}
