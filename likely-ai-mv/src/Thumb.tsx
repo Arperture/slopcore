@@ -9,14 +9,14 @@ import {T} from './theme';
 import {Still} from './lib';
 
 export const THUMB = {
-  img: 'cu_a',                       // public/img/<img>.jpg: a close-up with a readable expression
-  line1: 'Line one',                 // small line, white
-  line2: 'Hook',                     // big line, accent colour: one or two short words
+  img: 'cu_profile',                       // public/img/<img>.jpg: a close-up with a readable expression
+  line1: 'Your #1 artist got',                 // small line, white
+  line2: 'LABELED',                     // big line, accent colour: one or two short words
   tab: TITLE,                        // small label at the top
-  pills: ['pill one', 'pill two', 'pill three'],
+  pills: ['41,206 minutes', 'Likely AI Persona', 'still on repeat'],
   // positions are tuned per video so nothing covers her eyes or mouth: check both stills before sending
-  wide: {img: {right: -40, top: -330, width: 1010}, pills: [[990, 110], [1570, 800], [930, 880]] as [number, number][]},
-  tall: {img: {left: -80, top: -340, width: 1240}, textTop: 1105, pills: [[50, 285], [640, 335], [24, 1000]] as [number, number][]},
+  wide: {img: {right: -250, top: -330, width: 1010}, pills: [[1230, 40], [1300, 930], [100, 930]] as [number, number][]},
+  tall: {img: {left: -80, top: -340, width: 1240}, textTop: 1080, pills: [[40, 870], [100, 1620], [560, 1730]] as [number, number][]},
 };
 
 const INK = T.bg;
@@ -45,7 +45,7 @@ export const ThumbWide: React.FC = () => (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 260, background: 'linear-gradient(0deg, rgba(8,7,12,.6), rgba(8,7,12,0))'}} />
     <Tab size={44} style={{left: 96, top: 84}} />
     <div style={{position: 'absolute', left: 88, top: 250, fontFamily: T.display, textTransform: 'uppercase', lineHeight: 0.98}}>
-      <div style={{fontSize: 190, color: T.white, textShadow: hard}}>{THUMB.line1}</div>
+      <div style={{fontSize: 140, color: T.white, textShadow: hard}}>{THUMB.line1}</div>
       <div style={{fontSize: 430, color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: -6, marginLeft: -8}}>{THUMB.line2}</div>
     </div>
     {THUMB.pills.map((p, i) => <Pill key={i} i={i} x={THUMB.wide.pills[i][0]} y={THUMB.wide.pills[i][1]} s={i === 0 ? 1.05 : 0.92}>{p}</Pill>)}
@@ -61,8 +61,8 @@ export const ThumbTall: React.FC = () => (
     {THUMB.pills.map((p, i) => <Pill key={i} i={i} x={THUMB.tall.pills[i][0]} y={THUMB.tall.pills[i][1]} s={i === 0 ? 1.1 : 0.93}>{p}</Pill>)}
     {/* kept inside the middle of the frame so the apps' own buttons and captions do not cover it */}
     <div style={{position: 'absolute', left: 0, right: 0, top: THUMB.tall.textTop, textAlign: 'center', fontFamily: T.display, textTransform: 'uppercase', lineHeight: 0.98}}>
-      <div style={{fontSize: 160, color: T.white, textShadow: hard}}>{THUMB.line1}</div>
-      <div style={{fontSize: 380, color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: -4}}>{THUMB.line2}</div>
+      <div style={{fontSize: 118, color: T.white, textShadow: hard}}>{THUMB.line1}</div>
+      <div style={{fontSize: 290, color: T.accent, textShadow: `0 10px 0 ${INK}, 0 0 70px ${T.accent}80`, marginTop: -4}}>{THUMB.line2}</div>
     </div>
   </AbsoluteFill>
 );
