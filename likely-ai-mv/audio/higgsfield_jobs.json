@@ -49,5 +49,36 @@
   "ins_ambient": "40483d95-fecc-47f4-bba8-187b42923492",
   "ins_bio": "7ec20bd0-47ec-439e-9519-ff22c592bfbc",
   "ins_moons": "654f62e1-d739-4840-944f-f443708278a1"
+ },
+ "video_inputs": {
+  "audio_media": {
+   "l01": "78afbe7a-2493-433f-8dcf-dcc76797dd67",
+   "l02": "b6f7ea22-c894-4eab-b034-168fb4b8e071",
+   "l04": "12c9537e-8f81-4580-9275-15be609ebf9d",
+   "l05": "5ffab711-45dc-4f3b-9448-c252118e7620",
+   "l07": "8f128a91-7326-4408-8250-e285acc2a3b6",
+   "l09": "649551b2-713b-47fb-a440-90a0863a4330",
+   "l11": "64eb0bdc-bf97-47c7-b6b1-beb7f16eedab",
+   "l12": "7f3ccf1d-9f18-4e60-9834-3adce2c8c705",
+   "l14": "8b5e6d52-5623-459d-8ed6-c7a649ba145c",
+   "l15": "c8aac38b-60ed-44d0-a5f1-9bd7730aecf8"
+  }
+ },
+ "video_take1": {
+  "dance_a": "4f0844e8-b5cc-4fd8-9001-8ebadbb6ad84",
+  "dance_b": "f040d979-d71e-46ca-a110-1e24c00f2bd3",
+  "dance_c": "a1d2b8af-0123-477e-b60b-a0d699815679",
+  "walk_drawer": "698408c5-26ce-4567-9fc5-e190f30dff2c",
+  "phone_sway": "7e84d313-86eb-483e-bb40-91e1d8e2ba51",
+  "l01": "84f2e33b-f06c-453f-ab35-57b88bbddd9c",
+  "l02": "3d398dad-a1f0-4c24-a86d-c902c08e05d7",
+  "l04": "dfd9d026-c11b-41ce-9ce7-481b19741897",
+  "l05": "d49f43b6-f7ac-41bc-a170-916a2cb909dd",
+  "l07": "9f7e4d5e-95c6-4561-8208-915a0772af5b",
+  "l09": "8eab2bd3-96d8-49cb-8764-5b6feef31499",
+  "l11": "7e6b16d6-1a7b-4724-a58e-fd28e6420b04",
+  "l12": "e6d7517c-e33f-4312-858c-ddf821ce3773",
+  "l14": "e85d1df3-97a5-4e7c-ac2b-90d8fc699ee6",
+  "l15": "2a3f6739-21a8-466e-b1b2-f8bcc39696ec"
  }
 }
