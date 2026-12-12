@@ -5,7 +5,7 @@ import {AbsoluteFill, OffthreadVideo, Sequence, Img, staticFile, interpolate, ra
 import {LINES, FPS, bar, isChorus, Line} from './data';
 import {SHOTS, Shot} from './shots';
 import {T} from './theme';
-import {EMPH, SKIP, QUIET, LYRIC} from './lyrics';
+import {EMPH, SKIP, QUIET, LYRIC, JOIN} from './lyrics';
 import {HAVE, Still, Vid, Placeholder, GlitchBars, tw, clamp01, cover} from './lib';
 import {Custom, ShotOverlay} from './Concept';
 
@@ -89,7 +89,14 @@ export const ShotLayer: React.FC<{t: number; f: number; compact?: boolean; shots
 /* ------------------------------- lyrics ------------------------------- */
 /** One line, word by word on Suno's word timings. `wide` lays it out for the 1920x1080 frame. */
 export const Lyric: React.FC<{t: number; l: Line; idx: number; wide?: boolean; until?: number}> = ({t, l, idx, wide, until = Infinity}) => {
-  const toks = l.text.split(' ');
+  // tokens with the index of their first word (for its time and emphasis); JOIN pairs are drawn as one word
+  const raw = l.text.split(' ');
+  const toks: [string, number, number?][] = [];
+  raw.forEach((w, i) => {
+    const prev = toks[toks.length - 1];
+    if (prev && prev[2] === undefined && JOIN.some(([a, b]) => prev[0] === a && w.replace(/[^A-Za-z']/g, '') === b)) { prev[0] += w; prev[2] = i; return; }
+    toks.push([w, i]);
+  });
   const chorus = isChorus(l.sec);
   const quiet = QUIET.has(l.sec);
   const sizes = wide ? LYRIC.wideSize : LYRIC.size;
@@ -104,10 +111,10 @@ export const Lyric: React.FC<{t: number; l: Line; idx: number; wide?: boolean; u
     : {left: LYRIC.left, right: LYRIC.right, ...(place ?? {bottom: quiet ? LYRIC.quietBottom : LYRIC.bottom})};
   return (
     <div style={{position: 'absolute', ...pos, display: 'flex', flexWrap: 'wrap', justifyContent: wide || quiet ? 'center' : 'flex-start', alignItems: 'baseline', columnGap: size * 0.2, rowGap: 0, opacity: fade}}>
-      {toks.map((w, i) => {
+      {toks.map(([w, i, j]) => {
         const ts = (l.words[i] ?? l.s) - 0.05;
         const k = tw(t, ts, 0.22);
-        const hot = em.includes(i);
+        const hot = em.includes(i) || (j !== undefined && em.includes(j));
         return (
           <span key={i} style={{fontFamily: quiet ? T.text : T.display, fontWeight: quiet ? 700 : 400, fontSize: hot && !quiet ? size * 1.14 : size, lineHeight: 1.05, whiteSpace: 'nowrap', textTransform: quiet ? 'none' : 'uppercase',
             color: hot ? (chorus ? T.accent : T.accent2) : T.white, opacity: t >= ts ? k : 0, transform: `translateY(${(1 - k) * 30}px) scale(${0.86 + 0.14 * k}) rotate(${hot && !quiet ? (random(`r${idx}${i}`) - 0.5) * 5 : 0}deg)`,
