@@ -1,10 +1,11 @@
 {
  "char_sheet_violet": {
-  "job": "bcd45ed9-3b85-4f51-8b2f-d72dd188a321",
+  "job": "0435a45c-18ab-4905-b426-0b11caade405",
   "model": "nano_banana_3",
   "refs": {
    "face-sheet": "1eb52f1d-097c-4b44-89f7-27bc0cdf1d45",
    "reference-sheet": "9ff192e9-feb2-4fca-ba1a-edde4ad90fc4"
-  }
+  },
+  "job_v1": "bcd45ed9-3b85-4f51-8b2f-d72dd188a321"
  }
 }
