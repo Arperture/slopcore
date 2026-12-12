@@ -3,3 +3,4 @@ input/*.wav
 raw/
 renders/*.mp4
 renders/tmp/
+__pycache__/
