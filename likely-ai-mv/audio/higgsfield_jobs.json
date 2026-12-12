@@ -29,5 +29,25 @@
   "b86 search": "7b7a5e9e-8b6a-46fc-bd05-f0a4cd145c3f",
   "b93 l14 cu_stage colour returns": "09263963-a37b-40dd-9204-d12acacdf9d2",
   "b100 now_playing finale": "ebf4067c-2ebe-4103-9177-545ab4450aa2"
+ },
+ "stills": {
+  "cu_profile": "71673d39-9679-448e-b507-a774e47f35d2",
+  "cu_stage": "6b7815bd-021f-4622-8d80-8a80325b92c9",
+  "cu_arena": "c7dbaa4e-b4ca-4b8d-8b1c-8314bcddb951",
+  "cu_drawer": "cb9f19cb-2c1a-4c70-bf4c-efa3e4fe43bd",
+  "cu_phone": "d76b5650-a357-4c3c-bc0b-aa3e3552f89f",
+  "fb_stage_a": "b487944e-4ddb-44c6-9afb-48890d0db7c0",
+  "fb_stage_b": "8cc4ca25-8181-40ca-9194-9753c88cb5fe",
+  "fb_arena": "81cea1de-7403-4d66-a206-5543fa279ec2",
+  "fb_drawer": "206e3d11-77da-45c1-a0e6-6c5dca8e8523",
+  "md_phone": "8f60fe83-2d2f-4af5-9dab-fbdc053a2335",
+  "ins_lofi": "3a49f169-e21a-489f-b48f-d69bac00f291",
+  "ins_rain": "e809d17c-1238-4b76-9305-a46ef31cea27",
+  "ins_band": "08d99009-f04b-4567-9046-ff1d698d8bdf",
+  "ins_piano": "78a7bcf2-258e-4f5f-b100-4d158519016b",
+  "ins_human": "b697d380-d721-41b7-bf39-eb9c19297707",
+  "ins_ambient": "40483d95-fecc-47f4-bba8-187b42923492",
+  "ins_bio": "7ec20bd0-47ec-439e-9519-ff22c592bfbc",
+  "ins_moons": "654f62e1-d739-4840-944f-f443708278a1"
  }
 }

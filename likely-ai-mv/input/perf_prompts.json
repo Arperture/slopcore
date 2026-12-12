@@ -1,0 +1,27 @@
+{
+ "dance_a": {
+  "img": "fb_stage_a",
+  "d": 10,
+  "prompt": "The woman (a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone) dances on the spot on a glossy recap stage to a 121 BPM French filter-house disco track: loose shoulder bounces on every beat, rolling hand waves, a small side-to-side step, a head nod, finishing each phrase with a relaxed pose. She is enjoying it, a smile in her eyes. She wears a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots. She does not sing or mouth words; her lips stay closed. Static locked-off camera on a tripod, her whole body from head to boots stays in frame the entire time, no zoom, no cuts. Her arms, hands and legs are whole and attached the whole time. Natural realistic human motion, steady background. No text."
+ },
+ "dance_b": {
+  "img": "fb_stage_b",
+  "d": 10,
+  "prompt": "The woman (a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone) dances a 1970s disco routine to a 121 BPM funk track on the recap stage: a point to the sky and down on the hip, a hip sway, a quick full spin on the spot, a hand-on-hip pose, then repeats with the other arm. She is having fun. She wears a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots. She does not sing or mouth words; her lips stay closed. Static locked-off camera on a tripod, her whole body from head to boots stays in frame the entire time, no zoom, no cuts. Her arms, hands and legs are whole and attached the whole time. Natural realistic human motion, steady background. No text."
+ },
+ "dance_c": {
+  "img": "fb_arena",
+  "d": 10,
+  "prompt": "The woman (a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone) owns the empty arena stage in the spotlight to a 121 BPM groove: a slow confident strut two steps forward, a shoulder roll, a turn of the head to us, a held pose with one hand at her headset, a slow step back. Calm and a little amused. She wears a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots. She does not sing or mouth words; her lips stay closed. Static locked-off camera on a tripod, her whole body from head to boots stays in frame the entire time, no zoom, no cuts. Her arms, hands and legs are whole and attached the whole time. Natural realistic human motion, steady background. No text."
+ },
+ "walk_drawer": {
+  "img": "fb_drawer",
+  "d": 10,
+  "prompt": "The woman (a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone) walks slowly toward the camera down the narrow grey archive aisle, trailing one hand along the record sleeves, glancing at the shelves and then back at us, unhurried, as if looking for her own record. She wears a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots. She does not sing or mouth words; her lips stay closed. Static locked-off camera on a tripod, her whole body from head to boots stays in frame the entire time, no zoom, no cuts. Her arms, hands and legs are whole and attached the whole time. Natural realistic human motion, steady background. No text."
+ },
+ "phone_sway": {
+  "img": "md_phone",
+  "d": 10,
+  "prompt": "The woman (a Caucasian American woman in her late twenties with pale skin and a glossy black blunt bob with heavy straight bangs and one clay-orange streak, a thin headset microphone) sits on the edge of the dark bed at 3 a.m., earbuds in, swaying gently to the music, glancing down at the phone glowing in her hand and back up, a small private smile. She wears a glossy electric-violet satin bomber jacket with a high collar, a black fitted turtleneck, slim black trousers and black ankle boots. She does not sing or mouth words; her lips stay closed. Static locked-off camera on a tripod, her whole body from head to boots stays in frame the entire time, no zoom, no cuts. Her arms, hands and legs are whole and attached the whole time. Natural realistic human motion, steady background. No text."
+ }
+}
