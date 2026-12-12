@@ -46,8 +46,8 @@ export const SHOTS: Shot[] = [
   custom(0, 5.5, 'recap_reveal'),
   lip(5.5, 8, 'l01', 11.4, 'cu_profile', {cap: 'your #1 this year 💜'}),
   // verse 1: a year together
-  lip(8, 11, 'l02', 16.4, 'cu_stage', {cap: '41,206 minutes'}),
-  perf(11, 13.5, 'phone_sway', 1.0, 'goodnight 🌙'),
+  lip(8, 10.75, 'l02', 15.45, 'cu_stage', {cap: '41,206 minutes'}),
+  perf(10.75, 13.5, 'phone_sway', 1.0, 'goodnight 🌙'),
   custom(13.5, 15.5, 'stats'),
   perf(15.5, 17.5, 'dance_a', 1.0, 'on repeat'),
   perf(17.5, 19.5, 'dance_c', 2.0, ''),
