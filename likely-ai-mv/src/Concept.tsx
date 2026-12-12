@@ -42,10 +42,10 @@ const LabelPill: React.FC<{k?: number; size?: number; glitch?: number}> = ({k = 
 );
 
 /** App chrome along the top of every recap screen */
-const AppBar: React.FC<{title: string}> = ({title}) => (
+const AppBar: React.FC<{title: string; onViolet?: boolean}> = ({title, onViolet}) => (
   <div style={{position: 'absolute', left: 60, right: 60, top: 110, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: T.text, fontWeight: 700, color: T.white}}>
     <div style={{display: 'flex', alignItems: 'center', gap: 16, fontSize: 40}}>
-      <div style={{width: 44, height: 44, borderRadius: 22, border: `7px solid ${T.accent}`, boxSizing: 'border-box', position: 'relative'}}><div style={{position: 'absolute', inset: 8, borderRadius: 10, background: T.accent2}} /></div>
+      <div style={{width: 44, height: 44, borderRadius: 22, border: `7px solid ${onViolet ? T.white : T.accent}`, boxSizing: 'border-box', position: 'relative'}}><div style={{position: 'absolute', inset: 8, borderRadius: 10, background: T.accent2}} /></div>
       rotation
     </div>
     <div style={{fontSize: 32, color: T.dim, fontWeight: 500}}>{title}</div>
@@ -62,11 +62,11 @@ const Photo: React.FC<{src: string; style: React.CSSProperties; grey?: number}> 
 const RecapReveal: React.FC<{t: number}> = ({t}) => {
   const c2 = bar(1.5), c3 = L(0).s - 0.35;
   const k1 = 1 - tw(t, c2 - 0.2, 0.3), k2 = Math.min(tw(t, c2, 0.4), 1 - tw(t, c3 - 0.2, 0.3)), k3 = tw(t, c3, 0.4);
-  const mins = Math.round(interpolate(t, [c2 + 0.2, c3 - 0.6], [0, MINUTES], {...ease, easing: Easing.out(Easing.cubic)}));
+  const mins = Math.round(interpolate(t, [c2 + 0.2, c3 - 0.6], [0, 52_380], {...ease, easing: Easing.out(Easing.cubic)}));
   const roll = Math.max(0, t - W(0, 6));
   return (
     <AbsoluteFill style={{background: UI.violetGrad}}>
-      <AppBar title="Your Year in Rotation" />
+      <AppBar title="Your Year in Rotation" onViolet />
       {/* card 1: the opening line of the recap */}
       <div style={{position: 'absolute', left: 80, right: 80, top: 640, opacity: k1, transform: `translateY(${(1 - tw(t, 0, 0.5)) * 60}px)`}}>
         <div style={{fontFamily: T.display, fontSize: 210, lineHeight: 0.95, color: T.white, textTransform: 'uppercase'}}>2026<br />on<br />repeat.</div>
@@ -97,7 +97,7 @@ const RecapReveal: React.FC<{t: number}> = ({t}) => {
 
 /** Verse 1: the stat cards of a year together */
 const Stats: React.FC<{t: number; ta: number}> = ({t, ta}) => {
-  const rows: [string, string, string][] = [['Most played at', '2:14 AM', T.accent2], ['Your #1 song', '312 plays', T.white], ['You were in her top', '0.01%', T.accent2]];
+  const rows: [string, string, string][] = [['Most played at', '2:14 AM', T.accent2], ['Your #1 song: Likely AI', '312 plays', T.white], ['You were in her top', '0.01%', T.accent2]];
   return (
     <AbsoluteFill style={{background: T.bg}}>
       <AppBar title="Your Year in Rotation" />
@@ -139,8 +139,7 @@ const Profile: React.FC<{t: number; stamp: number; grey: number}> = ({t, stamp, 
 const Mixes: React.FC<{t: number}> = ({t}) => {
   const out = tw(t, W(10, 2) - 0.05, 0.45, 0, 1, Easing.in(Easing.cubic));   // "off"
   const close = tw(t, W(10, 4), 0.4);                                         // "mixes": the row closes up
-  const drawer = Math.min(tw(t, W(10, 4) + 0.2, 0.35), 1 - tw(t, L(11).s + 0.3, 0.3));
-  const shut = tw(t, W(11, 0) - 0.05, 0.3);
+  const drawer = Math.min(tw(t, W(10, 4) + 0.2, 0.35), 1 - tw(t, W(11, 0) - 0.05, 0.35, 0, 1, Easing.in(Easing.cubic)));
   const tiles: [string, string, string | null][] = [['Daily Mix 1', 'Claudia, and more', 'cu_stage'], ['Night Drive', 'for 2 a.m.', null], ['Focus Flow', 'ambient piano vol. 47', null], ['On Repeat', 'songs you love', null]];
   const g = grade(t);
   return (
@@ -164,7 +163,7 @@ const Mixes: React.FC<{t: number}> = ({t}) => {
       <div style={{position: 'absolute', left: 50, right: 50, top: -320 + drawer * 500, height: 280, borderRadius: 40, background: '#26242C', border: `3px solid ${UI.grey}`, opacity: clamp01(drawer * 2),
         padding: '30px 40px', boxSizing: 'border-box', overflow: 'hidden'}}>
         <div style={{fontFamily: T.text, fontWeight: 700, fontSize: 44, color: '#D0D0D0'}}>Hidden artists (1)</div>
-        <div style={{display: 'flex', alignItems: 'center', gap: 26, marginTop: 22, opacity: 1 - shut, transform: `scale(${1 - shut * 0.3})`, transformOrigin: 'left center'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 26, marginTop: 22}}>
           <Photo src="cu_profile" grey={1} style={{width: 120, height: 120, borderRadius: 60}} />
           <div><div style={{fontFamily: T.text, fontWeight: 700, fontSize: 42, color: '#BDBDBD'}}>Claudia</div><LabelPill size={26} /></div>
         </div>
@@ -343,8 +342,8 @@ export const WideOverlay: React.FC<{t: number; f: number; mode: string}> = ({t, 
 };
 
 /** The replies: suspicion in chorus 2; in chorus 3 they turn after "Pressed play" */
-const HATE = ['is this AI??', 'ban ai music', 'unfollowed', 'she isn’t even real', 'report it', 'fake artist 🙄', 'label it!!'];
-const LOVE = ['ok still a banger', 'played it again', 'same song tho', 'back on repeat 💜', 'didn’t skip'];
+const HATE = ['is this AI??', 'ban ai music', 'unfollowed', 'she isn’t even real', 'report it', 'fake artist 🙄', 'label it!!', 'who made this', 'unsubscribed', 'not a real voice'];
+const LOVE = ['ok still a banger', 'played it again', 'same song tho', 'back on repeat 💜', 'didn’t skip', 'label or not 🎧', 'my #1 again', 'added to liked', 'this goes hard', 'cancel the ban', 'one more time'];
 export const Storms: React.FC<{t: number; w?: number; y0?: number; lanes?: number}> = ({t, w, y0, lanes}) => {
   const [c2a, c2b] = section('ch2');
   const [c3a, c3b] = section('ch3');
@@ -352,7 +351,7 @@ export const Storms: React.FC<{t: number; w?: number; y0?: number; lanes?: numbe
     <>
       <Storm t={t} a={c2a + 6} b={c2b - 1} n={26} seed="h" w={w} y0={y0} lanes={lanes} texts={HATE} />
       <Storm t={t} a={c3a + 1} b={bar(86.25) - 2.6} n={12} seed="l" w={w} y0={y0} lanes={lanes} texts={HATE} />
-      <Storm t={t} a={bar(89.5) - 0.4} b={c3b - 1} n={26} seed="v" w={w} y0={y0} lanes={lanes} texts={LOVE} />
+      <Storm t={t} a={bar(89.5) - 0.4} b={c3b - 1} n={16} seed="v" w={w} y0={y0} lanes={lanes} texts={LOVE} />
     </>
   );
 };
