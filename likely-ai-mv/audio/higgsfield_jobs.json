@@ -7,5 +7,27 @@
    "reference-sheet": "9ff192e9-feb2-4fca-ba1a-edde4ad90fc4"
   },
   "job_v1": "bcd45ed9-3b85-4f51-8b2f-d72dd188a321"
+ },
+ "storyboard": {
+  "b00 recap_reveal": "a15db680-c57e-4044-8a4d-379566a5767d",
+  "b05 l01 cu_profile": "41457564-3fc8-4e44-bf18-a5801ac23f1b",
+  "b08 l02 cu_stage": "6b97d59d-bdb1-45cc-9f0b-2f1c8513171d",
+  "b11 phone_sway md_phone": "a2291756-f605-4731-a43f-8134317ed2c3",
+  "b15 dance_a fb_stage_a": "e26a777b-e2aa-4964-90eb-35666b26adf9",
+  "b17 dance_c fb_arena": "b93a0c2d-9ad3-4dd0-b30d-3a80d6e3ad51",
+  "b19 l04 cu_arena": "28e73656-5fda-436a-ba2f-2f0c4ee0244b",
+  "b22 slop inserts": "cab6b632-e0ff-4421-880c-44b89315e70f",
+  "b24 label_stamp": "b46fb337-3ba3-4bc8-9edc-5dc996cced2b",
+  "b27 l05 cu_stage glitch": "6bfa1cfa-e05b-4faf-83e3-cd8d9aa1741b",
+  "b33 dance_b fb_stage_b": "5a6ef00f-87e7-455e-b836-e11319551b4d",
+  "b41 walk_drawer fb_drawer": "527f6e7d-a483-4e05-b453-c8a4df6f626b",
+  "b45 l07 cu_drawer": "cfaddb29-bf80-4cd1-a601-cfd82b75e776",
+  "b48 ban_reply": "09594a3a-e181-4f5a-a9e2-35d9af3aec64",
+  "b57 hidden_list": "502236db-ab85-4e65-a808-f9fb7f90dba4",
+  "b60 l09 cu_arena grey": "c2fd3476-0504-48c4-a893-b4dc7b077d42",
+  "b78 l12 cu_phone": "c8ef5cb4-d529-4965-96f6-771f51244504",
+  "b86 search": "7b7a5e9e-8b6a-46fc-bd05-f0a4cd145c3f",
+  "b93 l14 cu_stage colour returns": "09263963-a37b-40dd-9204-d12acacdf9d2",
+  "b100 now_playing finale": "ebf4067c-2ebe-4103-9177-545ab4450aa2"
  }
 }
