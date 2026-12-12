@@ -1,0 +1,5 @@
+node_modules/
+input/*.wav
+raw/
+renders/*.mp4
+renders/tmp/
