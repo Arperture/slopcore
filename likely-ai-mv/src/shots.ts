@@ -44,7 +44,9 @@ export const POOL: string[] = ['dance_a', 'dance_b', 'dance_c', 'walk_drawer'];
 export const SHOTS: Shot[] = [
   // intro: the year-end recap reveals its Top Artist, and it is her
   custom(0, 5.5, 'recap_reveal'),
-  lip(5.5, 8, 'l01', 11.4, 'cu_profile', {cap: 'your #1 this year 💜'}),
+  lip(5.5, 6.25, 'l01', 11.109, 'cu_profile', {cap: 'your #1 this year 💜'}),
+  // l01 keeps mouthing in the silence after "Hi.", so hold her profile still until the verse
+  s(6.25, 8, 'img', {src: 'cu_profile', zoom: [1.04, 1.12], user: HOST, cap: 'your #1 this year 💜'}),
   // verse 1: a year together
   lip(8, 10.75, 'l02', 15.45, 'cu_stage', {cap: '41,206 minutes'}),
   perf(10.75, 13.5, 'phone_sway', 1.0, 'goodnight 🌙'),
