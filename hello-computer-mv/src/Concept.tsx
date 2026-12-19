@@ -74,18 +74,18 @@ export const Overlay: React.FC<{t: number; f: number}> = ({t}) => {
         </div>
       ) : null}
       {/* v2: the breath and the um, as captions would print them */}
-      <Chip y={250} k={inOut(t, W(20, 4) - 0.05, W(20, 4) + 1.4)} color={T.dim}>[inhales]</Chip>
-      <Chip y={250} k={inOut(t, W(21, 2) - 0.05, W(21, 2) + 1.2)} color={T.dim}>um</Chip>
+      <Chip y={250} k={inOut(t, W(20, 4) - 0.05, W(20, 4) + 1.4)} color={T.dim} size={46}>[inhales]</Chip>
+      <Chip y={250} k={inOut(t, W(21, 2) - 0.05, W(21, 2) + 1.2)} color={T.dim} size={46}>um</Chip>
       {/* v2: interrupted, and sorry about it */}
-      <Chip y={250} k={inOut(t, W(22, 2) - 0.05, W(22, 6) + 0.3)} color={T.accent}>[interrupted]</Chip>
-      <Chip y={250} k={inOut(t, W(23, 2) - 0.05, L(23).e + 0.4)} color={T.accent2}>Sorry, go ahead.</Chip>
+      <Chip y={250} k={inOut(t, W(22, 2) - 0.05, W(22, 6) + 0.3)} color={T.accent} size={46}>[interrupted]</Chip>
+      <Chip y={250} k={inOut(t, W(23, 2) - 0.05, L(23).e + 0.4)} color={T.accent2} size={46}>Sorry, go ahead.</Chip>
       {/* pre 2: the car, the kettle and the door all answer */}
-      <Chip x={560} y={300} k={inOut(t, W(24, 5) - 0.05, W(24, 5) + 1.6)} color={T.accent2}>Mm-hm?</Chip>
-      <Chip x={90} y={420} k={inOut(t, W(25, 1) - 0.05, L(25).e + 0.6)} color={T.accent2}>Mm-hm?</Chip>
-      <Chip x={560} y={560} k={inOut(t, W(25, 4) - 0.05, L(25).e + 0.6)} color={T.accent2}>Mm-hm?</Chip>
+      <Chip x={560} y={300} k={inOut(t, W(24, 5) - 0.05, W(24, 5) + 1.6)} color={T.accent2} size={46}>Mm-hm?</Chip>
+      <Chip x={90} y={420} k={inOut(t, W(25, 1) - 0.05, L(25).e + 0.6)} color={T.accent2} size={46}>Mm-hm?</Chip>
+      <Chip x={560} y={560} k={inOut(t, W(25, 4) - 0.05, L(25).e + 0.6)} color={T.accent2} size={46}>Mm-hm?</Chip>
       {/* tag: every device in the house asks the same question */}
       {[0, 1, 2, 3, 4].map((n) => (
-        <Chip key={n} x={n % 2 ? 420 : 60} y={260 + n * 110} k={inOut(t, bar(71 + n * 0.5), bar(74) - 0.1)} color={n % 2 ? T.accent2 : T.white} size={34}>Was there anything else?</Chip>
+        <Chip key={n} x={n % 2 ? 300 : 60} y={1180 + n * 92} k={inOut(t, bar(71 + n * 0.5), bar(74) - 0.1)} color={n % 2 ? T.accent2 : T.white} size={44}>Was there anything else?</Chip>
       ))}
     </>
   );
@@ -104,9 +104,9 @@ export const Storms: React.FC<{t: number; w?: number; y0?: number; lanes?: numbe
   const [a3, b3] = section('ch3');
   return (
     <>
-      <Storm t={t} a={a1 + 2} b={b1 - 2} n={18} seed="a" w={w} y0={y0 ?? 230} lanes={lanes} texts={REPLIES} />
-      <Storm t={t} a={a2 + 2} b={b2 - 2} n={24} seed="b" w={w} y0={y0 ?? 230} lanes={lanes} texts={REPLIES} />
-      <Storm t={t} a={a3} b={b3 - 1} n={34} seed="c" w={w} y0={y0 ?? 230} lanes={lanes} texts={REPLIES} turned={['hello!', 'hi!', 'I heard you', 'hey!']} turn={0.9} />
+      <Storm t={t} a={a1 + 2} b={b1 - 2} n={18} seed="a" w={w} y0={y0 ?? 1020} lanes={lanes} texts={REPLIES} />
+      <Storm t={t} a={a2 + 2} b={b2 - 2} n={24} seed="b" w={w} y0={y0 ?? 1020} lanes={lanes} texts={REPLIES} />
+      <Storm t={t} a={a3} b={b3 - 1} n={34} seed="c" w={w} y0={y0 ?? 1020} lanes={lanes} texts={REPLIES} turned={['hello!', 'hi!', 'I heard you', 'hey!']} turn={0.9} />
     </>
   );
 };
