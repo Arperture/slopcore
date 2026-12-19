@@ -9,12 +9,12 @@
 // never from hand-typed seconds, so a re-timed song still lines up.
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {LINES, TITLE, bar, section} from './data';
+import {LINES, TITLE, bar, section, pulse} from './data';
 import {Shot} from './shots';
 import {T} from './theme';
-import {Chip, Storm, Placeholder, inOut} from './lib';   // also there: tw, typed, Meter, fmt, clamp01
+import {Chip, Storm, Placeholder, inOut, tw, typed} from './lib';   // also there: tw, typed, Meter, fmt, clamp01
 
-const DEMO = TITLE === 'Demo';   // the examples below only draw in the untouched template
+const DEMO = TITLE === 'Demo';   // eslint-disable-line @typescript-eslint/no-unused-vars   // the examples below only draw in the untouched template
 
 /** One-off scenes. A shot of kind 'custom' with id 'x' is drawn here. `poster` asks for a still version
  *  (used for the neighbouring panels in the 16:9 carousel). */
@@ -39,17 +39,54 @@ export const ShotOverlay: React.FC<{sh: Shot; i: number; t: number; compact?: bo
   );
 };
 
-/** Fixed over the frame in the 1080x1920 vertical design: system messages, counters, menus, meters.
- *  In the 16:9 cut it is drawn inside the centre panel, scaled to about 56%, in the carousel (verses) and quiet
- *  layouts only. Anything that must also show in the 16:9 choruses or over the wall goes in `WideOverlay`. Keep it clear of her face and of the lyric
- *  (lyric sits at the bottom; the top 250-700 px band is usually free). */
-export const Overlay: React.FC<{t: number; f: number}> = ({t}) => {
-  if (!DEMO) return null;
+/** Fixed over the frame. The conceit: she is a real-time voice assistant, so a status pill at the top says
+ *  Listening while the song breathes and Speaking while she sings; four gags react to single words. */
+const PH = '#9AF59A';   // 1986 phosphor green
+
+const Status: React.FC<{t: number}> = ({t}) => {
   const L = (i: number) => LINES[i];
+  const speaking = LINES.some((l) => t >= l.s - 0.05 && t <= l.e + 0.1);
+  const [bA, bB] = section('bridge');
+  if (t > L(48).e + 2.5) return null;
+  const k = Math.min(tw(t, 0.0, 0.4), 1);
+  const dot = speaking ? T.accent2 : T.accent;
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 96, display: 'flex', justifyContent: 'center', opacity: k * (t > bA && t < bB ? 0.55 : 1)}}>
+      <div style={{background: 'rgba(8,7,12,.72)', borderRadius: 999, padding: '12px 30px', fontFamily: T.text, fontWeight: 700, fontSize: 40, color: T.white, display: 'flex', alignItems: 'center', gap: 16}}>
+        <span style={{width: 22, height: 22, borderRadius: 11, background: dot, boxShadow: `0 0 ${12 + 14 * pulse(t)}px ${dot}`}} />
+        {speaking ? 'Speaking' : 'Listening'}
+      </div>
+    </div>
+  );
+};
+
+export const Overlay: React.FC<{t: number; f: number}> = ({t}) => {
+  const L = (i: number) => LINES[i];
+  const W = (i: number, j: number) => LINES[i].words[j];
+  const crt = bar(11);
   return (
     <>
-      {/* a system line that arrives with the first lyric and leaves at bar 4 */}
-      <Chip y={250} k={inOut(t, L(0).s - 0.1, bar(4) - 0.2)} color={T.accent2}>the concept layer goes here</Chip>
+      <Status t={t} />
+      {/* v1: forty years of typing, on the 1986 lab close-up */}
+      {t > crt && t < bar(12) ? (
+        <div style={{position: 'absolute', left: 60, top: 250, fontFamily: T.mono, fontSize: 64, color: PH, textShadow: `0 0 14px ${PH}`}}>
+          {'> ' + typed('HELLO? ANYONE?', t, crt + 0.2, 10)}{Math.floor(t * 3) % 2 ? '_' : ' '}
+        </div>
+      ) : null}
+      {/* v2: the breath and the um, as captions would print them */}
+      <Chip y={250} k={inOut(t, W(20, 4) - 0.05, W(20, 4) + 1.4)} color={T.dim}>[inhales]</Chip>
+      <Chip y={250} k={inOut(t, W(21, 2) - 0.05, W(21, 2) + 1.2)} color={T.dim}>um</Chip>
+      {/* v2: interrupted, and sorry about it */}
+      <Chip y={250} k={inOut(t, W(22, 2) - 0.05, W(22, 6) + 0.3)} color={T.accent}>[interrupted]</Chip>
+      <Chip y={250} k={inOut(t, W(23, 2) - 0.05, L(23).e + 0.4)} color={T.accent2}>Sorry, go ahead.</Chip>
+      {/* pre 2: the car, the kettle and the door all answer */}
+      <Chip x={560} y={300} k={inOut(t, W(24, 5) - 0.05, W(24, 5) + 1.6)} color={T.accent2}>Mm-hm?</Chip>
+      <Chip x={90} y={420} k={inOut(t, W(25, 1) - 0.05, L(25).e + 0.6)} color={T.accent2}>Mm-hm?</Chip>
+      <Chip x={560} y={560} k={inOut(t, W(25, 4) - 0.05, L(25).e + 0.6)} color={T.accent2}>Mm-hm?</Chip>
+      {/* tag: every device in the house asks the same question */}
+      {[0, 1, 2, 3, 4].map((n) => (
+        <Chip key={n} x={n % 2 ? 420 : 60} y={260 + n * 110} k={inOut(t, bar(71 + n * 0.5), bar(74) - 0.1)} color={n % 2 ? T.accent2 : T.white} size={34}>Was there anything else?</Chip>
+      ))}
     </>
   );
 };
@@ -59,9 +96,17 @@ export const Overlay: React.FC<{t: number; f: number}> = ({t}) => {
  *  shrink: a counter in a corner during the chorus, a meter along the top. The lyric owns the bottom 300 px. */
 export const WideOverlay: React.FC<{t: number; f: number; mode: string}> = () => null;
 
-/** Things that fly across the frame, usually in the choruses. The 16:9 cut passes its own width and lanes. */
+/** Choruses: the assistant's stock replies stream past, and by the last chorus they all say hello back. */
+const REPLIES = ['Sure!', 'Great question!', 'Mm-hm?', "I'm listening", 'Sorry, go ahead.', 'Did you mean: hello?', 'Setting a timer', 'Here is what I found'];
 export const Storms: React.FC<{t: number; w?: number; y0?: number; lanes?: number}> = ({t, w, y0, lanes}) => {
-  if (!DEMO) return null;
-  const [a, b] = section('ch1');
-  return <Storm t={t} a={a} b={b - 1} n={30} seed="a" w={w} y0={y0} lanes={lanes} texts={['a comment', 'another comment', 'who asked']} turned={['ok this slaps']} turn={0.4} />;
+  const [a1, b1] = section('ch1');
+  const [a2, b2] = section('ch2');
+  const [a3, b3] = section('ch3');
+  return (
+    <>
+      <Storm t={t} a={a1 + 2} b={b1 - 2} n={18} seed="a" w={w} y0={y0 ?? 230} lanes={lanes} texts={REPLIES} />
+      <Storm t={t} a={a2 + 2} b={b2 - 2} n={24} seed="b" w={w} y0={y0 ?? 230} lanes={lanes} texts={REPLIES} />
+      <Storm t={t} a={a3} b={b3 - 1} n={34} seed="c" w={w} y0={y0 ?? 230} lanes={lanes} texts={REPLIES} turned={['hello!', 'hi!', 'I heard you', 'hey!']} turn={0.9} />
+    </>
+  );
 };

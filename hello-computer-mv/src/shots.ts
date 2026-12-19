@@ -35,32 +35,73 @@ export const insert = (a: number, b: number, src: string, user: string, cap: str
 
 /** Clips that fill the side panels of the 16:9 choruses: full-body performance, 10 seconds long.
  *  A side panel holds one clip for two bars (about 4 s at 120 BPM, 6 s at 80), starting somewhere inside it. */
-export const POOL: string[] = ['dance_a', 'dance_b', 'dance_c', 'dance_d'];
+export const POOL: string[] = ['d_lab', 'd_aerobics', 'd_kitchen', 'd_orb', 'd_studio'];
 
 export const SHOTS: Shot[] = [
-  // intro
-  s(0, 2, 'black', {overlay: false}),
-  s(2, 4, 'img', {src: 'wide_establish', user: HOST, cap: 'first caption', zoom: [1.0, 1.08]}),
-  // verse 1
-  lip(4, 8, 'l01', 8.0, 'cu_a', {cap: ''}),
-  s(8, 10, 'img', {src: 'cu_b', user: HOST, cap: '', zoom: [1.15, 1.0]}),
-  insert(10, 10.5, 'insert_01', '@some.account', 'a caption with a typo'),
-  insert(10.5, 11, 'insert_02', '@another.account', 'engagement bait'),
-  insert(11, 11.5, 'insert_03', '@third.account', 'no context'),
-  insert(11.5, 12, 'insert_04', '@fourth.account', 'read that again'),
+  // intro: her face behind the orb from the first frame, "Hello?"
+  s(0, 2, 'img', {src: 'cu_orb', user: HOST, cap: 'listening...', zoom: [1.12, 1.0]}),
+  perf(2, 3.5, 'd_orb', 0.2, 'yeah. I can hear you.'),
+  // hook
+  lip(3.5, 5.75, 'l01', 7.1, 'cu_orb', {cap: 'hello, computer'}),
+  // verse 1: the 1986 mouse, then her answer
+  s(5.75, 7.75, 'vid', {src: 'g_1986_mouse', from: 0.1, user: '@lab_tech_86', cap: 'is this thing on'}),
+  lip(7.75, 9.75, 'l02', 11.8, 'cu_lab', {cap: 'it did not let him in'}),
+  insert(9.75, 11, 'family_speaker', '@stockphoto.family', 'when the speaker tells a joke \u{1F602}\u{1F602}', {enter: 'cut'}),
+  perf(11, 12, 'q_lab', 0.1, 'forty years of typing'),
+  insert(12, 12.5, '1986_ad', '@retro.tech.daily', 'they had THIS in 1986??'),
+  insert(12.5, 13, 'mic_cables', '@pod.gear.hub', 'the only mic you need'),
+  // pre 1: one-bar shots, then the close-up
+  perf(13, 14, 'd_kitchen', 0.3, 'now you talk'),
+  perf(14, 15, 'd_lab', 2.0, 'quicker than you think'),
+  perf(15, 15.75, 'd_orb', 3.0, ''),
+  lip(15.75, 17.5, 'l03', 32.5, 'cu_kitchen', {cap: 'haha'}),
   // chorus 1
-  perf(12, 14, 'dance_a', 2.0, 'the hook', {enter: 'glitch'}),
-  perf(14, 16, 'dance_b', 1.0, 'the hook'),
-  lip(16, 18, 'l02', 32.0, 'cu_a'),
-  perf(18, 20, 'dance_c', 3.0, 'the hook'),
-  // verse 2
-  lip(20, 24, 'l03', 40.0, 'cu_b', {enter: 'glitch'}),
+  lip(17.5, 19.75, 'l04', 36.3, 'cu_orb', {enter: 'glitch', cap: 'hello, computer'}),
+  perf(19.75, 21.75, 'd_aerobics', 0.5, 'you dont have to type today'),
+  perf(21.75, 23.75, 'd_lab', 4.0, 'real time'),
+  s(23.75, 25.75, 'grid', {overlay: false, vids: [['d_kitchen', 2.0], ['d_orb', 5.0], ['d_studio', 1.0], ['d_aerobics', 5.5]]}),
+  perf(25.75, 26.75, 'd_orb', 5.5, 'all over the house'),
+  insert(26.75, 27.25, 'fridge_post', '@kitchen.feelings', 'not me crying at 7am'),
+  insert(27.25, 27.75, 'toaster_flyer', '@volt.barn', 'GRAND OPENNING THIS SATERDAY'),
+  // verse 2: the breath, the um, the interruption
+  lip(27.75, 31.75, 'l05', 57.3, 'cu_kitchen', {cap: 'just like a real one'}),
+  lip(31.75, 36, 'l06', 65.8, 'cu_orb', {cap: 'sorry, go ahead'}),
+  // break
+  perf(36, 37, 'd_studio', 1.0, ''),
+  insert(37, 37.5, 'dog_headset', '@goodboy.support', 'your call is important to him'),
+  insert(37.5, 38, 'mouse_cake', '@bakes.by.deb', 'made my son a computer mouse cake!!'),
+  insert(38, 38.5, 'microwave_post', '@thought.leader.ken', 'agree?'),
+  insert(38.5, 39, 'parking_post', '@just.feelings', 'relatable'),
+  // pre 2: the car, the kettle, the door
+  s(39, 40, 'img', {src: 'place_car_redlight', user: HOST, cap: 'car', zoom: [1.0, 1.08]}),
+  s(40, 41, 'img', {src: 'place_kitchen_night', user: HOST, cap: 'kettle, door', zoom: [1.08, 1.0]}),
+  perf(41, 43, 'd_kitchen', 5.5, 'every single one is me'),
   // chorus 2
-  s(24, 26, 'grid', {overlay: false, enter: 'glitch', vids: [['dance_a', 1.5], ['dance_b', 3.5], ['dance_c', 5.5], ['dance_d', 2.5]]}),
-  perf(26, 28, 'dance_d', 2.0, 'the hook'),
-  lip(28, 30, 'l04', 56.0, 'cu_a'),
+  perf(43, 45, 'd_studio', 4.0, 'hello, computer', {enter: 'glitch'}),
+  perf(45, 47.5, 'd_lab', 0.3, 'just say the words'),
+  lip(47.5, 49.75, 'l07', 98.0, 'mid_car', {cap: 'talking back in real time'}),
+  s(49.75, 51.75, 'grid', {overlay: false, vids: [['d_orb', 1.5], ['d_aerobics', 3.0], ['d_kitchen', 4.5], ['d_lab', 5.5]]}),
+  perf(51.75, 53.75, 'd_aerobics', 5.0, 'all over the house'),
+  // bridge: quiet, two long close-ups
+  lip(53.75, 57.75, 'l08', 110.8, 'cu_bridge_a', {cap: '2:14 AM'}),
+  lip(57.75, 61.75, 'l09', 118.6, 'cu_bridge_b', {cap: ''}),
+  // chorus 3: the turn, today's mouse answers
+  perf(61.75, 63.75, 'd_kitchen', 1.0, 'hello, computer', {enter: 'glitch'}),
+  perf(63.75, 64.75, 'd_studio', 7.0, 'I heard you'),
+  s(64.75, 65.75, 'vid', {src: 'g_today_mouse', from: 1.5, user: '@just.kidding', cap: 'held it up as a joke'}),
+  lip(65.75, 66.75, 'l10', 133.0, 'cu_orb', {cap: 'this time something spoke'}),
+  perf(66.75, 68.75, 'd_orb', 0.3, 'real time'),
+  s(68.75, 70.75, 'grid', {overlay: false, vids: [['d_studio', 3.0], ['d_lab', 5.0], ['d_orb', 4.0], ['d_kitchen', 3.5]]}),
+  perf(70.75, 72, 'd_lab', 6.0, 'all over the house'),
+  // tag: every device asks the same question
+  insert(72, 72.5, 'chalkboard', '@corner.cafe', 'our new barista'),
+  insert(72.5, 73, 'knit_cushion', '@crafts.by.marge', '$65 OBO'),
+  insert(73, 73.5, 'toaster_poster', '@streamflix', 'now streaming'),
+  insert(73.5, 74, 'mansion_ad', '@luxe.listings', 'just listed'),
   // outro
-  s(30, 32, 'black', {overlay: false}),
+  lip(74, 75.5, 'l11', 151.35, 'cu_orb', {cap: 'was there anything else?'}),
+  s(75.5, 78, 'img', {src: 'cu_orb', user: HOST, cap: 'listening...', zoom: [1.0, 1.1]}),
+  s(78, 80, 'black', {overlay: false}),
 ];
 
 /** The cut list for the 16:9 cut: the same slots, with the `wide` alternatives applied */
