@@ -60,6 +60,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git add -f renders/qa/*.jpg renders/preview/*.mp4 renders/*.jpg 2>/dev/null || true
+          for f in renders/qa/*.jpg renders/preview/*.mp4 renders/*.jpg; do [ -e "$f" ] && git add -f "$f"; done
           git commit -m "Render job output [skip ci]" || exit 0
           git pull --rebase -q origin claude/hello-computer-mv && git push -q origin HEAD:claude/hello-computer-mv
