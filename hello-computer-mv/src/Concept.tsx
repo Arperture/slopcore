@@ -10,7 +10,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {LINES, TITLE, bar, section, pulse} from './data';
-import {Shot} from './shots';
+import {Shot, SHOTS} from './shots';
 import {T} from './theme';
 import {Chip, Storm, Placeholder, inOut, tw, typed} from './lib';   // also there: tw, typed, Meter, fmt, clamp01
 
@@ -84,8 +84,8 @@ export const Overlay: React.FC<{t: number; f: number}> = ({t}) => {
       <Chip x={90} y={420} k={inOut(t, W(25, 1) - 0.05, L(25).e + 0.6)} color={T.accent2} size={46}>Mm-hm?</Chip>
       <Chip x={560} y={560} k={inOut(t, W(25, 4) - 0.05, L(25).e + 0.6)} color={T.accent2} size={46}>Mm-hm?</Chip>
       {/* tag: every device in the house asks the same question */}
-      {[0, 1, 2, 3, 4].map((n) => (
-        <Chip key={n} x={n % 2 ? 300 : 60} y={1180 + n * 92} k={inOut(t, bar(71 + n * 0.5), bar(74) - 0.1)} color={n % 2 ? T.accent2 : T.white} size={44}>Was there anything else?</Chip>
+      {[0, 1, 2].map((n) => (
+        <Chip key={n} x={n % 2 ? 300 : 60} y={1395 + n * 75} k={inOut(t, bar(71 + n * 0.8), bar(74) - 0.1)} color={n % 2 ? T.accent2 : T.white} size={44}>Was there anything else?</Chip>
       ))}
     </>
   );
@@ -102,11 +102,14 @@ export const Storms: React.FC<{t: number; w?: number; y0?: number; lanes?: numbe
   const [a1, b1] = section('ch1');
   const [a2, b2] = section('ch2');
   const [a3, b3] = section('ch3');
+  // over a four-way split the bottom panels' faces sit where the stream runs, so lift it to the seam
+  const onGrid = SHOTS.some((sh) => sh.kind === 'grid' && t >= bar(sh.a) && t < bar(sh.b));
+  const yy = y0 ?? (onGrid ? 860 : 1090);
   return (
     <>
-      <Storm t={t} a={a1 + 2} b={b1 - 2} n={18} seed="a" w={w} y0={y0 ?? 1090} lanes={lanes ?? 2} texts={REPLIES} />
-      <Storm t={t} a={a2 + 2} b={b2 - 2} n={24} seed="b" w={w} y0={y0 ?? 1090} lanes={lanes ?? 2} texts={REPLIES} />
-      <Storm t={t} a={a3} b={b3 - 1} n={34} seed="c" w={w} y0={y0 ?? 1090} lanes={lanes ?? 2} texts={REPLIES} turned={['hello!', 'hi!', 'I heard you', 'hey!']} turn={0.9} />
+      <Storm t={t} a={a1 + 2} b={b1 - 2} n={18} seed="a" w={w} y0={yy} lanes={lanes ?? 2} texts={REPLIES} />
+      <Storm t={t} a={a2 + 2} b={b2 - 2} n={24} seed="b" w={w} y0={yy} lanes={lanes ?? 2} texts={REPLIES} />
+      <Storm t={t} a={a3} b={b3 - 1} n={34} seed="c" w={w} y0={yy} lanes={lanes ?? 2} texts={REPLIES} turned={['hello!', 'hi!', 'I heard you', 'hey!']} turn={0.9} />
     </>
   );
 };

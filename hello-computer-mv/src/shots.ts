@@ -73,8 +73,8 @@ export const SHOTS: Shot[] = [
   insert(38, 38.5, 'microwave_post', '@thought.leader.ken', 'agree?'),
   insert(38.5, 39, 'parking_post', '@just.feelings', 'relatable'),
   // pre 2: the car, the kettle, the door
-  s(39, 40, 'img', {src: 'place_car_redlight', user: HOST, cap: 'car', zoom: [1.0, 1.08]}),
-  s(40, 41, 'img', {src: 'place_kitchen_night', user: HOST, cap: 'kettle, door', zoom: [1.08, 1.0]}),
+  s(39, 40, 'img', {src: 'place_kitchen_night', user: HOST, cap: 'now you talk', zoom: [1.08, 1.0]}),
+  s(40, 41, 'img', {src: 'place_car_redlight', user: HOST, cap: 'to the car', zoom: [1.0, 1.08]}),
   perf(41, 43, 'd_kitchen', 5.5, 'every single one is me'),
   // chorus 2
   perf(43, 45, 'd_studio', 4.0, 'hello, computer', {enter: 'glitch'}),
