@@ -104,9 +104,9 @@ export const Storms: React.FC<{t: number; w?: number; y0?: number; lanes?: numbe
   const [a3, b3] = section('ch3');
   return (
     <>
-      <Storm t={t} a={a1 + 2} b={b1 - 2} n={18} seed="a" w={w} y0={y0 ?? 1020} lanes={lanes} texts={REPLIES} />
-      <Storm t={t} a={a2 + 2} b={b2 - 2} n={24} seed="b" w={w} y0={y0 ?? 1020} lanes={lanes} texts={REPLIES} />
-      <Storm t={t} a={a3} b={b3 - 1} n={34} seed="c" w={w} y0={y0 ?? 1020} lanes={lanes} texts={REPLIES} turned={['hello!', 'hi!', 'I heard you', 'hey!']} turn={0.9} />
+      <Storm t={t} a={a1 + 2} b={b1 - 2} n={18} seed="a" w={w} y0={y0 ?? 1090} lanes={lanes ?? 2} texts={REPLIES} />
+      <Storm t={t} a={a2 + 2} b={b2 - 2} n={24} seed="b" w={w} y0={y0 ?? 1090} lanes={lanes ?? 2} texts={REPLIES} />
+      <Storm t={t} a={a3} b={b3 - 1} n={34} seed="c" w={w} y0={y0 ?? 1090} lanes={lanes ?? 2} texts={REPLIES} turned={['hello!', 'hi!', 'I heard you', 'hey!']} turn={0.9} />
     </>
   );
 };

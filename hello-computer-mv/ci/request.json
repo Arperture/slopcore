@@ -1,6 +1,6 @@
 {
   "note": "Edit this file and push to run the render job. stills: [name, times, cols, composition]; render: tall, wide, thumbs.",
-  "run": 3,
+  "run": 4,
   "stills": [
     ["s1_open", "b0.8,b2.5,b4,b6.5,b8.5,b10.3,b11.6,b12.3,b13.5,b15.2,b16.5,L1.0", 6],
     ["s2_ch1v2", "b17.6,b20.5,b22.5,b24.5,b26.2,b27.4,L20.4,L21.2,L22.3,L23.2,b33,b35", 6],
