@@ -1,0 +1,65 @@
+# Renders the Hello Computer edit on GitHub, because the cloud session that builds it has no browser.
+# Push a change to hello-computer-mv/ci/request.json to run it. Stills sheets and a small preview are committed
+# back to the branch; the full-size cut is kept as a workflow artifact.
+name: hello-computer-render
+on:
+  push:
+    branches: [claude/hello-computer-mv]
+    paths: [hello-computer-mv/ci/request.json]
+permissions:
+  contents: write
+concurrency:
+  group: hello-computer-render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: hello-computer-mv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          npm install --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq
+          npx remotion browser ensure
+      - name: Stills sheets
+        run: |
+          jq -c '.stills[]?' ci/request.json | while read -r s; do
+            name=$(jq -r '.[0]' <<<"$s"); times=$(jq -r '.[1]' <<<"$s"); cols=$(jq -r '.[2] // 6' <<<"$s"); comp=$(jq -r '.[3] // "Main"' <<<"$s")
+            node stills.mjs "$name" "$times" "$cols" "$comp"
+          done
+          ls -la renders/qa || true
+      - name: Full render
+        if: ${{ hashFiles('hello-computer-mv/ci/request.json') != '' }}
+        run: |
+          for cut in $(jq -r '.render[]?' ci/request.json); do
+            bash tools/render.sh hello-computer "$cut"
+          done
+          mkdir -p renders/preview
+          for f in renders/*.mp4; do
+            [ -e "$f" ] || continue
+            b=$(basename "$f" .mp4)
+            ffmpeg -y -loglevel error -i "$f" -vf "scale='if(gt(iw,ih),960,540)':-2" -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 128k "renders/preview/$b-preview.mp4"
+          done
+          ls -la renders renders/preview || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello-computer-renders
+          path: |
+            hello-computer-mv/renders/*.mp4
+            hello-computer-mv/renders/*.jpg
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Commit sheets and previews back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          for f in renders/qa/*.jpg renders/preview/*.mp4 renders/*.jpg; do [ -e "$f" ] && git add -f "$f"; done
+          git commit -m "Render job output [skip ci]" || exit 0
+          git pull --rebase -q origin claude/hello-computer-mv && git push -q origin HEAD:claude/hello-computer-mv
