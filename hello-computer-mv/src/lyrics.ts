@@ -18,7 +18,7 @@ export const LYRIC = {
   bottom: 420,                 // distance from the bottom of the frame
   quietBottom: 330,
   size: {verse: 100, chorus: 124, quiet: 74},
-  wideSize: {verse: 122, chorus: 150, quiet: 62},
+  wideSize: {verse: 110, chorus: 126, quiet: 62},
   /** Move single lines out of the way of something on screen: line index -> CSS position */
   place: {} as Record<number, {bottom?: number; top?: number}>,
   widePlace: {} as Record<number, {bottom?: number; top?: number}>,

@@ -62,20 +62,14 @@ if (JSON.stringify(SHOTS.map(({wide, ...s}) => s)) !== JSON.stringify(WIDE_SHOTS
 POOL.forEach((c) => need('clips', c));
 const pool = POOL.filter((c) => have.clips.has(c));
 const medBar = bar(9) - bar(8);
-if (WIDE.thirds && POOL.length < 2) Wn(`16:9: POOL has fewer than two clips, so choruses stay in the carousel instead of splitting into thirds`);
-pool.forEach((c) => { if (clipDur(c) < 2 * medBar + 0.5) Wn(`16:9: POOL clip ${c} is ${clipDur(c).toFixed(1)} s, shorter than the two bars (${(2 * medBar).toFixed(1)} s) a side panel holds it for`); });
+if (POOL.length < 5) Wn('16:9: fewer than five performance clips; the expanded chorus may have fewer satellites');
+pool.forEach((c) => { if (clipDur(c) < 2 * medBar + 0.5) Wn(`16:9: POOL clip ${c} is ${clipDur(c).toFixed(1)} s, short for chorus panels`); });
 const secNames = new Set(SECTIONS.map(([n]) => n));
-WIDE.wall.forEach((n) => { if (!secNames.has(n)) E(`wide.config.ts wall: there is no section "${n}" (sections: ${[...secNames].join(', ')})`); });
 [...QUIET].forEach((n) => { if (!secNames.has(n)) E(`lyrics.ts QUIET: there is no section "${n}" (sections: ${[...secNames].join(', ')})`); });
 [...SKIP].forEach((i) => { if (!LINES[i]) E(`lyrics.ts SKIP: there is no line ${i} (the lyric has ${LINES.length} lines, 0 to ${LINES.length - 1})`); });
-const tiles = Object.keys(man.wall).length + man.inserts.length;
-if (WIDE.wall.length && tiles < 6) Wn(`16:9: wall sections are set but only ${tiles} wall tiles and inserts exist (needs 6 or more; tools/bake.sh <name> --wall), so those sections stay in the carousel for now`);
-WIDE.cutouts.forEach((c) => {
-  need('key', c.src);
-  const d = man.dur?.['key/' + c.src], len = bar(c.b) - bar(c.a);
-  const from = c.sync !== undefined ? Math.max(0, bar(c.a) - c.sync) : (c.from ?? 0);
-  if (c.sync !== undefined && bar(c.a) < c.sync - 0.04) E(`wide.config.ts cutout ${c.src} (bars ${c.a}-${c.b}): starts before its lip-sync window opens (${c.sync} s)`);
-  if (d ? from + len > d + 0.05 : from + len > 15) E(`wide.config.ts cutout ${c.src} (bars ${c.a}-${c.b}): needs ${(from + len).toFixed(1)} s${d ? ` of a ${d.toFixed(1)} s cut-out` : ', longer than any generated clip'}. Use several entries.`);
+WIDE.layouts.forEach(([a, mode], i) => {
+  if (!WIDE_SHOTS.some((sh) => sh.a === a)) E(`16:9: layout ${mode} at bar ${a} does not start on a cut`);
+  if (i && a <= WIDE.layouts[i - 1][0]) E(`16:9: layout ${mode} is not in chronological order`);
 });
 Object.keys(EMPH).forEach((i) => { const l = LINES[i]; if (!l) E(`lyrics.ts EMPH: there is no line ${i}`); else EMPH[i].forEach((w) => { if (w >= l.words.length) E(`lyrics.ts EMPH: line ${i} has ${l.words.length} words, no word ${w}`); }); });
 if (!man.song) Wn('public/song.wav is missing: renders will be silent (tools/song.sh)');
