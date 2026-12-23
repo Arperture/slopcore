@@ -123,17 +123,20 @@ const Chorus: React.FC<SceneProps & {expanded?: boolean}> = ({sh, t, f, expanded
   return (
     <>
       {sides.map((clip, i) => {
-        const ch = expanded ? 500 : 802;
+        // Keep the singer on axis. Add an outer pair on the second refrain.
+        const outer = i >= 2;
+        const ch = expanded ? (outer ? 480 : 570) : 802;
         const cw = ch * 9 / 16;
-        const x = expanded ? 656 + i * 304 : i === 0 ? 108 : W - 108 - cw;
-        const y = expanded ? (i % 2 === 0 ? 95 : 235) : 57;
+        const offset = expanded ? (outer ? 778 : 457) : 565;
+        const x = W / 2 + (i % 2 ? offset : -offset) - cw / 2;
+        const y = 462 - ch / 2;
         return (
           <Portrait key={clip.src} x={x} y={y} h={ch} style={{...sideFrame, filter: 'brightness(.85) saturate(.92)', transform: `scale(${kick})`}}>
             <SideClip clip={clip} />
           </Portrait>
         );
       })}
-      <Portrait x={expanded ? 74 : (W - h * 9 / 16) / 2} y={12} h={h} style={{...activeFrame, transform: `scale(${kick})`}}>
+      <Portrait x={(W - h * 9 / 16) / 2} y={12} h={h} style={{...activeFrame, transform: `scale(${kick})`}}>
         <Hero sh={sh} t={t} f={f} />
       </Portrait>
     </>
@@ -190,7 +193,7 @@ const networkTiles = [
 const Network: React.FC<SceneProps> = ({sh, t, f}) => {
   if (sh.kind === 'grid') return <FourUp sh={sh} t={t} f={f} />;
   const hh = 900;
-  const [fa] = frames(sh);
+  const origin = Math.round(bar(66.75) * FPS);
   const beat = pulse(t, 3);
   return (
     <>
@@ -199,7 +202,9 @@ const Network: React.FC<SceneProps> = ({sh, t, f}) => {
         const h = 348, w = h * 9 / 16;
         const x = (right ? 1286 : 42) + (n % 3) * 205;
         const y = 34 + Math.floor(n / 3) * 363;
-        const reveal = tw(t, bar(66.75) + i * 0.045, 0.32);
+        // Light both banks from the singer outward.
+        const distance = right ? n % 3 : 2 - n % 3;
+        const reveal = tw(t, bar(66.75) + distance * 0.13 + Math.floor(n / 3) * 0.07, 0.32);
         const moving = tile.kind === 'wall' && !!WALL[tile.name] && tile.name !== sh.src;
         const path = tile.kind === 'wall' ? 'img' : tile.kind;
         const stillName = tile.name === sh.src ? 'place_orbspace' : tile.name;
@@ -207,7 +212,7 @@ const Network: React.FC<SceneProps> = ({sh, t, f}) => {
         return (
           <Portrait key={tile.name} x={x} y={y} h={h} style={{...sideFrame, opacity: reveal, transform: `scale(${.92 + reveal * .08})`, boxShadow: `0 0 0 1px rgba(111,211,255,${.4 + beat * .3})`}}>
             {moving ? (
-              <Sequence from={fa - Math.floor(random(tile.name) * 75)} layout="none">
+              <Sequence from={origin - Math.floor(random(tile.name) * 75)} layout="none">
                 <Loop durationInFrames={Math.max(1, WALL[tile.name] - 1)}>
                   <OffthreadVideo src={staticFile(`wall/${tile.name}.mp4`)} muted style={cover} />
                 </Loop>
@@ -230,28 +235,34 @@ const devices = [
  * actual outro words. The centre still carries the unchanged tag and l11. */
 const Devices: React.FC<SceneProps> = ({sh, t, f}) => {
   const l = LINES[48];
+  const closing = wideMode(sh) === 'closing';
   const question = l.text.split(' ').filter((_, i) => t >= l.words[i]).join(' ');
   const hh = 900;
   return (
     <>
+      {closing && <Quiet sh={sh} t={t} f={f} />}
       {devices.map((d, i) => {
         const left = i < 2;
         const x = left ? 54 : 1310, y = 42 + i % 2 * 366, w = 556, h = 342;
         const arrived = tw(t, bar(72) + i * 0.13, 0.4);
+        // The screens sleep in pairs, but their microphones stay awake.
+        const sleep = closing ? tw(t, bar(75.5) + (i % 2) * 0.28, 0.62) : 0;
         const talking = t >= l.s && t <= l.e + 0.7;
         const exists = d.folder === 'img' ? HAVE.img.has(d.src) : HAVE.inserts.has(d.src);
         return (
           <div key={d.label} style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', borderRadius: 16, background: T.bg, opacity: arrived, boxShadow: `0 0 0 2px ${talking ? T.accent2 : '#45546A'}, 0 0 ${talking ? 28 : 0}px #6FD3FF60`}}>
+            <AbsoluteFill style={{opacity: 1 - sleep}}>
             {exists ? <Img src={staticFile(`${d.folder}/${d.src}.jpg`)} style={{...cover, objectPosition: d.label === 'SPEAKER' ? '50% 73%' : '50% 48%', filter: 'brightness(.72)'}} /> : <Placeholder label={d.src} kind="device" />}
             <AbsoluteFill style={{background: 'linear-gradient(rgba(8,7,12,.7), transparent 38%, rgba(8,7,12,.85))'}} />
+            </AbsoluteFill>
             <div style={{position: 'absolute', left: 20, top: 18, display: 'flex', gap: 12, alignItems: 'center', fontFamily: T.mono, fontSize: 30, color: T.white}}>
-              <span style={{background: talking ? T.accent2 : T.accent, width: 14, height: 14, borderRadius: 7, boxShadow: talking ? '0 0 16px #6FD3FF' : undefined}} />{d.label}
+              <span style={{background: talking ? T.accent2 : T.accent, width: 14, height: 14, borderRadius: 7, boxShadow: talking ? '0 0 16px #6FD3FF' : `0 0 ${sleep * (14 + 10 * pulse(t))}px ${T.accent}`}} />{d.label}
             </div>
-            <div style={{position: 'absolute', left: 20, right: 20, bottom: 20, color: talking ? T.accent2 : T.white, fontFamily: T.text, fontWeight: 700, fontSize: 35, textShadow: T.shadow}}>{question || 'Listening…'}</div>
+            <div style={{position: 'absolute', left: 20, right: 20, bottom: 20, color: talking ? T.accent2 : T.white, fontFamily: T.text, fontWeight: 700, fontSize: 35, textShadow: T.shadow}}>{closing ? 'Listening…' : question || 'Listening…'}</div>
           </div>
         );
       })}
-      <Portrait x={(W - hh * 9 / 16) / 2} y={12} h={hh} style={activeFrame}><Hero sh={sh} t={t} f={f} /></Portrait>
+      {!closing && <Portrait x={(W - hh * 9 / 16) / 2} y={12} h={hh} style={activeFrame}><Hero sh={sh} t={t} f={f} /></Portrait>}
     </>
   );
 };
@@ -293,10 +304,10 @@ export const Wide: React.FC = () => {
           {mode === 'carousel' && <Carousel t={t} f={f} />}
           {mode === 'thirds' && <Chorus {...p} />}
           {mode === 'satellites' && <Chorus {...p} expanded />}
-          {(mode === 'quiet' || mode === 'closing') && <Quiet {...p} />}
+          {mode === 'quiet' && <Quiet {...p} />}
           {mode === 'recall' && <Recall {...p} />}
           {mode === 'network' && <Network {...p} />}
-          {mode === 'devices' && <Devices {...p} />}
+          {(mode === 'devices' || mode === 'closing') && <Devices {...p} />}
           {chorus && mode !== 'network' && sh.kind !== 'grid' && <Storms t={t} w={W} y0={10} lanes={1} />}
           <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,7,12,0) 63%, rgba(8,7,12,.9) 100%)', pointerEvents: 'none'}} />
           <Lyrics t={t} wide />
