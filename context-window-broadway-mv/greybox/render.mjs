@@ -1,0 +1,12 @@
+// Films every clip twice in one pass: clean/ID.mp4 (reference for the video model) and seg/ID.mp4 (labelled). node render.mjs ID,ID,...
+import {createServer} from 'node:http';import {readFileSync,mkdirSync} from 'node:fs';import {spawn} from 'node:child_process';import {createRequire} from 'node:module';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';
+const dir=dirname(fileURLToPath(import.meta.url)),{chromium}=createRequire(join(dir,'x.js'))('playwright-core');const ids=process.argv[2].split(','),shots=JSON.parse(readFileSync(join(dir,'shots.json')));mkdirSync(join(dir,'clean'),{recursive:true});mkdirSync(join(dir,'seg'),{recursive:true});
+const srv=createServer((q,r)=>{try{const p=q.url.split('?')[0];r.setHeader('content-type',p.endsWith('.js')?'text/javascript':'text/html');r.end(readFileSync(join(dir,p)))}catch{r.statusCode=404;r.end()}}).listen(0);
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-sandbox','--ignore-gpu-blocklist','--use-angle=swiftshader','--enable-unsafe-swiftshader','--use-gl=angle']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(()=>{window.PREVIS=true});
+await p.route(/three@[^/]+\/(.+)$/,r=>r.fulfill({body:readFileSync(join(dir,'node_modules/three',/three@[^/]+\/(.+)$/.exec(r.request().url())[1])),contentType:'text/javascript'}));
+await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?hold&w=1280&h=720`);await p.waitForFunction('window.READY===true');
+const enc=f=>{const x=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','17','-threads','2','-g','48','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',f],{stdio:['pipe','inherit','inherit']});x.done=new Promise(r=>x.on('close',r));return x};
+const w=(e,s)=>e.stdin.write(Buffer.from(s,'base64'))||new Promise(r=>e.stdin.once('drain',r));
+for(const id of ids){const s=shots.find(x=>x.id===id),f0=Math.ceil(s.a*24-.5-1e-6),f1=Math.ceil(s.b*24-.5-1e-6),A=enc(join(dir,'clean',id+'.mp4')),B=enc(join(dir,'seg',id+'.mp4')),t0=Date.now();
+ for(let f=f0;f<f1;f++){const[c,l]=await p.evaluate(t=>window.both(t),(f+.5)/24);await w(A,c);await w(B,l)}A.stdin.end();B.stdin.end();await Promise.all([A.done,B.done]);console.log(id,f1-f0,'frames',((Date.now()-t0)/1000).toFixed(0)+'s')}
+await b.close();srv.close();
