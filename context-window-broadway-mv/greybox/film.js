@@ -19,7 +19,7 @@ const SUNG=[[14.5,16.4],[18,19.8],[21.1,23.2],[23.9,26.2],[29.9,33],[35.6,37.5],
 const sing=(f,t)=>{const on=SUNG.some(([a,b])=>t>=a&&t<=b);f.mouth.scale.y=on?.5+.75*Math.abs(Math.sin(t*9.5)):.25};
 const play=(f,t)=>{f.at(0,0,0,PI/2).sit(.46,.06);const k=i=>Math.sin(beat(t)*PI+i)*.05;f.arms(.16,-1.0+k(0),.16,-1.0+k(1.6),-.52+k(2)*.6,-.52+k(4)*.6)};
 // ballroom step for the park couples: four beats across, four beats back, a half turn at the end of each pass, rise and fall on the beat
-const waltz=(A,B,x,z,t,o={})=>{const{amp=.6,ph=0,dir=1.35}=o,b=beat(t)+ph,q=b-.75*Math.sin(b*2*PI)/(2*PI),w=PI/4,n=Math.floor((q+1)/4),e=ss(q+1-n*4,0,2.2),yaw=dir+PI*(n+e)+.12*Math.sin(b*w),
+const waltz=(A,B,x,z,t,o={})=>{const{amp=.6,ph=0,dir=1.35}=o,b=beat(t)*.5+ph,q=b-.75*Math.sin(b*2*PI)/(2*PI),w=PI/4,n=Math.floor((q+1)/4),e=ss(q+1-n*4,0,2.2),yaw=dir+PI*(n+e)+.12*Math.sin(b*w),
     off=-amp*Math.cos(q*w),v=Math.sin(q*w),dx=Math.sin(dir),dz=Math.cos(dir);
   hold(A,B,x+dx*off,z+dz*off*.8+.16*Math.sin(q*w*2),yaw,t,.4,0);
   const along=v*Math.cos(yaw-dir),st=Math.sin(b*PI),rise=.035*(1-Math.cos(b*2*PI))/2;
