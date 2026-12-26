@@ -47,6 +47,10 @@ sun.position.set(4,8,6);scene.add(hemi,sun,sun.target,spot,spot.target,glow);
  S.allTrees=[...S.trees,...S.treesX].sort((a,b)=>Math.hypot(a.x+4.2,a.z+1)-Math.hypot(b.x+4.2,b.z+1));
  S.allTrees.forEach((t,k)=>branch([t.x,.05,t.z],[0,1,0],1.32*t.s,3,k,t.s));S.lpts=pts;
  S.lights=new T.InstancedMesh(new T.OctahedronGeometry(.034),new T.MeshBasicMaterial(),pts.length);const cs=['#ff9ad0','#7fe7ff','#b7ff9a','#ffd58a'];for(let i=0;i<pts.length;i++)S.lights.setColorAt(i,new T.Color(cs[i%4]));S.lights.frustumCulled=false;scene.add(S.lights)}
+// ---------- the park seen along the bench, looking left (only the 0:38 profile shot sees this side)
+{const g=set('parkSide');for(let i=0;i<30;i++){const z=-14+i;box(g,.1,9,1,mat('#5fb9ec',{glow:1}),-21,4.5,z);box(g,.12,2.3+Math.sin(i*.8)*.4,1,mat('#3f8f58',{glow:1}),-20.9,1.1,z)}
+ for(let i=0;i<14;i++)for(let j=0;j<3;j++){const x=-22+i*2,z=10+j*2;box(g,2,.1,2,(i+j)%2?'#58b04a':'#61ba52',x,-.05,z)}
+ for(const[x,z,s]of[[-12,3.4,1.2],[-7.5,6.2,1.05],[-15,-2.6,1.1]]){const q=grp(g,x,0,z);cyl(q,.13*s,.22*s,2.2*s,'#7a4a2a',0,1.1*s,0);for(const[a,b,c,r]of[[0,2.9,0,1.0],[-.8,2.5,.1,.75],[.85,2.6,-.1,.8],[.2,3.4,.2,.75],[-.4,3.2,-.4,.7]])ico(q,r,r>.8?'#ff9fc4':'#ff86b4',a*s,b*s,c*s).scale.setScalar(s)}}
 export function growPark(front,cut=-99){for(const{o,x,z}of S.grow){const d=Math.hypot(x+3.4,z)*.9,u=front===Infinity?1:outBack(seg(front-d,0,2.2));o.scale.setScalar(x<cut?1e-4:Math.max(1e-4,u))}}
 
 // ---------- the real park at night (he faces -Z on the bench at the origin)

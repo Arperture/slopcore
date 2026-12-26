@@ -12,7 +12,7 @@ const PI=Math.PI,beat=t=>t/BEAT;
 const bg=c=>scene.background=c?new T.Color(c):null;
 const light=(h,s,dir=[4,8,6],sky='#ffffff',gr='#8a8a99')=>{hemi.intensity=h;sun.intensity=s;sun.position.set(...dir);hemi.color.set(sky);hemi.groundColor.set(gr)};
 const show=(...n)=>{for(const k of n)S[k].visible=true};
-const SETS=['piano','darkFloor','sparks','park','wallL','wallR','bits','night','phone','rain','bar','street','car','tower','tvwall','stage','fan','room','parkExt','lights'];
+const SETS=['piano','darkFloor','sparks','park','wallL','wallR','bits','night','phone','rain','bar','street','car','tower','tvwall','stage','fan','room','parkExt','parkSide','lights'];
 
 // sung words, seconds: drives the mouth
 const SUNG=[[14.5,16.4],[18,19.8],[21.1,23.2],[23.9,26.2],[29.9,33],[35.6,37.5],[38.7,39.9],[44.1,47.1],[49.5,53.8],[55.6,57.8],[59.3,65.3],[65.8,68.1],[70.7,71.9],[74.2,76],[77.2,79],[82.3,86.3],[87.9,89.5],[92.7,93.2],[99.1,100.4],[101.4,104.1],[106.2,107.6],[108.9,111.5],[113.3,115.3],[115.7,118.5],[120.1,125],[126.3,128.9],[130.9,132.3],[134.1,135.7],[139.1,142.6],[144,148.9],[151,153.8],[156.9,158.6],[160,162],[164.1,168.6]];
@@ -108,7 +108,8 @@ const X=[
 {t:21,lab:()=>'4',mm:'35 to 28 mm, crane up and back as every tree lights up',ly:'Tell me / Everything',sub:t=>t>26.4?{mm:'same take, she stands, blazer turns into the yellow dress',ly:''}:null,f:oneTake},
 {t:29.3,lab:()=>'4',mm:'same take, tracking right with her',ly:'You said you saw her at park',f:oneTake},
 {t:34.6,lab:()=>'4',mm:'same take, she goes round behind the bench and leans in',ly:"You'd had a bad day",f:oneTake},
-{t:38.1,mm:'50 mm, she leans in at his ear, focus pull past them to the ex in red',ly:'And you said it twice',rack:1,f(t,u){show('park');parkLight();growPark(Infinity);const m=manBench(t,2.75,.35);m.look(-.5,.1);const g=ss(t,41.0,43.4),c=behind(t,lerp(2.02,2.2,g),{lean:1-.3*g,yaw:.12,step:.5*g*(1-ss(t,43,43.4)),ph:t*4});c.look(lerp(.5,.3,g),.18);waltz(C.exRed,C.exM,-.1,-4.6,t,{amp:.3,ph:2});const e=ease(u);shoot([lerp(2.0,1.9,e),1.36,lerp(3.75,3.5,e)],[lerp(2.0,1.85,e),1.16,0],50)}},
+{t:37.6,mm:'60 mm, side on to the bench, rack focus from his face to her singing',ly:'And you said it twice',layers:t=>{const k=ss(t,38.45,39.0);return{b:lerp(8,3.2,k),l:[[[C.cPark.g],(1-k)*6],[[S.bench],lerp(2,2.5,k)],[[C.mPark.g],k*6.5]]}},f(t,u){show('park','parkExt','parkSide');parkLight();growAround(Infinity);couple(0,-3.4,1.9,t);couple(1,-4.6,-5.2,t);
+  const m=manBench(t,2.75,.3);m.look(.3,.1);const c=behind(t,2.12,{lean:1,yaw:.42});c.look(.5,.1);const e=ease(u);shoot([lerp(4.8,4.68,e),1.34,lerp(.78,.72,e)],[2.4,1.3,lerp(-.3,-.36,e)],60)}},
 {t:43.4,mm:'35 mm, slow push in, she crosses behind him with her hands on the bench',ly:'I wrote it down / I held it close',f(t,u){show('park','parkExt','bits');parkLight();growAround(Infinity);couple(0,-1.1,-3.4,t);couple(2,4.6,-5.6,t);manBench(t,2.75);
   const g=ease(seg(t,46.9,49.1)),x=lerp(2.2,3.24,g),w=ss(t,44.0,44.8)*(1-ss(t,46.7,47.4)),e=ss(t,45.5,46.4),mv=Math.sin(PI*seg(t,46.9,49.1)),c=behind(t,x,{lean:.7+.3*ss(t,48,49.1),yaw:.22*mv-.1*g,step:mv,ph:x*PI/.36,wR:1-w});
   const P=new T.Vector3(lerp(x-.36,x-.02,e),lerp(1.2,1.2,e),lerp(-.36,-.5,e));reach(c,'R',P.toArray(),w);c.look(lerp(.35,-.45,g),.2);c.g.updateMatrixWorld(true);const H=c.hR.getWorldPosition(new T.Vector3());
@@ -173,12 +174,13 @@ window.seek=function(t){t=clamp(t,0,DUR-1e-4);const i=idx(t),s=X[i];
   if(s.tv&&t<179.02){A=rtc;rtc.aspect=4/3;reset();heroStage(t);shoot(...STAGECAM(Math.min(t,172)));const vw=Math.round(H*4/3);gl.setViewport(0,0,vw,H);gl.render(scene,rtc);gl.setViewport(0,0,W,H);if(S.tvC.width!==vw){S.tvC.width=vw;S.tvC.height=H}S.tvC.getContext('2d').drawImage(gl.domElement,0,0,vw,H,0,0,vw,H);S.tvT.needsUpdate=true;A=cam}
   A=cam;apply(i,t);gl.render(scene,cam);
   ctx.globalAlpha=1;ctx.filter='none';
-  const so=s.rack?(k=>({fg:[C.mPark.g,C.cPark.g,S.bench],b:(1-k)*7.1,f:k*5}))(ss(t,39.6,40.8)):s.soft&&s.soft(t);
+  const so=s.layers?s.layers(t):s.soft&&s.soft(t);if(so&&!so.l)so.l=[[so.fg,so.f]];
   if(so){ // depth of field: subject and background drawn apart, either can be soft (pixels at 1280 wide)
     const pass=px=>{const v=px*W/1280;if(v>.05)ctx.filter=`blur(${v}px)`;ctx.drawImage(gl.domElement,-W*.012,-H*.012,W*1.024,H*1.024);ctx.filter='none'};
-    so.fg.forEach(o=>o.visible=false);gl.render(scene,cam);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);pass(so.b);
-    so.fg.forEach(o=>o.visible=true);const keep=scene.background;scene.background=null;gl.setClearColor(0,0);const hid=[];const hide=(p)=>{for(const o of p.children){if(!o.visible||o.isLight||so.fg.includes(o))continue;let has=false;o.traverse(x=>{if(so.fg.includes(x))has=true});if(has)hide(o);else{o.visible=false;hid.push(o)}}};hide(scene);
-    gl.render(scene,cam);pass(so.f);hid.forEach(o=>o.visible=true);scene.background=keep}
+    const lay=so.l,every=lay.flatMap(x=>x[0]);every.forEach(o=>o.visible=false);gl.render(scene,cam);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);pass(so.b);
+    const keep=scene.background;scene.background=null;gl.setClearColor(0,0);
+    for(const[fg,px]of lay){fg.forEach(o=>o.visible=true);const hid=[];const hide=p=>{for(const o of p.children){if(!o.visible||o.isLight||fg.includes(o))continue;let has=false;o.traverse(x=>{if(fg.includes(x))has=true});if(has)hide(o);else{o.visible=false;hid.push(o)}}};hide(scene);gl.render(scene,cam);pass(px);hid.forEach(o=>o.visible=true);fg.forEach(o=>o.visible=false)}
+    every.forEach(o=>o.visible=true);scene.background=keep}
   else ctx.drawImage(gl.domElement,0,0);
   if(!CLEAN)overlay(t,i,s);
 };
