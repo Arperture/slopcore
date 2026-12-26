@@ -12,7 +12,7 @@ const PI=Math.PI,beat=t=>t/BEAT;
 const bg=c=>scene.background=c?new T.Color(c):null;
 const light=(h,s,dir=[4,8,6],sky='#ffffff',gr='#8a8a99')=>{hemi.intensity=h;sun.intensity=s;sun.position.set(...dir);hemi.color.set(sky);hemi.groundColor.set(gr)};
 const show=(...n)=>{for(const k of n)S[k].visible=true};
-const SETS=['piano','darkFloor','sparks','park','wallL','wallR','bits','night','phone','rain','bar','street','car','tower','tvwall','stage','fan','room'];
+const SETS=['piano','darkFloor','sparks','park','wallL','wallR','bits','night','phone','rain','bar','street','car','tower','tvwall','stage','fan','room','parkExt','lights'];
 
 // sung words, seconds: drives the mouth
 const SUNG=[[14.5,16.4],[18,19.8],[21.1,23.2],[23.9,26.2],[29.9,33],[35.6,37.5],[38.7,39.9],[44.1,47.1],[49.5,53.8],[55.6,57.8],[59.3,65.3],[65.8,68.1],[70.7,71.9],[74.2,76],[77.2,79],[82.3,86.3],[87.9,89.5],[92.7,93.2],[99.1,100.4],[101.4,104.1],[106.2,107.6],[108.9,111.5],[113.3,115.3],[115.7,118.5],[120.1,125],[126.3,128.9],[130.9,132.3],[134.1,135.7],[139.1,142.6],[144,148.9],[151,153.8],[156.9,158.6],[160,162],[164.1,168.6]];
@@ -62,15 +62,44 @@ function phoneScene(){show('night','phone');light(1.9,1.5,[-6,9,5],'#b4c6ee','#4
 const PH=[.13,1.02,-.44];
 const oneMove=t=>{const p=path([[77,[PH[0],PH[1],PH[2]+.0695]],[78.2,[.17,1.12,-.25]],[79.2,[.27,1.33,-.06]],[81.2,[.42,1.42,.55]],[84,[.42,1.62,1.75]],[88,[.25,2.7,4.3]],[92,[.1,7.2,9.4]],[96,[0,18.5,20.5]],[99.3,[0,28,29]]],t),l=path([[77,PH],[78.2,PH],[79.2,PH],[81.2,[.1,1.02,-.4]],[84,[.02,.95,-.5]],[88,[0,.8,-.6]],[92,[0,.5,-1]],[96,[0,0,-1.5]],[99.3,[0,0,-1.5]]],t);shoot(p,l,35)};
 
+// ---------- shots 4 to 6 as ONE take, 0:21 to 0:38: piano, the park grows around it, she walks to the bench, sits by him, push in
+const PX=-4.9,PZ=-1;
+// ballroom glide: a long slow loop, one full turn every ten seconds, a step every two beats, no stops and no bounce
+const glide=(i,x,z,t,amp=.6)=>{const[A,B]=couples[i],w=2*PI/(BEAT*24),p=t*w+i*2.1,d=i===1?-1:1,yaw=[.4,2.2,4.1][i]+d*p,st=Math.sin(t*PI/(2*BEAT)+i);
+  hold(A,B,x+amp*Math.sin(p),z+.38*Math.sin(p*2),yaw,t,.4,0);
+  for(const[f,k]of[[A,1],[B,-1]]){f.g.position.y+=.012*(1+Math.cos(t*PI/BEAT+i));f.lR.rotation.x=.24*st*k;f.lL.rotation.x=-.24*st*k;f.kR.rotation.x=.14*Math.max(0,st*k);f.kL.rotation.x=.14*Math.max(0,-st*k);f.body.rotation.z=.035*Math.sin(p)*k;f.body.rotation.x=0}
+  A.skirt.rotation.z=-.07*d+.03*Math.sin(t*PI/(2*BEAT));return[A,B]};
+const WALK=[[27.0,[-4.85,-.98]],[27.7,[-4.98,-.3]],[28.45,[-4.35,.42]],[29.4,[-3.3,.74]],[31.2,[-1.25,.82]],[32.8,[.55,.72]],[33.7,[1.55,.52]],[34.1,[1.85,.44]]];
+const wlen=(()=>{const a=[0];let p=path(WALK,27);for(let i=1;i<=300;i++){const q=path(WALK,27+i*7.1/300);a.push(a[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]));p=q}return t=>{const u=clamp((t-27)/7.1)*300,i=Math.min(299,Math.floor(u));return lerp(a[i],a[i+1],u-i)}})();
+const unsit=(f,u,seat,lean)=>{f.sit(seat,lean);f.body.position.y=lerp(seat+.09,.9,u);f.body.rotation.x=lean*(1-u)+.32*Math.sin(u*PI);for(const j of[f.lR,f.lL,f.kR,f.kL])j.rotation.x*=1-u;if(f.skirt){f.skirt.rotation.x*=1-u;f.skirt.scale.set(lerp(.95,1,u),1,lerp(.45,1,u))}};
+const CAMK=[[21,[-3.95,1.15,2.3,-3.95,1.05,-1,35]],[23.4,[-3.8,1.75,3.4,-3.85,1.85,-1,33]],[25.8,[-3.5,1.95,5.5,-3.6,1.95,-1,28]],[27.6,[-3.55,1.75,5.7,-3.6,1.5,-.6,28]],[29.4,[-2.75,1.55,5.6,-2.6,1.25,-.2,29]],[31.2,[-.75,1.5,5.4,-.5,1.2,-.1,31]],[32.8,[1.05,1.45,5.1,1.3,1.12,-.1,33]],[34.2,[2.05,1.4,4.6,2.2,1.05,0,35]],[36,[2.3,1.3,3.45,2.3,1.0,0,38]],[38.15,[2.3,1.25,2.75,2.3,.99,0,42]]];
+function lights(t){show('lights');const L=S.lights,fade=1-.82*ss(t,26.6,29);for(let i=0;i<S.lpts.length;i++){const[x,y,z,k]=S.lpts[i],b=21.25+k*.16+y*.4+rnd(i)*.7,u=ease(seg(t,b,b+1.5)),arc=Math.sin(u*PI)*(.5+rnd(i+77));
+    D.position.set(lerp(PX+1.0+rnd(i+3)*.9,x,u),lerp(1.0,y,u)+arc+Math.sin(t*2+i)*.012,lerp(PZ-.4+rnd(i+9)*.7,z+.25*S.allTrees[k].s,u));D.scale.setScalar(t<b?1e-4:(1+.45*Math.sin(t*4+i))*fade*(u<1?.75:1));D.updateMatrix();L.setMatrixAt(i,D.matrix)}L.instanceMatrix.needsUpdate=true}
+const treeSet=new Map(S.allTrees.map((o,k)=>[o.o,k]));
+function growAround(t){for(const{o,x,z}of[...S.grow,...S.growX]){const k=treeSet.get(o),d=Math.hypot(x-(PX+1.2),(z-PZ)*1.05),b=k!==undefined?23.6+k*.18:o===S.bench?25.2:z<=-8.9&&o.children.length>1&&!treeSet.has(o)&&Math.abs(o.position.z+11)<.01?24.3+Math.abs(x+3.7)*.05:22.3+d*.27,u=ease(seg(t,b,b+(k!==undefined?2:1.5)));const v=Math.max(1e-4,u);if(Math.abs(o.position.z+11)<.01)o.scale.set(1,v,1);else o.scale.setScalar(v)}}
+function oneTake(t){show('piano','park','parkExt');S.darkFloor.visible=t<30;S.piano.position.set(PX,0,PZ);
+  const g=ss(t,23.2,27);light(lerp(1.5,1.9,g),lerp(1.6,1.7,g),mix([3,5,5],[-3,8,7],g),'#ffffff',g>.5?'#b8c0a0':'#8a8a99');bg('#07080c');
+  growAround(t);lights(t);
+  [[-1.75,-3.7],[.95,-4.1],[3.6,-4.7]].forEach(([x,z],i)=>{const k=ss(t,25.3+i*.35,26.7+i*.35);for(const f of glide(i,x,z,t))f.g.scale.multiplyScalar(Math.max(k,.001))});
+  manBench(t).g.scale.multiplyScalar(S.bench.scale.x);
+  const up=ss(t,26.15,27.1),swap=27.0;let c;
+  if(t<swap){c=C.cPiano;c.at(PX,0,PZ,PI/2);unsit(c,up,.46,.06);const k=i=>Math.sin(beat(t)*PI+i)*.05*(1-up),q=1-up;c.arms(.16,-1.0*q-.12*up+k(0),.16,-1.0*q-.12*up+k(1.6),-.52*q+k(2)*.6,-.52*q+k(4)*.6);c.look(-.1-.5*ss(t,24.2,25.6),lerp(.1,-.38,ss(t,22,24.4))*(1-.7*up))}
+  else{c=C.cPark;const p=path(WALK,t),n=path(WALK,Math.min(34.1,t+.22)),m=path(WALK,Math.max(27,t-.22)),head=Math.atan2(n[0]-m[0],n[1]-m[1]),sit=ss(t,34.0,35.1);
+    let yaw=t<27.5?lerp(PI/2,head,ss(t,27,27.5)):head;yaw=lerp(yaw,.16,ss(t,33.2,34.2));const mv=ss(t,27.0,27.5)*(1-ss(t,33.6,34.15));
+    if(t<34){c.at(p[0],0,p[1],yaw);c.walk(wlen(t)*PI/.66,.42*mv);const s=Math.sin(wlen(t)*PI/.66);c.arms(.3,-.3,.3,-.3,-s*.3*mv,s*.3*mv);c.skirt.rotation.z=.05*s*mv;c.skirt.rotation.x=.07*mv;c.skirt.scale.set(1.05,1,1.05);c.look(.12*Math.sin((t-27)*.9)*mv+.35*ss(t,32,33.4),.03)}
+    else{c.at(lerp(p[0],1.8,sit),0,lerp(p[1],-.02,sit),.16);unsit(c,1-sit,.45,.04);c.skirt.rotation.x=-1.32*sit;c.skirt.scale.set(lerp(1.05,.8,sit),lerp(1,.8,sit),lerp(1.05,.36,sit));c.arms(lerp(.3,.05,sit),lerp(-.3,-.8,sit),lerp(.3,.05,sit),lerp(-.3,-.8,sit),-.5*sit,-.5*sit);c.look(lerp(.35,.55,sit),.03+.1*ss(t,35,36.5))}}
+  sing(c,t);
+  // a ribbon of the same lights wraps her as she stands: blazer out, yellow dress in
+  const r=seg(t,26.3,28.1);if(r>0&&r<1){S.bits.visible=true;for(let i=0;i<360;i++){const a=i/360,h=clamp(r*2.2-a*.9),on=h>0&&h<1,th=a*40+t*5,R=.42+.1*Math.sin(i)+.25*Math.max(0,r-.6);D.position.set(c.g.position.x+Math.cos(th)*R,.1+h*1.65,c.g.position.z+Math.sin(th)*R);D.rotation.set(0,th,0);D.scale.setScalar(on?.9*Math.sin(h*PI):1e-4);D.updateMatrix();S.bits.setMatrixAt(i,D.matrix);S.bits.setColorAt(i,new T.Color(['#ffe07a','#ff9ad0','#fff6cf'][i%3]))}D.rotation.set(0,0,0);S.bits.instanceMatrix.needsUpdate=S.bits.instanceColor.needsUpdate=true}
+  const k=path(CAMK,t);shoot(k.slice(0,3),k.slice(3,6),k[6])}
+
 const X=[
 {t:0,mm:'65 mm, slow track to her face',ly:'',f(t,u){show('piano','darkFloor');light(1.5,1.6,[3,5,5]);bg('#07080c');play(C.cPiano,t);C.cPiano.look(0,.3);glow.position.set(.8,1.4,.1);glow.intensity=2;const e=ease(u);shoot([lerp(.55,.25,e),lerp(1.05,1.18,e),lerp(2.5,2.75,e)],[lerp(.42,.2,e),lerp(.95,1.12,e),0],65)}},
 {t:7.2,mm:'24 mm, slow push in',ly:'',f(t,u){show('piano','darkFloor');light(1.6,1.7,[3,6,5]);bg('#07080c');play(C.cPiano,t);C.cPiano.look(0,.3);const z=lerp(9.2,7.4,ease(u));shoot([-.6,1.5,z],[-.6,1.25,0],24)}},
 {t:14.3,mm:'85 mm, very slow push in',ly:"Hi / It's me",f(t,u){show('piano','darkFloor');light(1.4,1.7,[6,5,4]);bg('#07080c');play(C.cPiano,t);sing(C.cPiano,t);C.cPiano.look(0,lerp(.35,-.03,ss(t,14.3,15)));S.stand.rotation.z=-1.25;S.stand.position.y=1.03;const x=lerp(3.6,3.15,u);shoot([x,1.5,.06],[0,1.17,0],85)}},
-{t:21,mm:'35 mm, crane up with the sparks',ly:'Tell me / Everything',f(t,u){show('piano','darkFloor');light(1.5,1.6,[3,5,5]);bg('#07080c');play(C.cPiano,t);sing(C.cPiano,t);sparks(t);const e=ease(u);C.cPiano.look(-.1,lerp(.1,-.5,ss(t,22,25)));shoot([.95,lerp(1.15,2.0,e),lerp(3.3,4.0,e)],[.95,lerp(1.05,1.75,e),0],35)}},
-{t:29.3,mm:'28 mm, arc right with her spin',ly:'You said you saw her at park',f(t,u){show('piano','darkFloor','park');S.piano.position.set(-4.9,0,-1);parkLight();growPark((t-29.35)*4.2,-3.7);allCouples(t);manBench(t).g.scale.multiplyScalar(S.bench.scale.x);for(const[a,b]of couples){const k=outBack(seg(t,31,31.6));a.g.scale.multiplyScalar(Math.max(k,.001));b.g.scale.multiplyScalar(Math.max(k,.001))}
-  const c=C.cPark,e=ease(u);c.at(lerp(-2.4,-.4,e),0,.4,PI/2-e*PI*4+.0-ss(t,33.5,34.6)*PI/2);sing(c,t);c.arms(1.35,-.15,1.35,-.15);c.walk(beat(t)*PI,.25);c.arms(1.35,-.15,1.35,-.15);c.skirt.scale.set(1.25,.92,1.25);
-  const a=lerp(-.32,.26,e);shoot([-1.9+Math.sin(a)*7.4,1.65,Math.cos(a)*7.4],[-1.7+e*.5,1.35,-.4],28)}},
-{t:34.6,mm:'35 mm, track beside her',ly:"You'd had a bad day",f(t,u){show('park');parkLight();growPark(Infinity);allCouples(t);manBench(t);const c=C.cPark,x=lerp(-2.3,.3,u);c.at(x,0,.9,PI/2-.25);c.walk(beat(t)*PI,.42);c.look(.35,.05);sing(c,t);shoot([lerp(-1.0,1.0,u),1.45,6.6],[lerp(-.75,1.25,u),1.15,0],35)}},
+{t:21,lab:()=>'4',mm:'35 to 28 mm, crane up and back as every tree lights up',ly:'Tell me / Everything',sub:t=>t>26.4?{mm:'same take, she stands, blazer turns into the yellow dress',ly:''}:null,f:oneTake},
+{t:29.3,lab:()=>'4',mm:'same take, tracking right with her',ly:'You said you saw her at park',f:oneTake},
+{t:34.6,lab:()=>'4',mm:'same take, push in on the bench',ly:"You'd had a bad day",f:oneTake},
 {t:38.1,mm:'50 mm, focus pull from him to her in red',ly:'And you said it twice',rack:1,f(t,u){show('park');parkLight();growPark(Infinity);const m=manBench(t,2.45,.35);m.look(-.45,.1);waltz(C.exRed,C.exM,.62,-4.6,t,{amp:.42,ph:2});const e=ease(u);shoot([lerp(1.75,1.85,e),1.3,lerp(3.35,3.1,e)],[lerp(2.05,1.95,e),1.12,0],50)}},
 {t:43.4,mm:'35 mm, slow push in',ly:'I wrote it down / I held it close',f(t,u){show('park','bits');parkLight();growPark(Infinity);couple(0,-1.1,-3.4,t);couple(2,3.9,-4.6,t);manBench(t,2.75);const c=C.cPark;c.at(1.45,0,.12,.35);c.look(.45,.25);sing(c,t);const e=ss(t,45.2,46.4);c.arms(lerp(.25,.05,e),lerp(-.3,-2.1,e),.75,-.35,lerp(-.1,-.55,e),-.35);
   for(let i=0;i<360;i++){const k=i/360,on=seg(t,43.8,45.4)>k&&i<220,a=k*PI*3*1.6;D.position.set(lerp(2.68,1.5,k*1.63),1.22+Math.sin(a+t*2)*.12*(1-k)+k*.16,.22+Math.cos(a)*.08);D.scale.setScalar(on?.55:1e-4);D.updateMatrix();S.bits.setMatrixAt(i,D.matrix);S.bits.setColorAt(i,new T.Color('#fff2a0'))}S.bits.instanceMatrix.needsUpdate=S.bits.instanceColor.needsUpdate=true;

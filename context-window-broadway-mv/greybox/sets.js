@@ -28,7 +28,7 @@ sun.position.set(4,8,6);scene.add(hemi,sun,sun.target,spot,spot.target,glow);
  for(let i=0;i<9;i++)for(let j=0;j<8;j++){const x=-8+i*2,z=-10+j*2,q=reg(grp(g,x,0,z),x,z);box(q,2,.1,2,(i+j)%2?'#58b04a':'#61ba52',0,-.05,0)}
  for(let i=0;i<18;i++){const x=-8.5+i,q=reg(grp(g,x,0,-11),x,-9),h=9;box(q,1,h,.1,mat('#5fb9ec',{glow:1}),0,h/2,0);box(q,1,2+Math.sin(i*.8)*.5,.12,mat('#3f8f58',{glow:1}),0,1,.05);if(i%6===2)for(const d of[0,1])box(q,1,.7-d*.2,.12,mat('#ffffff',{glow:1}),0,5.6+d*.45,.04)}
  for(let i=0;i<26;i++){const u=i/25,x=-7+u*13,z=2.2-Math.sin(u*2.6)*1.0-(u<.35?(.35-u)*14:0);const q=reg(grp(g,x,0,z),x,z);const s=cyl(q,.72,.72,.03,'#d9c19a',0,.012+i*.0004,0,9);s.rotation.y=i}
- const tree=(x,z,s)=>{const q=reg(grp(g,x,0,z),x,z);cyl(q,.13*s,.22*s,2.2*s,'#7a4a2a',0,1.1*s,0);for(const[a,b,c,r]of[[0,2.9,0,1.0],[-.8,2.5,.1,.75],[.85,2.6,-.1,.8],[.2,3.4,.2,.75],[-.4,3.2,-.4,.7]])ico(q,r,r>.8?'#ff9fc4':'#ff86b4',a*s,b*s,c*s).scale.setScalar(s)};
+ S.trees=[];const tree=(x,z,s)=>{const q=reg(grp(g,x,0,z),x,z);S.trees.push({o:q,x,z,s});cyl(q,.13*s,.22*s,2.2*s,'#7a4a2a',0,1.1*s,0);for(const[a,b,c,r]of[[0,2.9,0,1.0],[-.8,2.5,.1,.75],[.85,2.6,-.1,.8],[.2,3.4,.2,.75],[-.4,3.2,-.4,.7]])ico(q,r,r>.8?'#ff9fc4':'#ff86b4',a*s,b*s,c*s).scale.setScalar(s)};
  tree(4.4,-2.2,1.35);tree(-5.6,-4.5,1.1);tree(-1.6,-9.3,.9);tree(6.6,-7,1.1);tree(1.9,-9.6,.85);tree(-8,-8.5,1);
  const wat=reg(grp(g,-1,0,-7.6),-1,-7.6);box(wat,13,.04,1.5,'#3aa0c8',1,.01,0);
  const br=reg(grp(g,-2.6,0,-6.6),-2.6,-6.6);for(let i=0;i<9;i++){const u=(i-4)/4,y=.5*(1-u*u);box(br,.42,.08,1.5,'#e9e4d8',u*1.7,y,0);for(const z of[-.72,.72]){box(br,.06,.75,.06,'#ffffff',u*1.7,y+.4,z);const r=box(br,.46,.07,.07,'#ffffff',u*1.7,y+.78,z);r.rotation.z=-u*.5}}
@@ -38,6 +38,15 @@ sun.position.set(4,8,6);scene.add(hemi,sun,sun.target,spot,spot.target,glow);
  S.frame=grp(g);const o=[-9,-.1,-11.1],e=[9,9,5];for(const y of[0,1])for(const z of[0,1])bar(S.frame,[o[0],y?e[1]:o[1],z?e[2]:o[2]],[e[0],y?e[1]:o[1],z?e[2]:o[2]],.07,mat('#ffb25a',{glow:1}));for(const x of[0,1])for(const z of[0,1])bar(S.frame,[x?e[0]:o[0],o[1],z?e[2]:o[2]],[x?e[0]:o[0],e[1],z?e[2]:o[2]],.07,mat('#ffb25a',{glow:1}));for(const x of[0,1])for(const y of[0,1])bar(S.frame,[x?e[0]:o[0],y?e[1]:o[1],o[2]],[x?e[0]:o[0],y?e[1]:o[1],e[2]],.07,mat('#ffb25a',{glow:1}));
  S.wallL=grp(scene);S.wallR=grp(scene);for(const q of[S.wallL,S.wallR]){box(q,.12,5,3,mat('#bfefff',{glow:1,op:.4}),0,2.4,0);for(const z of[-1.5,1.5])box(q,.13,5,.03,mat('#ffe2a0',{glow:1}),0,2.4,z)}
  S.bits=new T.InstancedMesh(new T.BoxGeometry(.05,.05,.05),new T.MeshBasicMaterial(),360);S.bits.frustumCulled=false;scene.add(S.bits)}
+// ---------- one-take park: the lawn and sky carry on past the diorama, and every tree has a twin made of lights
+{const g=set('parkExt');S.growX=[];const reg=(o,x,z)=>{S.growX.push({o,x,z});return o};
+ for(let i=0;i<20;i++)for(let j=0;j<10;j++){const x=-22+i*2,z=-10+j*2;if(x>=-8&&x<=8&&z<=4)continue;const q=reg(grp(g,x,0,z),x,z);box(q,2,.1,2,(i+j)%2?'#58b04a':'#61ba52',0,-.05,0)}
+ for(let i=-14;i<27;i++){if(i>=0&&i<18)continue;const x=-8.5+i,q=reg(grp(g,x,0,-11),x,-9),h=9;box(q,1,h,.1,mat('#5fb9ec',{glow:1}),0,h/2,0);box(q,1,2+Math.sin(i*.8)*.5,.12,mat('#3f8f58',{glow:1}),0,1,.05);if((i+18)%6===2)for(const d of[0,1])box(q,1,.7-d*.2,.12,mat('#ffffff',{glow:1}),0,5.6+d*.45,.04)}
+ S.treesX=[];for(const[x,z,s]of[[-10.6,-5.6,1.15],[-13.5,-9.2,1],[9.8,-8.8,1]]){const q=reg(grp(g,x,0,z),x,z);S.treesX.push({o:q,x,z,s});cyl(q,.13*s,.22*s,2.2*s,'#7a4a2a',0,1.1*s,0);for(const[a,b,c,r]of[[0,2.9,0,1.0],[-.8,2.5,.1,.75],[.85,2.6,-.1,.8],[.2,3.4,.2,.75],[-.4,3.2,-.4,.7]])ico(q,r,r>.8?'#ff9fc4':'#ff86b4',a*s,b*s,c*s).scale.setScalar(s)}
+ const pts=[];const branch=(p,d,l,n,k,s)=>{for(let i=0;i<=8;i++)pts.push([p[0]+d[0]*l*i/8,p[1]+d[1]*l*i/8,p[2]+d[2]*l*i/8,k,s]);if(!n)return;const e=[p[0]+d[0]*l,p[1]+d[1]*l,p[2]+d[2]*l];for(const a of[-.65,.05,.6]){const c=Math.cos(a),q=Math.sin(a);branch(e,[d[0]*c-d[1]*q,d[0]*q+d[1]*c,d[2]+(rnd(l*99+a+k)-.5)*.5],l*.68,n-1,k,s)}};
+ S.allTrees=[...S.trees,...S.treesX].sort((a,b)=>Math.hypot(a.x+4.2,a.z+1)-Math.hypot(b.x+4.2,b.z+1));
+ S.allTrees.forEach((t,k)=>branch([t.x,.05,t.z],[0,1,0],1.32*t.s,3,k,t.s));S.lpts=pts;
+ S.lights=new T.InstancedMesh(new T.OctahedronGeometry(.034),new T.MeshBasicMaterial(),pts.length);const cs=['#ff9ad0','#7fe7ff','#b7ff9a','#ffd58a'];for(let i=0;i<pts.length;i++)S.lights.setColorAt(i,new T.Color(cs[i%4]));S.lights.frustumCulled=false;scene.add(S.lights)}
 export function growPark(front,cut=-99){for(const{o,x,z}of S.grow){const d=Math.hypot(x+3.4,z)*.9,u=front===Infinity?1:outBack(seg(front-d,0,2.2));o.scale.setScalar(x<cut?1e-4:Math.max(1e-4,u))}}
 
 // ---------- the real park at night (he faces -Z on the bench at the origin)
