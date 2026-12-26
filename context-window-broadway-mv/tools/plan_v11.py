@@ -31,12 +31,12 @@ clip('09-10',49.2,59.5,11,'E_shots09-10',[('09-new','the look of the first shot'
 
 0.0 to 6.3 seconds, first shot: she stands behind the bench at his shoulder and sings "How can I hold on right now" from 0.3 to 4.6 seconds. She reaches out to lay her hand on his shoulder, and the hand passes straight through it as if one of them were made of light. She looks at her hand. He feels nothing. The camera pushes in. Hard cut at 6.3 seconds.
 
-6.3 to 10.3 seconds, second shot: close-up of her face past his blurred shoulder at the left edge. She has reached the right end of the bench, both hands on the rail, and there is no more bench. She sings "I'm running out of room" from 6.4 to 8.6 seconds straight to us, worried, then closes her mouth. The camera pushes in slowly.''')
+6.3 to 10.3 seconds, second shot: close-up of her face past his blurred shoulder at the left edge. She has reached the right end of the bench, both hands on the rail, and there is no more bench. She sings "I'm running out of room" from 6.4 to 8.6 seconds straight to us, worried, then closes her mouth. At 10.1 seconds she starts to sing "The". The camera pushes in slowly.''')
 clip('11-cube',59.5,70.3,11,'F1_shot11_cube',[('11a','the look at the start and in the middle: the park as a glowing cube in space'),('11b','the look at the end: the white wireframe world')]+SHEETS,f'''One continuous camera move with no cuts, out into black space and back in. A Technicolor park turns out to be a hologram inside a glowing cube, and it comes apart.
 
 {PARK} The park is a block of ground with a sky backdrop at the back, held inside a cube drawn with thin glowing orange lines. Everything outside the cube is black empty space. {CL} {DRESS} {MAN1} {UNSEEN} He stays seated, head low. Three couples in coral, violet and peach waltz slowly at the back.
 
-0.0 to 2.3 seconds: Claudia stands behind the right end of the bench, hands on its rail, and sings "window's getting small" from 0.0 to 1.8 seconds. The camera flies backward very fast, out through the open front of the cube, until the cube is small in the middle of the darkness.
+0.0 to 2.3 seconds: Claudia stands behind the right end of the bench, hands on its rail, and sings "window's getting small" from 0.0 to 3.6 seconds, holding the last word. The camera flies backward very fast, out through the open front of the cube, until the cube is small in the middle of the darkness.
 
 2.3 to 3.6 seconds: the cube floats and turns slowly, always in the same direction. It keeps turning through the whole shot.
 
