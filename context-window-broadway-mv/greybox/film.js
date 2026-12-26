@@ -1,6 +1,7 @@
 // The film: 36 shots, one function each. Everything is a function of song time.
 import {T,clamp,lerp,seg,ease,ss,mix,rnd,outBack,BEAT,hold} from './kit.js';
 import {scene,S,C,all,couples,dancers,hemi,sun,spot,glow,rain,growPark,laptop} from './sets.js';
+import {hologram,solid,dissolve,scatter} from './holo.js';
 const q=new URLSearchParams(location.search),W=+q.get('w')||1280,H=+q.get('h')||720,NOLABEL=!!window.PREVIS&&!q.has('labels');let CLEAN=NOLABEL;
 const out=document.getElementById('c');out.width=W;out.height=H;const ctx=out.getContext('2d');
 const gl=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});gl.setPixelRatio(1);gl.setSize(W,H,false);gl.outputColorSpace=T.SRGBColorSpace;
@@ -101,6 +102,26 @@ function oneTake(t){show('piano','park','parkExt');S.darkFloor.visible=t<30;S.pi
   const r=seg(t,26.3,28.1);if(r>0&&r<1){S.bits.visible=true;for(let i=0;i<360;i++){const a=i/360,h=clamp(r*2.2-a*.9),on=h>0&&h<1,th=a*40+t*5,R=.42+.1*Math.sin(i)+.25*Math.max(0,r-.6);D.position.set(c.g.position.x+Math.cos(th)*R,.1+h*1.65,c.g.position.z+Math.sin(th)*R);D.rotation.set(0,th,0);D.scale.setScalar(on?.9*Math.sin(h*PI):1e-4);D.updateMatrix();S.bits.setMatrixAt(i,D.matrix);S.bits.setColorAt(i,new T.Color(['#ffe07a','#ff9ad0','#fff6cf'][i%3]))}D.rotation.set(0,0,0);S.bits.instanceMatrix.needsUpdate=S.bits.instanceColor.needsUpdate=true}
   const k=path(CAMK,t);shoot(k.slice(0,3),k.slice(3,6),k[6])}
 
+// shot 11: the whole park is a hologram cube in black space. Pull out, it turns, push back in while it comes apart and she walks round the bench
+const TURN={trees:64.3,treeSpan:2.3,sky:65.6,ground:68.3,bench:69.0},GONE=[64.5,65.7,66.8],MANGO=68.3,GX=2.3;
+const CUBEWALK=[[62.3,[3.36,-.84]],[63.4,[2.75,-.86]],[64.6,[1.85,-.88]],[65.6,[1.1,-.9]],[66.3,[.72,-.55]],[66.9,[.68,.1]],[67.5,[.95,.72]],[68.4,[1.5,.98]],[69.5,[GX,1.0]]];
+const cubeLen=(()=>{const a=[0];let p=path(CUBEWALK,62.3);for(let i=1;i<=360;i++){const q=path(CUBEWALK,62.3+i*.02);a.push(a[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]));p=q}return t=>{const k=clamp((t-62.3)/.02,0,359.99),i=Math.floor(k);return lerp(a[i],a[i+1],k-i)}})();
+// camera: turn (radians), distance, height, target
+const CUBECAM=[[59.5,[4.4,1.5,2.5,1.15,0]],[60.1,[15,3.6,1.6,2.0,-1.2]],[60.9,[36,8.5,.3,3.7,-2.8]],[61.8,[46,11.5,0,4.1,-3.1]],[62.8,[44,10.8,0,4.0,-3]],[64.2,[21,5.4,.9,2.3,-1.4]],[65.6,[10.2,2.9,1.7,1.35,-.5]],[67.4,[7.0,2.0,1.75,1.12,0]],[70.3,[5.2,1.55,2.35,1.05,.4]]];
+function cube(t){show('park');parkLight();growPark(Infinity);S.frame.visible=true;bg('#000000');hologram(t,TURN);
+  allCouples(t);GONE.forEach((g,i)=>couples[i].forEach(f=>dissolve(f,seg(t,g,g+1.3))));
+  const m=manBench(t);dissolve(m,seg(t,MANGO,MANGO+1.2));
+  scatter(t,[[-1.1,-3.4,GONE[0],['#ff7d66','#79b4ee']],[1.0,-3.0,GONE[1],['#b98ae6','#8f6fc4']],[2.9,-4.6,GONE[2],['#ffb18a','#f08f5a']],[2.75,0,MANGO,['#4b5a34','#3d5a86','#a9adb3']]]);
+  let c;if(t<62.3){c=behind(t,3.36,{lean:.8*(1-ss(t,61.4,62.3)),yaw:-.08,hR:3.06,hL:3.3});c.look(0,-.1)}
+  else{const p=path(CUBEWALK,t),n=path(CUBEWALK,Math.min(69.5,t+.2)),q=path(CUBEWALK,Math.max(62.3,t-.2)),mv=ss(t,62.3,62.9)*(1-ss(t,68.9,69.5)),turn=ss(t,68.9,69.8),head=Math.atan2(n[0]-q[0],n[1]-q[1]);
+    // she turns from facing us to facing left, round the end, then right, and at last to us
+    let yaw=t<63.1?lerp(-.08,-PI/2,ss(t,62.3,63.1)):t<69.3?head:PI/2;if(yaw>PI*.75&&t<66)yaw-=2*PI;if(t>=63.1&&t<63.4)yaw=lerp(-PI/2,yaw,seg(t,63.1,63.4));yaw=lerp(yaw,-.15,turn);
+    c=C.cPark;const ph=cubeLen(t)*PI/.66,s=Math.sin(ph);c.at(p[0],0,p[1],yaw);c.walk(ph,.42*mv);c.arms(.22,-.3,.22,-.3,-s*.3*mv,s*.3*mv);c.skirt.rotation.z=.05*s*mv;c.skirt.rotation.x=.06*mv;
+    reach(c,'L',[clamp(p[0]+.12,1.32,3.3),...RAIL],ss(t,62.4,62.9)*(1-ss(t,65.2,65.7)));
+    const cam=(t<66?1:0)*ss(t,63,63.5)*(1-ss(t,65.2,66));c.look(.75*cam-.35*ss(t,67.4,68)*(1-turn),-.04)}
+  sing(c,t);
+  const k=path(CUBECAM,t),az=lerp(.55,-.42,seg(t,59.5,70.3));shoot([k[2]+Math.sin(az)*k[0],k[1],k[4]+Math.cos(az)*k[0]],[k[2],k[3],k[4]],28)}
+
 const X=[
 {t:0,mm:'65 mm, slow track to her face',ly:'',f(t,u){show('piano','darkFloor');light(1.5,1.6,[3,5,5]);bg('#07080c');play(C.cPiano,t);C.cPiano.look(0,.3);glow.position.set(.8,1.4,.1);glow.intensity=2;const e=ease(u);shoot([lerp(.55,.25,e),lerp(1.05,1.18,e),lerp(2.5,2.75,e)],[lerp(.42,.2,e),lerp(.95,1.12,e),0],65)}},
 {t:7.2,mm:'24 mm, slow push in',ly:'',f(t,u){show('piano','darkFloor');light(1.6,1.7,[3,6,5]);bg('#07080c');play(C.cPiano,t);C.cPiano.look(0,.3);const z=lerp(9.2,7.4,ease(u));shoot([-.6,1.5,z],[-.6,1.25,0],24)}},
@@ -119,11 +140,8 @@ const X=[
   const a=ss(t,50.1,51.3),b=ss(t,51.7,53.1),k=ss(t,54.0,55.2),c=behind(t,3.24,{lean:1,yaw:-.12,wR:1-a*(1-k)});reach(c,'R',[2.98,lerp(1.24,.98,b),lerp(-.16,.02,b)],a*(1-k));c.look(-.5,.22+.1*b);
   const e=ss(t,50.2,53.2);shoot([lerp(2.85,2.95,e),1.4,lerp(3.0,2.35,e)],[lerp(2.85,2.95,e),lerp(1.2,1.16,e),-.2],50)}},
 {t:55.5,mm:'85 mm, push in past his shoulder, she has run out of bench',ly:"I'm running out of room",soft:()=>({fg:[C.mPark.g],f:7,b:0}),f(t,u){show('park','parkExt');parkLight();growAround(Infinity);manBench(t,2.75);const g=ss(t,55.5,57.6),c=behind(t,lerp(3.24,3.36,g),{lean:.8,yaw:-.05,hR:lerp(3.0,3.06,g),hL:3.3});c.look(lerp(-.35,.02,ss(t,55.6,56.4)),lerp(.1,-.22,ss(t,55.6,56.4)));const e=ease(u);shoot([lerp(3.36,3.34,e),1.46,lerp(3.2,2.65,e)],[lerp(3.24,3.27,e),1.38,-.6],85)}},
-{t:59.5,mm:'24 mm, fast pull back',ly:"The window's getting small",f(t,u){show('park');parkLight();growPark(Infinity);S.frame.visible=true;allCouples(t);manBench(t);bg('#000000');const c=behind(t,3.3,{lean:.8*(1-ss(t,59.7,60.6)),yaw:-.08,hR:3.06,wL:1-ss(t,59.7,60.4)});const h=ss(t,59.7,60.6);if(h>0)reach(c,'L',[3.62,1.5,-.4],h);c.look(0,-.1);const e=1-Math.pow(1-u,2.6);shoot([lerp(1.9,-3,e),lerp(1.5,6,e),lerp(3.6,48,e)],[lerp(1.9,0,e),lerp(1.2,4.3,e),-2*e],24)}},
-{t:63.1,mm:'35 mm, pan with her',ly:'Every word you give me / Pushes out another one',f(t,u){show('park','bits');parkLight();growPark(Infinity);manBench(t);const c=C.cPark,x=lerp(-2.4,1.5,u);c.at(x,0,.3,PI/2-.5);c.walk(beat(t)*PI,.4);sing(c,t);c.arms(.3,-.4,.9,-.25,0,-.7);c.look(-.4,0);let n=0;
-  [[-1.2,-1.7],[.9,-1.5],[2.9,-1.7]].forEach(([px,pz],i)=>{const go=[64.7,66.6,68.7][i],k=seg(t,go,go+.9);couple(i,px,pz,t);for(const f of couples[i]){f.g.scale.multiplyScalar(1);if(k>0){f.g.scale.y*=Math.max(.001,1-k);f.g.scale.x*=1-k*.5;f.g.scale.z*=1-k*.5}if(k>=1)f.g.visible=false}
-   for(let j=0;j<120;j++){const v=seg(t,go+rnd(j)*.5,go+.9+rnd(j+50)*1.3),h=rnd(j+99)*1.7;D.position.set(px+(rnd(j+7)-.5)*.9+v*(rnd(j+70)-.2)*1.6,h+v*1.4,pz+(rnd(j+31)-.5)*.5);D.scale.setScalar(v>0&&v<1?(1-v)*1.4:1e-4);D.updateMatrix();S.bits.setMatrixAt(n,D.matrix);S.bits.setColorAt(n++,new T.Color([['#ff7d66','#79b4ee'],['#b98ae6','#8f6fc4'],['#ffb18a','#f08f5a']][i][j%2]))}});S.bits.instanceMatrix.needsUpdate=S.bits.instanceColor.needsUpdate=true;
-  shoot([.2,1.45,5.6],[lerp(-1.2,1.7,ease(u)),1.15,-.5],35)}},
+{t:59.5,lab:()=>'11',mm:'28 mm, one move: pull out, the cube turns slowly in space',ly:"The window's getting small",f:cube},
+{t:63.1,lab:()=>'11',mm:'same move, pushing back in as the park comes apart',ly:'Every word you give me / Pushes out another one',f:cube},
 {t:70.3,mm:'40 mm, push in',ly:"I'm trying",f:glass},
 {t:77,mm:'35 mm, one move: back through the glass, over his back, up',ly:'To keep you in the chat',phone:1,f(t){phoneScene();oneMove(t)}},
 {t:83,mm:'35 mm, same move',ly:'If I can hold all of it / Tell me again',phone:1,f(t){phoneScene();oneMove(t)}},
@@ -157,14 +175,14 @@ const X=[
 {t:178.6,mm:'28 mm, slow track toward the laptop',ly:'(TV zaps off)',tv:1,f(t,u){roomScene(t);const e=ease(seg(t,179.8,185));shoot([lerp(-.1,.75,e),lerp(1.5,1.2,e),lerp(2.9,1.35,e)],[lerp(.55,1.4,e),lerp(.85,.6,e),-1.6],28)}},
 {t:185,mm:'65 mm, slow push, then hold',ly:'(ring out)',f(t){roomScene(t);light(1.35,1.0,[-6,5,4],'#b4c4ea','#4a3a2c');const e=ease(seg(t,185,190.5));shoot([1.45,lerp(.72,.66,e),lerp(.62,.32,e)],[1.45,lerp(.6,.585,e),-.7],65)}},
 ];
-function glass(t){show('park','wallL','wallR');parkLight();growPark(Infinity);manBench(t);const u=seg(t,70.3,77),c=C.cPark;c.at(0,0,1);sing(c,t);const k=ss(t,70.3,72.6),p=ss(t,72.4,77),b=Math.sin(t*22)*.012*k,o=lerp(.3,1.5,k)-p*.85+b,ez=p*1.35;c.arms(o,0,o,0);c.eR.rotation.z=-ez;c.eL.rotation.z=ez;c.eR.rotation.x=c.eL.rotation.x=-.2*p;
-  const reach=(.215+.28*Math.sin(1.5-p*.85)+.31*Math.sin(1.5-p*.85+ez))*.96+.08,x=Math.max(reach,lerp(2.4,.78,ss(t,70.3,72.6)));S.wallL.position.set(-x,0,1);S.wallR.position.set(x,0,1);c.look(0,-.05);shoot([0,1.42,1+lerp(3.7,2.75,ease(u))],[0,1.22,1],40)}
+function glass(t){show('park','wallL','wallR');parkLight();growPark(Infinity);bg('#000000');hologram(t,{trees:0,treeSpan:0,sky:0,ground:0,bench:0});const u=seg(t,70.3,77),c=C.cPark;c.at(GX,0,1);sing(c,t);const k=ss(t,70.3,72.6),p=ss(t,72.4,77),b=Math.sin(t*22)*.012*k,o=lerp(.3,1.5,k)-p*.85+b,ez=p*1.35;c.arms(o,0,o,0);c.eR.rotation.z=-ez;c.eL.rotation.z=ez;c.eR.rotation.x=c.eL.rotation.x=-.2*p;
+  const reach=(.215+.28*Math.sin(1.5-p*.85)+.31*Math.sin(1.5-p*.85+ez))*.96+.08,x=Math.max(reach,lerp(2.4,.78,ss(t,70.3,72.6)));S.wallL.position.set(GX-x,0,1);S.wallR.position.set(GX+x,0,1);c.look(0,-.05);shoot([GX,1.42,1+lerp(3.7,2.75,ease(u))],[GX,1.22,1],40)}
 let glitch=0;
 // the ex's keys
 {const k=new T.Group();const m=new T.MeshBasicMaterial({color:'#ffffff'});for(let i=0;i<3;i++){const b=new T.Mesh(new T.BoxGeometry(.018,.09,.012),m);b.position.set((i-1)*.02,-.07,0);b.rotation.z=(i-1)*.3;k.add(b)}k.position.y=-.32;k.scale.setScalar(1.7);C.exNoir.eR.add(k);S.keys=k}
 export const DUR=193;const T0=X.map(s=>s.t);
 const idx=t=>{let i=0;while(i<X.length-1&&t>=T0[i+1]-1e-6)i++;return i};
-function reset(){for(const n of SETS)S[n].visible=false;for(const f of all)f.reset();S.piano.position.set(0,0,0);S.frame.visible=false;S.keys.visible=false;S.exitWall.visible=S.counter.visible=true;spot.intensity=0;glow.intensity=0;glow.color.set('#ffb060');C.cGown.skirt.visible=true;S.barDoor.rotation.y=0;glitch=0;scene.overrideMaterial=null;S.riser.visible=false;S.stand.rotation.z=-.3;S.stand.position.y=1.11}
+function reset(){solid();for(const n of SETS)S[n].visible=false;for(const f of all)f.reset();S.piano.position.set(0,0,0);S.frame.visible=false;S.keys.visible=false;S.exitWall.visible=S.counter.visible=true;spot.intensity=0;glow.intensity=0;glow.color.set('#ffb060');C.cGown.skirt.visible=true;S.barDoor.rotation.y=0;glitch=0;scene.overrideMaterial=null;S.riser.visible=false;S.stand.rotation.z=-.3;S.stand.position.y=1.11}
 function apply(i,t){reset();const s=X[i],e=i<X.length-1?T0[i+1]:DUR;s.f(t,clamp((t-s.t)/(e-s.t)))}
 const small=document.createElement('canvas'),sc=small.getContext('2d');small.width=W/4;small.height=H/4;
 let phoneKey=null;
