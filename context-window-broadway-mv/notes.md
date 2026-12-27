@@ -112,3 +112,6 @@ Budget: 222 Higgsfield credits, 6,480 Kie credits.
 - Still 27: straight floor lines removed by hand to match the fixed floor (old one in final-stills/alternates).
 - H (HappyWan, Kie task): fbb2d16b4627d23a9042f6056905e0b7
 - Rough cut 1 (2026-12-24): rough-cut/. All 16 clips + L1 H3 retake, trimmed to song times. Free fixes: E close-up background replaced (matte + still 10), J/K ex in grey, J star clip removed in profile, P brightened + laptop text.
+
+## To do in the video stage
+- Shots 14-16 (1:17-1:39, 22 s): remake as ONE take. The rough cuts join two clips at 1:31.5 and the seam shows (light turns bluer). The phone picture at the start must show the wireframe walls scene (greybox v11). Quoted 2026-12-27: Seedance 2.6 Flash 1080p 66 credits (first choice), HappyWan 88. The prompt in prompts/greybox-v11/14-15-phone.txt covers only the first 14.5 s and needs the rest of the rise added.
