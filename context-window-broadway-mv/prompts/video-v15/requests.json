@@ -1,0 +1,413 @@
+{
+ "requests": [
+  {
+   "index": 1,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look at the start. Image reference 2 is the look at 9 seconds. Image reference 3 is the look at the end. Image reference 4 is a character sheet, only for Claudia. Image reference 5 is a character sheet, only for the man. Character sheets are never shown as a shot. White squares in the sky of the rough animation stand for small painted clouds.\n\nOne continuous tracking shot with no cuts. A singer at a grand piano in a dark empty space, and a Technicolor park grows around her out of lights.\n\nThis is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. At the piano she wears a long pearl-silver satin coat over a black turtleneck. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. He never notices her: he does not look at her, turn to her or react to her.\n\n0.0 to 5.3 seconds: she plays the piano in profile and sings \"Tell me\" from 0.1 to 2.2 seconds and \"Everything\" from 2.9 to 5.2 seconds. Small colored lights rise from the open piano and draw one glowing tree after another, until every tree in the park is drawn in lights. The lights turn into real blossom trees. Grass spreads under and around the piano, then the path, water, bridge, bushes, bench and sky. The camera cranes up and back.\n\n5.3 to 7.0 seconds: she stands up from the piano. A ribbon of the same lights winds around her once, and her silver coat becomes a yellow 1950s day dress with short sleeves, a full skirt and a white belt. The piano stays where it is.\n\n7.0 to 13.3 seconds: she walks to the right along the grass and the camera tracks sideways with her at the same speed. The piano leaves the picture on the left. She sings \"You said you saw her at park\" from 8.9 to 12.0 seconds. Three couples in 1950s clothes in coral, violet and peach glide across the grass behind her in a slow, smooth ballroom waltz, travelling and turning. No jive, no bouncing, no kicks.\n\n13.3 to 16.6 seconds: she walks around the back of a white park bench where the man already sits, head low. She stands behind the bench, rests both hands on its top rail and leans in beside him, singing \"You'd had a bad day\" from 14.6 to 16.5 seconds. The camera pushes in on the two of them.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 17,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "f2aabeed-de2e-42fb-91b4-91fe736d7e54",
+      "role": "video_references"
+     },
+     {
+      "value": "ba2e9b86-88b0-4107-8936-0e07d77e28b7",
+      "role": "image_references"
+     },
+     {
+      "value": "e32800b8-2efe-41cf-b8e5-9987b3c9c8e5",
+      "role": "image_references"
+     },
+     {
+      "value": "7de8c321-0c55-47da-8bb2-2d1ad528a6b2",
+      "role": "image_references"
+     },
+     {
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008",
+      "role": "image_references"
+     },
+     {
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0",
+      "role": "image_references"
+     },
+     {
+      "value": "1315a314-d6b9-4aff-a214-3f451f165566",
+      "role": "audio_references"
+     }
+    ],
+    "model": "seedance_2_6_flash",
+    "mode": "omni_reference",
+    "resolution": "1080p",
+    "generate_audio": true
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for Claudia. Image reference 4 is a character sheet, only for the man. Character sheets are never shown as a shot. White squares in the sky of the rough animation stand for small painted clouds.\n\nTwo shots, joined by one hard cut, in a Technicolor park.\n\nThis is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. He never notices her: he does not look at her, turn to her or react to her.\n\n0.0 to 5.8 seconds, first shot: the camera is beside the bench at the height of his shoulder, looking slightly up. The man is in profile, large, at the left. Claudia stands behind the bench, hands on its top rail, leaning in, her face visible behind him. The focus starts on his face and she is soft. From 0.9 to 1.4 seconds the focus pulls to her face and he becomes soft. She sings \"And you said it twice\" from 1.1 to 2.3 seconds, then closes her mouth and watches him. Hard cut at 5.8 seconds.\n\n5.8 to 11.6 seconds, second shot: from the front, both of them, she behind the bench and he seated. A thin ribbon of golden light floats out from the side of his head and curls into her hand. She sings \"I wrote it down\" from 6.5 to 7.5 seconds and \"I held it close\" from 8.0 to 9.5 seconds, bringing the light to her heart. Then she walks behind him to the right end of the bench, one hand sliding along the rail. Two couples glide in a slow ballroom waltz far behind. The camera pushes in slowly.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 12,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "fe01e18a-7778-409e-b074-002f862c3a77",
+      "role": "video_references"
+     },
+     {
+      "value": "12fbc702-8e3a-4ca4-989b-344a81dc96cf",
+      "role": "image_references"
+     },
+     {
+      "value": "a1a85e1b-d4b7-42a4-8b3b-7aeda463adcf",
+      "role": "image_references"
+     },
+     {
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008",
+      "role": "image_references"
+     },
+     {
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0",
+      "role": "image_references"
+     },
+     {
+      "value": "33d1fd5a-b8f8-4219-93a7-109050d6167a",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for Claudia. Image reference 4 is a character sheet, only for the man. Character sheets are never shown as a shot. White squares in the sky of the rough animation stand for small painted clouds.\n\nTwo shots, joined by one hard cut, in a Technicolor park.\n\nThis is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. He never notices her: he does not look at her, turn to her or react to her.\n\n0.0 to 6.3 seconds, first shot: she stands behind the bench at his shoulder and sings \"How can I hold on right now\" from 0.3 to 4.6 seconds. She reaches out to lay her hand on his shoulder, and the hand passes straight through it as if one of them were made of light. She looks at her hand. He feels nothing. The camera pushes in. Hard cut at 6.3 seconds.\n\n6.3 to 10.3 seconds, second shot: close-up of her face past his blurred shoulder at the left edge. She has reached the right end of the bench, both hands on the rail, and there is no more bench. She sings \"I'm running out of room\" from 6.4 to 8.6 seconds straight to us, worried, then closes her mouth. At 10.1 seconds she starts to sing \"The\". The camera pushes in slowly.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 11,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "e7d8f751-5026-4d2b-ad87-b05a7a02b036",
+      "role": "video_references"
+     },
+     {
+      "value": "ebac250f-e507-4b4c-97c3-95db0d08170d",
+      "role": "image_references"
+     },
+     {
+      "value": "2d8680d9-36f2-45c5-9df6-27ff783ece22",
+      "role": "image_references"
+     },
+     {
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008",
+      "role": "image_references"
+     },
+     {
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0",
+      "role": "image_references"
+     },
+     {
+      "value": "e819eac0-d258-42d3-bfa5-29c088178cc5",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look at the start and in the middle: the park as a glowing cube in space. Image reference 2 is the look at the end: the white wireframe world. Image reference 3 is a character sheet, only for Claudia. Image reference 4 is a character sheet, only for the man. Character sheets are never shown as a shot. White squares in the sky of the rough animation stand for small painted clouds.\n\nOne continuous camera move with no cuts, out into black space and back in. A Technicolor park turns out to be a hologram inside a glowing cube, and it comes apart.\n\nThis is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. The park is a block of ground with a sky backdrop at the back, held inside a cube drawn with thin glowing orange lines. Everything outside the cube is black empty space. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. He never notices her: he does not look at her, turn to her or react to her. He stays seated, head low. Three couples in coral, violet and peach waltz slowly at the back.\n\n0.0 to 2.3 seconds: Claudia stands behind the right end of the bench, hands on its rail, and sings \"window's getting small\" from 0.0 to 3.6 seconds, holding the last word. The camera flies backward very fast, out through the open front of the cube, until the cube is small in the middle of the darkness.\n\n2.3 to 3.6 seconds: the cube floats and turns slowly, always in the same direction. It keeps turning through the whole shot.\n\n3.6 to 7.0 seconds: the camera moves steadily back in, into the park. Claudia walks to the left behind the bench, one hand sliding along its rail, singing \"Every word you give me\" from 3.7 to 5.8 seconds. The couples dissolve into digital noise, one couple after another: the coral couple at 5.0 seconds, the violet couple at 6.2 seconds, the peach couple at 7.3 seconds. Each body breaks into small square pixels of black, white and its own color, and the pixels drift away into space. The blossom trees flicker like a bad signal and vanish, one after another, from 4.8 to 7.0 seconds. The sky goes out in vertical strips and leaves black.\n\n7.0 to 9.0 seconds: she walks around the left end of the bench to the front, singing \"Pushes out another one\" from 6.3 to 8.6 seconds. From the back of the park toward us, the ground, the water, the bridge and the round bushes lose their color and become a thin white wireframe on black, like an old computer model: a grid for the ground, white lines for the bridge and bushes. No trees are left.\n\n9.0 to 10.8 seconds: she walks in front of the bench from left to right. As she does, the man dissolves into the same square digital noise and is gone. The bench is empty and turns into white wireframe lines. She stops in front of the middle of the bench and turns to us, mouth closed. Only Claudia stays real and in full color, softly lit so her black hair stands out from the black.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 11,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "f798ee05-7ac2-4b88-ac3c-1a68b5ba46f0",
+      "role": "video_references"
+     },
+     {
+      "value": "506676e8-9f2b-4421-b67b-c768e5f3e9eb",
+      "role": "image_references"
+     },
+     {
+      "value": "a6ced9bc-89d7-474f-928e-252143260ee4",
+      "role": "image_references"
+     },
+     {
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008",
+      "role": "image_references"
+     },
+     {
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0",
+      "role": "image_references"
+     },
+     {
+      "value": "ba609506-196a-47fd-83bd-f6f4a4dc84c7",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the shot. Image reference 2 is a character sheet, only for Claudia. Character sheets are never shown as a shot.\n\nOne shot with no cuts. A woman in full color stands in a black and white wireframe world while two walls of glass close in on her.\n\nClaudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. Real photography of a real woman. Around her everything is black empty space with thin white wireframe lines: a grid for the ground, an empty wireframe park bench right behind her, a wireframe bridge at the left and round wireframe bushes. No trees, no grass, no sky, no other people. A soft light from behind separates her black hair from the black.\n\n0.0 to 6.7 seconds: straight on, Claudia from the knees up in the middle of the picture. Two tall panes of pale glass with bright edges slide in from the left and the right toward her. She puts one palm on each pane and pushes outward, but they keep closing, and her elbows bend. She sings \"I'm trying\" from 0.4 to 1.6 seconds, strains with her mouth closed, then sings again from 3.9 to 5.7 seconds, straight to us. The camera pushes in slowly. By the end only a narrow gap is left around her.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 7,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "1b936f1a-8618-44ed-aa56-77109493cef5",
+      "role": "video_references"
+     },
+     {
+      "value": "13fc0a94-199e-4af2-b593-f3f7f18f4e13",
+      "role": "image_references"
+     },
+     {
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008",
+      "role": "image_references"
+     },
+     {
+      "value": "f506a026-7466-408b-b18b-42339d648877",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "prompt": "The video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look at 3 to 5 seconds. Image reference 2 is the look at 14 seconds. Image reference 3 is the light, wet ground and mood at the end, not the layout. Image reference 4 is a character sheet, only for the man. Image reference 5 is the moving picture that plays on the phone screen. Character sheets are never shown as a shot.\n\nOne continuous shot with no cuts. The camera starts on a phone screen, pulls back over a man's shoulder, over his back, and rises behind him until he is tiny in a huge empty park.\n\nThe man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans. It is dusk in a real present-day city park: cold blue light, wet asphalt path, bare trees, street lamps, damp grass. Real photography, film grain.\n\n0.0 to 1.5 seconds: the picture on a phone fills most of the frame: a small woman with a black bob in a yellow dress between two panes of glass, in a black space with a thin white wireframe ground and bench. 1.5 to 4.5 seconds: the camera pulls straight back and the edges of the phone appear, then his hands holding it, then the side of his face and his shoulder. 4.5 to 8 seconds: it keeps pulling back over his shoulder until we look over his back at his head, his grey hood and the glowing phone. 8 to 14.5 seconds: it keeps moving back and climbs, showing the back of the wooden bench he sits on, alone, then the wet path and the grass around him, looking down more and more. 14.5 to 22 seconds: the same move goes on without a pause, farther back and higher, until we look down at about 45 degrees and he is a tiny figure on the bench in the middle of the park, with wet paths, street lamps with pools of light and bare trees all around. A light rain starts at about 16 seconds. The movement never stops, never cuts and never changes direction, and the light stays the same cold blue dusk from the first moment to the last.\n\nHe sits still, looking at the phone, breathing, his thumb moving once. Nobody else is there. All mouths stay closed.\n\nNatural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 22,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "96e57578-f9f5-4d13-b344-8220e08ae6c2",
+      "role": "video_references"
+     },
+     {
+      "value": "c63475e5-5fd9-4ca4-a54a-e80f53d5d620",
+      "role": "image_references"
+     },
+     {
+      "value": "d5795b73-4ca9-4b1a-84ea-ec48bdd9f3f3",
+      "role": "image_references"
+     },
+     {
+      "value": "fa69f9bc-2806-4456-ae9f-05e0ad373b24",
+      "role": "image_references"
+     },
+     {
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0",
+      "role": "image_references"
+     },
+     {
+      "value": "13fc0a94-199e-4af2-b593-f3f7f18f4e13",
+      "role": "image_references"
+     }
+    ],
+    "model": "seedance_2_5",
+    "mode": "omni_reference",
+    "resolution": "480p",
+    "draft": true,
+    "generate_audio": false
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is the look of the third shot. Image reference 4 is the look of the fourth shot. Image reference 5 is a character sheet, only for Claudia. Image reference 6 is a character sheet, only for the man. Image reference 7 is a character sheet, only for the ex-girlfriend. Character sheets are never shown as a shot.\n\nFour shots, joined by three hard cuts, all in the same small bar. A singer on a little stage, and a couple slow dancing in front of her: a memory that is starting to be forgotten.\n\nThis is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. The couple never look at Claudia.\n\n0.0 to 2.2 seconds, first shot: wide. Claudia stands on the little stage at the microphone and sings \"Your favorite song\" from 0.1 to 1.4 seconds. The man and the ex-girlfriend slow dance close together on the pale dance floor, turning slowly. The camera pushes in slowly. Hard cut at 2.2 seconds.\n\n2.2 to 6.6 seconds, second shot: Claudia at the microphone at the left, in sharp focus, singing \"Was the first part of our exchange\" from 2.4 to 5.1 seconds, then closing her mouth and watching them. The dancing couple turn past at the right, close to the camera, dark and out of focus. Hard cut at 6.6 seconds.\n\n6.6 to 9.7 seconds, third shot: close on the couple. They turn until we look past the back of the man's head at the ex-girlfriend's face. As her face comes around to us from 7.7 to 8.5 seconds, its features melt away. The ex-girlfriend's face is completely smooth, like an unfinished statue or a face rubbed out of a photograph: no eyes, no nose, no mouth. It is quiet and sad, not frightening: no wounds, no gore. From 8.6 seconds her whole body turns into a ghost made of light. The ghost is the same woman in the same dress and the same pose, but see-through and made only of pale white and grey light: fine horizontal scan lines, thin bands that slip sideways for a moment, small square pieces missing, like a broken video signal. No color, no skeleton, nothing frightening. He does not notice and keeps dancing. Claudia is not in this shot; her voice sings \"Your ex's name\" from 7.2 to 8.6 seconds. Hard cut at 9.7 seconds.\n\n9.7 to 14.1 seconds, fourth shot: wider, the camera pushes in slowly. The man goes on slow dancing with the ghost, holding her exactly as he held the woman, turning slowly on the pale dance floor. She gets thinner and thinner, with more and more gaps, but she stays in his arms and never walks away. The door stays shut. He looks down at her, sad. Behind them at the left Claudia sings \"The reason you feel pain\" from 9.9 to 12.5 seconds on the little stage.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "9ad3e865-a20c-4de7-9fa9-ebd71917acd5",
+      "role": "video_references"
+     },
+     {
+      "value": "0c1ffe93-bb22-4a60-925f-4cc928a67337",
+      "role": "image_references"
+     },
+     {
+      "value": "ff48604d-844c-41b9-afbb-8d80984d3f7c",
+      "role": "image_references"
+     },
+     {
+      "value": "22c0a0e5-8273-4f43-aecd-12209244142f",
+      "role": "image_references"
+     },
+     {
+      "value": "29ca6ccb-b1f3-4199-9e10-a1f71f2cd1ea",
+      "role": "image_references"
+     },
+     {
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456",
+      "role": "image_references"
+     },
+     {
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910",
+      "role": "image_references"
+     },
+     {
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391",
+      "role": "image_references"
+     },
+     {
+      "value": "0792c598-9f8c-4485-83a8-dd3953fd7e06",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for Claudia. Image reference 4 is a character sheet, only for the man. Image reference 5 is a character sheet, only for the ex-girlfriend. Character sheets are never shown as a shot.\n\nTwo shots, joined by one hard cut, in the same small bar. A memory scrolls upward out of reach, the way old messages scroll off the top of a chat.\n\nThis is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. The bar has no ceiling, only black above. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. There is only one man and he appears only once in every picture. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. She is only seen as a ghost here. The ghost is the same woman in the same dress and the same pose, but see-through and made only of pale white and grey light: fine horizontal scan lines, thin bands that slip sideways for a moment, small square pieces missing, like a broken video signal. No color, no skeleton, nothing frightening.\n\n0.0 to 2.4 seconds, first shot: wide, straight on. At the right, on a slab of pale parquet with rounded corners set in the floor, the man holds the thin ghost of the ex-girlfriend. At 0.2 seconds the ghost lifts straight up out of his arms in one quick smooth flick, and in a second flick at 0.8 seconds she is gone into the black above, breaking up into small white square specks that drift and fade. By 1.3 seconds he is by himself, his arms still up in the dance hold, holding nobody. At 1.8 seconds the slab he stands on slides up too, carrying him to well above head height. Claudia stands at the left, off the stage, looks up after them and sings \"Is somewhere way up there\" from 0.2 to 2.2 seconds. Hard cut at 2.4 seconds.\n\n2.4 to 6.9 seconds, second shot: from high up, looking down. The man stands alone on the floating slab. Claudia stands on the floor below and looks up. She stretches one arm up toward him and sings \"And I can't scroll back\" from 2.6 to 5.4 seconds. The slab flicks upward at 3.6 and 4.7 seconds, just out of reach of her fingers, and leaves the top of the picture. The man never looks at her. She stays there alone with her arm up, then slowly lowers it.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 7,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "473a3e07-35b8-462b-8e30-9b57771d50db",
+      "role": "video_references"
+     },
+     {
+      "value": "ae550288-ce9b-4789-b7dd-d3dba4253306",
+      "role": "image_references"
+     },
+     {
+      "value": "3eec4f1b-ae8d-42ed-8e0e-c5163cb8ef09",
+      "role": "image_references"
+     },
+     {
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456",
+      "role": "image_references"
+     },
+     {
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910",
+      "role": "image_references"
+     },
+     {
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391",
+      "role": "image_references"
+     },
+     {
+      "value": "293e06e1-8b7f-4e4b-86e9-2fec8b925afa",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look at the start: the empty bar. Image reference 2 is the look in the middle: the stage, gown and dancers appearing out of the black. Image reference 3 is the look at the end: the whole stage. Image reference 4 is a character sheet, Claudia at the start. Image reference 5 is a character sheet, Claudia at the end: face, hair and gown. Character sheets are never shown as a shot.\n\nOne continuous pull back with no cuts, straight on, always moving away from her, never pushing in. A woman stands in an empty black and white bar while the room disappears around her, and then a huge orange and black theatre builds itself around her out of the darkness.\n\nClaudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She is the same woman from first frame to last, in the same place, the centre of the picture.\n\n0.0 to 3.0 seconds: This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. She wears a dark belted trench coat. Nobody else is there. She faces us, full-length, looking around, and sings \"It's gone, it's gone, never coming back\" from 0.1 to 5.0 seconds. One after another, things blink out of existence and leave nothing behind: the bar counter, the microphone, the windows, the tables and lamps, the door, the little stage, the walls, and last the floor. By 3.0 seconds she stands softly lit in total black.\n\n3.0 to 6.3 seconds: color comes into the picture, warm orange. Everything now appears in empty space, piece by piece, the way the bar went. Three thin glowing orange circles light up on the floor around her feet. Stage lamps high above switch on from the middle outward. A flat black floor spreads out from under her. From her feet upward a band of small square orange and white sparks climbs her body from 3.5 to 5.0 seconds: below it the grey trench coat has become the finished gown, and when it passes her face her skin has its natural color. She looks down at the gown, then up. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. Old televisions appear one by one floating in the dark, already switched on, and slide together into a tall wall behind her, from the middle outward. In rows on both sides of her, dancers form out of drifting square specks of white and orange light, settle onto the floor and are already dancing. The dancers are adults in black suits with orange piping, orange belts and black visors, their mouths closed. Black scaffolding and tall orange walls rise at the back and sides. Her arms open wide.\n\n6.3 to 9.0 seconds: everything is finished and solid. The camera keeps pulling back at the same speed and rises a little, revealing how large the stage is, until the whole theatre stage is in the picture inside its gold arch and she is small in the middle of it. She sings \"I'm running out of\" from 6.3 to 8.9 seconds, arms open, the dancers moving together. The stage: a dark industrial theatre, black scaffolding on both sides, a wall of old televisions at the back. The floor is flat polished black wood with thin glowing orange circles set flat in it, all sharing one centre. No platform, riser, step or spokes. The floor and circles are the same before and after every cut. She stands on the floor inside the smallest circle. Real photography, film grain.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 9,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "3072b304-a5a3-460c-acb9-884841948c56",
+      "role": "video_references"
+     },
+     {
+      "value": "5c8806fe-4058-47e2-ac28-ca84b5304b38",
+      "role": "image_references"
+     },
+     {
+      "value": "3a9026cf-032f-4b6a-bccf-34e841e9c6e3",
+      "role": "image_references"
+     },
+     {
+      "value": "5b4b043a-c25c-475a-8e43-f00ccc37f6ee",
+      "role": "image_references"
+     },
+     {
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456",
+      "role": "image_references"
+     },
+     {
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8",
+      "role": "image_references"
+     },
+     {
+      "value": "310e55c0-ab7a-4af0-83fc-b725cfdd6b3c",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for her face, hair and gown. Character sheets are never shown as a shot.\n\nTwo shots of a live-action Broadway number, joined by one hard cut.\n\nClaudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. The dancers are adults in black suits with orange piping, orange belts and black visors, their mouths closed. The stage: a dark industrial theatre, black scaffolding on both sides, a wall of old televisions at the back. The floor is flat polished black wood with thin glowing orange circles set flat in it, all sharing one centre. No platform, riser, step or spokes. The floor and circles are the same before and after every cut. She stands on the floor inside the smallest circle. Real photography, film grain.\n\n0.0 to 3.5 seconds, first shot: she walks forward toward us and the camera moves back ahead of her at the same speed, full-length to the knees. She sings \"The windows\" from 1.9 to 3.3 seconds, one hand near her face, the other arm sweeping out to the side. Behind her the dancers travel forward with her, turning smoothly, without bouncing. Hard cut at 3.5 seconds.\n\n3.5 to 5.7 seconds, second shot: a fast smooth push in to a close-up of her face, the wall of televisions behind her. She looks into the camera and begins to sing \"Every word\" from 5.1 seconds.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "e19575be-da9f-4407-bbac-08c1d5417f7e",
+      "role": "video_references"
+     },
+     {
+      "value": "6072e321-c547-4cee-9736-d86baf07c66b",
+      "role": "image_references"
+     },
+     {
+      "value": "abc6d0b8-6d09-429f-9f8e-659e05e352ee",
+      "role": "image_references"
+     },
+     {
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8",
+      "role": "image_references"
+     },
+     {
+      "value": "cabb2a1b-5f4f-43ca-b404-a8848a9b6a13",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for her face, hair and gown. Character sheets are never shown as a shot.\n\nTwo shots of a live-action Broadway number, joined by one hard cut.\n\nClaudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. The dancers are adults in black suits with orange piping, orange belts and black visors, their mouths closed. The stage: a dark industrial theatre, black scaffolding on both sides, a wall of old televisions at the back. The floor is flat polished black wood with thin glowing orange circles set flat in it, all sharing one centre. No platform, riser, step or spokes. The floor and circles are the same before and after every cut. She stands on the floor inside the smallest circle. Real photography, film grain.\n\n0.0 to 3.6 seconds, first shot: seen from straight above. She is in the centre, her black and orange skirt spread in a full circle, arms open, face up to the camera. She spins clockwise and the skirt turns with her. Around her two rings of dancers stand upright on their feet, arms linked out to the sides, and step around her counterclockwise, the opposite way. The camera turns slowly and comes down a little. She finishes singing \"word you\" by 1.0 second, then closes her mouth. Hard cut at 3.6 seconds.\n\n3.6 to 8.0 seconds, second shot: one smooth push in, straight on, from the waist up to a close-up of her face, ending with her face filling the frame. She stands still in the centre, looks straight into the camera and sings \"Push another out\" from 4.4 to 7.9 seconds, holding the last word. Her arms lift a little on \"push\" and settle again. She stays in sharp focus while everything behind her goes softly out of focus. Behind her the dancers stop being there: one after another, from 4.0 to 6.9 seconds, each one breaks up into small square specks of white and orange digital noise that drift away, until the stage is empty. Behind them the wall of televisions goes out, set by set, each with a short white flash, from the edges of the wall inward, from 4.4 to 7.8 seconds, so the last ones to go dark are the ones around her head. The stage light drops with them and only her face stays lit. No dancer walks off, and nobody is hurt.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "9e4fb322-4d4c-45f8-8f31-1fb49381b95f",
+      "role": "video_references"
+     },
+     {
+      "value": "00833d5a-a547-4d71-a267-4062f7cf15cb",
+      "role": "image_references"
+     },
+     {
+      "value": "92ae9763-f5f4-4057-a5b7-a213040cb4ab",
+      "role": "image_references"
+     },
+     {
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8",
+      "role": "image_references"
+     },
+     {
+      "value": "8bc1eff3-04c3-4d29-a787-6f80d7f10d38",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  }
+ ]
+}

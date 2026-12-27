@@ -2,6 +2,7 @@
 import os,sys
 sys.path.insert(0,os.path.dirname(__file__))
 from plan import STAGE,GOWN,CL,MAN1,PARK,NOIR,EX2,MAN2
+SKY="White squares in the sky of the rough animation stand for small painted clouds."
 DRESS="She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes."
 SHEETS=[('S2','a character sheet, only for Claudia'),('M1','a character sheet, only for the man')]
 UNSEEN="He never notices her: he does not look at her, turn to her or react to her."
@@ -50,11 +51,11 @@ clip('13-walls',70.3,77.0,7,'F2_shot13_walls',[('13-new','the look of the shot')
 {CL} {DRESS} Real photography of a real woman. Around her everything is black empty space with thin white wireframe lines: a grid for the ground, an empty wireframe park bench right behind her, a wireframe bridge at the left and round wireframe bushes. No trees, no grass, no sky, no other people. A soft light from behind separates her black hair from the black.
 
 0.0 to 6.7 seconds: straight on, Claudia from the knees up in the middle of the picture. Two tall panes of pale glass with bright edges slide in from the left and the right toward her. She puts one palm on each pane and pushes outward, but they keep closing, and her elbows bend. She sings "I'm trying" from 0.4 to 1.6 seconds, strains with her mouth closed, then sings again from 3.9 to 5.7 seconds, straight to us. The camera pushes in slowly. By the end only a narrow gap is left around her.''')
-clip('14-15-phone',77.0,91.5,15,'G_shots14-15',[('14-new','the look at 3 to 5 seconds'),('15','the look at the end'),('M1','a character sheet, only for the man'),('13-new','the moving picture that plays on the phone screen')],f'''One continuous shot with no cuts. The camera starts on a phone screen, pulls back over a man's shoulder, over his back, and rises behind him.
+clip('14-16-rise',77.0,99.0,22,'GH_shots14-16',[('14-new','the look at 3 to 5 seconds'),('15','the look at 14 seconds'),('16','the light, wet ground and mood at the end, not the layout'),('M1','a character sheet, only for the man'),('13-new','the moving picture that plays on the phone screen')],f'''One continuous shot with no cuts. The camera starts on a phone screen, pulls back over a man's shoulder, over his back, and rises behind him until he is tiny in a huge empty park.
 
 {MAN1.split(': a present')[0]}. It is dusk in a real present-day city park: cold blue light, wet asphalt path, bare trees, street lamps, damp grass. Real photography, film grain.
 
-0.0 to 1.5 seconds: the picture on a phone fills most of the frame: a small woman with a black bob in a yellow dress between two panes of glass, in a black space with a thin white wireframe ground and bench. 1.5 to 4.5 seconds: the camera pulls straight back and the edges of the phone appear, then his hands holding it, then the side of his face and his shoulder. 4.5 to 8 seconds: it keeps pulling back over his shoulder until we look over his back at his head, his grey hood and the glowing phone. 8 to 14.5 seconds: it keeps moving back and climbs, showing the back of the wooden bench he sits on, alone, then the wet path and the grass around him, looking down more and more. The movement never stops or changes direction.
+0.0 to 1.5 seconds: the picture on a phone fills most of the frame: a small woman with a black bob in a yellow dress between two panes of glass, in a black space with a thin white wireframe ground and bench. 1.5 to 4.5 seconds: the camera pulls straight back and the edges of the phone appear, then his hands holding it, then the side of his face and his shoulder. 4.5 to 8 seconds: it keeps pulling back over his shoulder until we look over his back at his head, his grey hood and the glowing phone. 8 to 14.5 seconds: it keeps moving back and climbs, showing the back of the wooden bench he sits on, alone, then the wet path and the grass around him, looking down more and more. 14.5 to 22 seconds: the same move goes on without a pause, farther back and higher, until we look down at about 45 degrees and he is a tiny figure on the bench in the middle of the park, with wet paths, street lamps with pools of light and bare trees all around. A light rain starts at about 16 seconds. The movement never stops, never cuts and never changes direction, and the light stays the same cold blue dusk from the first moment to the last.
 
 He sits still, looking at the phone, breathing, his thumb moving once. Nobody else is there. All mouths stay closed.''')
 NOIR2=NOIR.replace("Skin, clothes and everything else stay grey","Skin, clothes, lips and everything else stay grey")
@@ -110,7 +111,7 @@ def prompt(id):
     c=V[id];r=' '.join(f'Image reference {i+1} is {x[1]}.' for i,x in enumerate(c['imgs']))
     s='The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\n' if id in SONG else ''
     e='Lip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. ' if id in SONG else ''
-    return f'''{s}The video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. {r} Character sheets are never shown as a shot.
+    return f'''{s}The video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. {r} Character sheets are never shown as a shot.{' '+SKY if id in ('04-one-take','07-08','09-10','11-cube') else ''}
 
 {c['body']}
 
