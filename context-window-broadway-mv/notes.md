@@ -181,3 +181,8 @@ Rough cut 4b with five clips changed (`clips-rc5/`): 21, 23, 25, 27 made on Mini
 Checks: voice in 21, 23 and 27 sits exactly on the song (0 ms). 25 came back with its own music and a re-sung voice; its syllables start within about 0.1 s of the song. TV wall 8 by 6 in every full view. Overhead: Claudia clockwise, dancers counterclockwise (measured).
 Free fixes (`tools/clips-v17/`): 21, the slab rose, then was back on the floor after the cut, so it now stays down until the second shot; 25, the cut to the close-up moved 3 frames earlier onto the beat.
 Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut to the close-up is about 0.45 s later than in the greybox (2:12.96); the couple still wear a slightly different ghost look in 20 (solid) and 21 (see-through).
+
+## Rough cut 6 (2026-12-27)
+- Drew's note at 0:23: hold the shot through the open piano over "tell me", drop the side-on shots, cut straight to the trees. Approved: Seedance 2.6 Flash video_extension, 4 s, 1080p, 12 credits, one take, job 4fd9d75b-615a-4d8d-8a3b-bdbca8de24a7 (made in under 7 min).
+- The join at 0:20.17 is seamless. The model sang 0.57 s late, so the silent lead-in (39 frames) runs in 25 and the words land on the song (measured from its own audio against the song's voice). Three stuck frames redrawn. Tool: tools/clips-rc6/tell_me.py.
+- clips-rc6/B.mp4 = 203 frames, clips-rc6/04.mp4 = the park take from its frame 42. Hard cut at frame 546 (0:22.75), as the light trees start to rise. Everything after is in the same place as in rough cut 5.
