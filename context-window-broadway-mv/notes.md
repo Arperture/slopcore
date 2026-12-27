@@ -128,3 +128,7 @@ Drew approved the 20 stills as they are. Quoted with the greybox clips attached:
 - 04 one take, 17 s (over H3's 15 s limit): Seedance 2.6 Flash 1080p 51, or Seedance 2.5 1080p 272
 - 14-16 park rise, 22 s, Seedance 2.5: 480p draft 66, 720p 154, 1080p 352
 - Greybox v15 clips on Higgsfield (media): 04 cd3362c3-1c58-41d5-a05b-52c13e1b1548, 07-08 9f3f515d-2ff4-4627-ac3d-c90da43dee61, 09-10 32f90a78-731f-45da-af0b-e56875b74739, 11 5ec43e3e-d1ab-4f83-a044-9b142ad21dbc, 13 bb2bf68c-d5b3-489a-91ca-04149c43e422, 14-16 c3a99a98-13b6-4bc8-93b3-ae224e53a308, 17-20 a747df23-b138-4d97-89b2-c04e31bbd12e, 21-22 05d8cf07-3187-4593-8aaf-02b1c3bfd53b, 23-24 1a4313de-8578-470a-a78a-42e0112ad60f, 25-26 418b20d4-3049-4506-b737-99c4585f5df2, 27-28 d9fa9760-0b58-4b5b-a929-ef45723f5bd1
+
+## Greybox v15 video clips (2026-12-27)
+
+Drew approved 289 credits, one take each: 9 clips on MiniMax H3 2K (172), shot 4 on Seedance 2.6 Flash 1080p (51), and a 480p draft of the 22 s rise on Seedance 2.5 (66). The 1080p rise and any redo need another yes. Requests and job ids: `prompts/video-v15/requests.json` and `jobs.json`. The media ids in that request file are the clean ones. The earlier "Greybox v15 clips on Higgsfield (media)" ids have captions burned in and were only for the quote; do not generate from them.
