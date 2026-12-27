@@ -8,9 +8,8 @@ c 07 07-08 279 "" & c 09 09-10 247 "" & c 11 11 259 "" & wait
 c 13 13 161 "" & c 17 17-20 338 "" & c 21 21-22 166 "" & wait
 # The rise draft jumps to another view at 20.58 s: keep the first 20.5 s and slow it to 22 s.
 c 14 14-16 528 "trim=end=20.5,setpts=PTS*22/20.5," & c 23 23-24 216 "" & c 25 25-26 137 "" & c 27 27-28 192 "" & wait
-# The older park shot now ends where the new shot 7 begins (0:37.6).
-ffmpeg -v error -y -i "$(dirname "$0")/../clips-rc3/C.mp4" -an -frames:v 199 $enc "$out/C.mp4"
-# Shot 20 (clip 17-20 from frame 232) came back in the look of the rough animation. Until it is remade,
-# the approved still stands in with a slow push in.
-if [ -f "$raw/17-20.mp4" ]; then still=${3:?path to shot-20-digital-ghost.png}
-ffmpeg -v error -y -i "$raw/17-20.mp4" -loop 1 -framerate 24 -i "$still" -an -filter_complex "[0:v]fps=24,trim=end_frame=232,scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p[a];[1:v]scale=7680:4320,zoompan=z='1+0.05*on/106':x='(iw-iw/zoom)*0.6':y='(ih-ih/zoom)*0.6':d=1:s=1920x1080:fps=24,trim=end_frame=106,setsar=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[b];[a][b]concat=n=2" -frames:v 338 $enc "$out/17.mp4"; fi
+# 0:21 to 0:37.6 is the one-take 04; shot 3 (the start of B) ends where it begins.
+c 04 04 398 ""
+ffmpeg -v error -y -i "$(dirname "$0")/../clips-rc2/B.mp4" -an -frames:v 161 $enc "$out/B.mp4"
+# Shot 20 inside clip 17-20 (from frame 232) came back in the look of the rough animation; the remake 20.mp4 replaces it.
+c 17 17-20 232 ""; c 20 20 106 ""

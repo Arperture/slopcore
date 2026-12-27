@@ -144,3 +144,10 @@ Clips in `clips-rc4/` (0:29.3 to 2:22.7; `C` is only the older park shot trimmed
 - 21-22: camera cut comes at 3.04 s, planned 2.4 s; 21's ghost has a face and stands above the man.
 - 23-24: TV wall changes from plain matching sets to the mixed wall partway through the pull back (about 2:05.5).
 - 27: outer dancers look as if they are lying on the floor in stills.
+
+### Rough cut 4b (2026-12-27)
+
+Drew approved both retries (51 + 10 credits), so both stand-ins are gone. `clips-rc4/` and `rebuild.sh` now make 4b.
+
+- 04 (same request again) passed the filter: one unbroken take, follows the greybox closely. Seedance re-sang the voice, so sync is not exact: measured within 70 ms on "Tell me / Everything", about 190 ms late on "You said you saw her at park" (small, in profile), about 30 ms on "You'd had a bad day" (weaker measurement). The piano lamp from shot 3 is missing after the cut at 0:21.
+- 20 (`request-shot-20.json`, no video reference, so the greybox look can't leak): sync 0 ms. Lesson: in the grey noir scene H3 mistook the greybox for the look.
