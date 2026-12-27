@@ -132,3 +132,15 @@ Drew approved the 20 stills as they are. Quoted with the greybox clips attached:
 ## Greybox v15 video clips (2026-12-27)
 
 Drew approved 289 credits, one take each: 9 clips on MiniMax H3 2K (172), shot 4 on Seedance 2.6 Flash 1080p (51), and a 480p draft of the 22 s rise on Seedance 2.5 (66). The 1080p rise and any redo need another yes. Requests and job ids: `prompts/video-v15/requests.json` and `jobs.json`. The media ids in that request file are the clean ones. The earlier "Greybox v15 clips on Higgsfield (media)" ids have captions burned in and were only for the quote; do not generate from them.
+
+### Rough cut 4 (2026-12-27)
+
+Clips in `clips-rc4/` (0:29.3 to 2:22.7; `C` is only the older park shot trimmed to end at 0:37.6), made by `tools/cut_rc4.sh`, joined by `rebuild.sh`. Untouched renders: project files `rough-cut-4/clips-as-rendered/`. Voice sync against the clips' own sound: 0 ms, 23 ms on 17-20.
+
+- 04 (0:21-0:37.6): refused by Higgsfield's copyright filter (`ip_detected`), 51 credits refunded. Rough cut 3's park shots stand in. Net spend 238.
+- 17-20: shot 20 (1:48.7-1:53.1) came back with the greybox set and greybox Claudia. The approved still stands in with a slow push. Needs a new clip.
+- 14-16 draft (480p): jumps to another view at 20.58 s, no rain. First 20.5 s slowed to 22 s.
+- 11: the action runs about 2.5 s ahead of the greybox, so Claudia stands still at the end (1:07-1:10).
+- 21-22: camera cut comes at 3.04 s, planned 2.4 s; 21's ghost has a face and stands above the man.
+- 23-24: TV wall changes from plain matching sets to the mixed wall partway through the pull back (about 2:05.5).
+- 27: outer dancers look as if they are lying on the floor in stills.
