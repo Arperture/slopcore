@@ -3,14 +3,14 @@ import {T,rnd,clamp} from './kit.js';
 import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
-import {S,C,couples} from './sets.js';
+import {S,C,couples,dancers} from './sets.js';
 const clock={value:0};
 // ---- digital noise: small cubes of the figure turn to static, then to nothing
 function noisy(f){const amt={value:0},seen=new Map();f.g.traverse(o=>{if(!o.isMesh)return;let m=seen.get(o.material);if(!m){m=o.material.clone();seen.set(o.material,m);m.onBeforeCompile=s=>{s.uniforms.uD=amt;s.uniforms.uT=clock;
   s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
   s.fragmentShader='uniform float uD,uT;varying vec3 vW;float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\n'+s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
   if(uD>0.){vec3 q=floor(vW*vec3(24.,30.,24.));float k=hh(q),n=hh(q+floor(uT*12.)*7.);float e=k*.8+n*.12;if(e<uD*1.12-.12)discard;if(e<uD*1.12+.16)gl_FragColor.rgb=n>.66?vec3(1.):n>.33?gl_FragColor.rgb*1.5:vec3(.04);}`)};m.customProgramCacheKey=()=>'noisy'}o.material=m});return amt}
-const NOISE=new Map([...couples.flat(),C.mPark].map(f=>[f,noisy(f)]));
+const NOISE=new Map([...couples.flat(),C.mPark,...dancers].map(f=>[f,noisy(f)]));
 export const dissolve=(f,k)=>{NOISE.get(f).value=k;if(k>=1)f.g.visible=false};
 // ---- cubes of static drifting off into space. list: [x, z, start, colours]
 const D=new T.Object3D(),col=new T.Color();

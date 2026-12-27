@@ -1,7 +1,7 @@
 # Prompts for every clip that the current greybox changed. The older ones in prompts/ made the rough cuts; plan.py has them.
 import os,sys
 sys.path.insert(0,os.path.dirname(__file__))
-from plan import CL,MAN1,PARK,NOIR,EX2,MAN2
+from plan import STAGE,GOWN,CL,MAN1,PARK,NOIR,EX2,MAN2
 DRESS="She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes."
 SHEETS=[('S2','a character sheet, only for Claudia'),('M1','a character sheet, only for the man')]
 UNSEEN="He never notices her: he does not look at her, turn to her or react to her."
@@ -87,7 +87,14 @@ clip('23-gone',120.0,126.3,7,'K_shot23_gone',[('23a','the look at the start: the
 0.0 to 4.4 seconds: Claudia stands in the middle of the bar facing us, full-length, looking around, and sings "It's gone, it's gone, never coming back" from 0.1 to 5.0 seconds. One after another, things blink out of existence and leave nothing behind: the bar counter at 0.3 seconds, the microphone, the windows, the tables and hanging lamps one by one, the door at 2.9 seconds, the stage and curtain at 3.4 seconds, the walls at 4.0 seconds, the floor at 4.4 seconds. She stays, softly lit, in total black.
 
 4.4 to 6.3 seconds: high above her a row of nine stage lamps switches on from the middle outward, each with a beam of warm orange light, and three thin glowing orange circles light up on the floor around her feet, one after another. Orange is the first color in the picture. She closes her mouth and looks up at the light. The camera keeps pulling back until she is small.''')
-SONG={'04-one-take','07-08','09-10','11-cube','13-walls','17-20-bar','21-22-scroll','23-gone'}
+clip('27-28-push',134.7,142.7,8,'L2_shots27-28',[('27','the look of the first shot'),('28-new','the look of the second shot'),('S4','a character sheet, only for her face, hair and gown')],f'''Two shots of a live-action Broadway number, joined by one hard cut.
+
+{CL} {GOWN} The dancers are adults in black suits with orange piping, orange belts and black visors, their mouths closed. {STAGE} Real photography, film grain.
+
+0.0 to 3.6 seconds, first shot: seen from straight above. She is in the centre, her black and orange skirt spread in a full circle, arms open, face up to the camera. She spins clockwise and the skirt turns with her. Around her two rings of dancers stand upright on their feet, arms linked out to the sides, and step around her counterclockwise, the opposite way. The camera turns slowly and comes down a little. She finishes singing "word you" by 1.0 second, then closes her mouth. Hard cut at 3.6 seconds.
+
+3.6 to 8.0 seconds, second shot: one smooth push in, straight on, from the waist up to a close-up of her face, ending with her face filling the frame. She stands still in the centre, looks straight into the camera and sings "Push another out" from 4.4 to 7.9 seconds, holding the last word. Her arms lift a little on "push" and settle again. She stays in sharp focus while everything behind her goes softly out of focus. Behind her the dancers stop being there: one after another, from 4.0 to 6.9 seconds, each one breaks up into small square specks of white and orange digital noise that drift away, until the stage is empty. Behind them the wall of televisions goes out, set by set, each with a short white flash, from the edges of the wall inward, from 4.4 to 7.8 seconds, so the last ones to go dark are the ones around her head. The stage light drops with them and only her face stays lit. No dancer walks off, and nobody is hurt.''')
+SONG={'04-one-take','07-08','09-10','11-cube','13-walls','17-20-bar','21-22-scroll','23-gone','27-28-push'}
 def prompt(id):
     c=V[id];r=' '.join(f'Image reference {i+1} is {x[1]}.' for i,x in enumerate(c['imgs']))
     s='The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\n' if id in SONG else ''
