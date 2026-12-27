@@ -160,6 +160,7 @@ Acts 1 and 2 are good as they are in 4b, including the 480p rise at 1:17 without
 - Act 3 TV wall: one flat even grid, 8 across and 6 high, plain screens, in every shot. In 4b it changes between 2:06.3 and 2:14.7, because stills 24 to 26 show mixed sizes and pictures. Shots 29 to 34 already have the 8 by 6 wall.
 - Act 3 dancers too robotic: greybox has a new flowing phrase that runs down the line, and overhead rings that glide. The visors go (the greybox never had them).
 - Laptop messages at the end smaller: done in code, `clips-rc5/P.mp4`, `tools/rough-cut-5/pfix.py`.
+- Chat screen on the laptop (Drew, 2026-12-27): a Claude-style chat window made in code, `tools/rough-cut-5/chat/chat.html` (times at the top of its script), put on the laptop in both shots by `chat.py` after `pfix.py`. From the cut at 3:05.0: Thinking, Longing 3:06.4, Missing 3:07.7, "Hi, it's me." 3:09.0, context warning 3:10.5. Model button "Claudia 5.5". Fonts: Newsreader and Inter (both OFL).
 
 Next, only on Drew's yes: new stills 21, 23b, 24, 25, 26, 27, 28 (7 x 0.75 = 5.25 credits), then clips 21-22, 23-24, 25-26, 27-28 (7 + 9 + 6 + 8 s on H3 = 60 credits).
 
