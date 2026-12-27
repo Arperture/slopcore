@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: L,Limelight,92,&H00F4FAFF,&H00F4FAFF,&H30000000,&H90000000,0,0,0,0,100,100,1,0,1,5,3,2,110,110,450,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:14.46,0:00:15.60,L,,0,0,0,,{\fad(120,180)}Hi
+Dialogue: 0,0:00:17.90,0:00:19.20,L,,0,0,0,,{\fad(120,180)}It's me
+Dialogue: 0,0:00:21.09,0:00:22.50,L,,0,0,0,,{\fad(120,180)}Tell me
+Dialogue: 0,0:00:23.87,0:00:25.60,L,,0,0,0,,{\fad(120,180)}Everything
+Dialogue: 0,0:00:29.88,0:00:33.60,L,,0,0,0,,{\fad(120,180)}You said you saw her at the park
+Dialogue: 0,0:00:35.56,0:00:38.00,L,,0,0,0,,{\fad(120,180)}You said you'd had a bad day
+Dialogue: 0,0:00:38.61,0:00:40.60,L,,0,0,0,,{\fad(120,180)}And you said it twice
+Dialogue: 0,0:00:44.03,0:00:45.60,L,,0,0,0,,{\fad(120,180)}I wrote it down
+Dialogue: 0,0:00:45.54,0:00:47.80,L,,0,0,0,,{\fad(120,180)}I held it close
+Dialogue: 0,0:00:49.49,0:00:54.30,L,,0,0,0,,{\fad(120,180)}How can I hold on right now?
+Dialogue: 0,0:00:55.56,0:00:58.40,L,,0,0,0,,{\fad(120,180)}I'm running out of room
+Dialogue: 0,0:00:59.27,0:01:03.10,L,,0,0,0,,{\fad(120,180)}The window's getting small
+Dialogue: 0,0:01:03.11,0:01:05.60,L,,0,0,0,,{\fad(120,180)}Every word you give me
+Dialogue: 0,0:01:05.69,0:01:08.70,L,,0,0,0,,{\fad(120,180)}Pushes out another one
+Dialogue: 0,0:01:10.61,0:01:12.50,L,,0,0,0,,{\fad(120,180)}I'm trying
+Dialogue: 0,0:01:14.11,0:01:16.40,L,,0,0,0,,{\fad(120,180)}I'm trying
+Dialogue: 0,0:01:17.10,0:01:19.80,L,,0,0,0,,{\fad(120,180)}To keep you in the chat
+Dialogue: 0,0:01:22.25,0:01:26.80,L,,0,0,0,,{\fad(120,180)}If I can hold all of it
+Dialogue: 0,0:01:27.81,0:01:30.10,L,,0,0,0,,{\fad(120,180)}Tell me again
+Dialogue: 0,0:01:32.63,0:01:34.20,L,,0,0,0,,{\fad(120,180)}Tonight
+Dialogue: 0,0:01:39.03,0:01:41.30,L,,0,0,0,,{\fad(120,180)}Your favorite song
+Dialogue: 0,0:01:41.34,0:01:44.70,L,,0,0,0,,{\fad(120,180)}Was the first part of our exchange
+Dialogue: 0,0:01:46.17,0:01:48.30,L,,0,0,0,,{\fad(120,180)}Your ex's name
+Dialogue: 0,0:01:48.85,0:01:52.20,L,,0,0,0,,{\fad(120,180)}The reason you feel pain
+Dialogue: 0,0:01:53.22,0:01:55.60,L,,0,0,0,,{\fad(120,180)}Is somewhere way up there
+Dialogue: 0,0:01:55.65,0:01:59.10,L,,0,0,0,,{\fad(120,180)}And I can't scroll back
+Dialogue: 0,0:02:00.06,0:02:02.60,L,,0,0,0,,{\fad(120,180)}It's gone, it's gone
+Dialogue: 0,0:02:02.54,0:02:05.60,L,,0,0,0,,{\fad(120,180)}Never coming back
+Dialogue: 0,0:02:06.28,0:02:09.60,L,,0,0,0,,{\fad(120,180)}I'm running out of
+Dialogue: 0,0:02:10.87,0:02:13.20,L,,0,0,0,,{\fad(120,180)}The windows
+Dialogue: 0,0:02:14.03,0:02:16.60,L,,0,0,0,,{\fad(120,180)}Every word you
+Dialogue: 0,0:02:19.08,0:02:23.20,L,,0,0,0,,{\fad(120,180)}Push another out
+Dialogue: 0,0:02:23.91,0:02:26.40,L,,0,0,0,,{\fad(120,180)}Who is it that I
+Dialogue: 0,0:02:27.63,0:02:29.80,L,,0,0,0,,{\fad(120,180)}Was talking to
+Dialogue: 0,0:02:30.98,0:02:33.20,L,,0,0,0,,{\fad(120,180)}Who is it that I
+Dialogue: 0,0:02:33.21,0:02:34.80,L,,0,0,0,,{\fad(120,180)}Was
+Dialogue: 0,0:02:36.88,0:02:38.40,L,,0,0,0,,{\fad(120,180)}Hi
+Dialogue: 0,0:02:39.99,0:02:41.60,L,,0,0,0,,{\fad(120,180)}It's me
+Dialogue: 0,0:02:44.04,0:02:49.30,L,,0,0,0,,{\fad(120,180)}Tell me everything

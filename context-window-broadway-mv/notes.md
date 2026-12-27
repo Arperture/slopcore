@@ -200,3 +200,8 @@ Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut 
 - Drew approved a 4.41-credit upscale of the 480p park rise (ByteDance on Higgsfield, 1080p, standard), job e2a04697-638f-4d02-bf9e-10c474a01120. Everything else is rough cut 7, which Drew called perfect.
 - clips-rc8/14: made by `tools/clips-rc8/rise.py`. The old slowdown (20.5 s to 22 s) repeated a frame about every 15; this one draws in-between frames instead. clips-rc8/T: the breakup made again from the sharper footage with `tools/transition/digital.py`.
 - Picture sits within 0.3 px of the old one, colour within 2 levels of 255, about twice the fine detail.
+
+## Posting package (final/), from rough cut 8, approved to make 2026-12-27, not posted
+- Vertical: every shot reframed by hand (`tools/final/vertical.py`); eleven shots cropped from the untouched 1440p renders, the rest from the 1080p cut. The box at 0:59, the phone at 1:20, the stage reveal at 2:08 and the TV and laptop at the end are framed wider over a soft surround.
+- Shorts: 20.75-49.208 (sound raised 4.5 dB), 97.458-126.0, 126.0-151.0, 151.0-192.92 s.
+- The clean vertical, the masters and the widescreen files are in the project files, `final/`.
