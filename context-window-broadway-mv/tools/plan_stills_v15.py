@@ -2,7 +2,8 @@
 import os,sys,json
 sys.path.insert(0,os.path.dirname(__file__))
 from plan import STAGE,GOWN,CL,MAN1,PARK,EX2,MAN2
-from plan_current import DRESS,NOIR2,BAR,TRENCH,GHOST,BLANK,DANCERS
+from plan_current import DRESS,NOIR2 as N2,BAR,TRENCH,GHOST,BLANK,DANCERS
+NOIR2=N2+' Nobody has colored skin: every face, hand and neck is neutral grey.'
 # greybox v15 frames (media ids on Higgsfield)
 F={'04':'1d1e7f4c-62be-4b39-b4ae-bf5a0ec3e3c0','05':'f6d4fbb6-d9b8-45f3-bfc2-095525df1bd9','06':'93d48740-902e-4d0f-b162-36157fd891dd','07':'a49a2af4-339e-4c40-a6db-8d1223f459d8','08':'744dbfee-27fb-4c8b-8def-0dded3260128','09':'365dac42-cf45-4bfd-a836-51be48d388be','10':'31827ee2-7672-46af-8051-2dcf5d1c9d91','11a':'eceb512e-6f4a-4997-91de-81ebfc697a8a','11b':'98bd9fb5-1f64-456d-981a-a01ed6a2bd74','13':'c3b37580-4507-4d46-9d80-e313af2f4ea6','14':'da99863c-eb49-429a-bbdd-54b32811abdc','17':'22e24ee3-d97a-40d3-84d2-248789700904','18':'c3a20c34-5225-4f95-8c42-d5d007b33bd6','19':'d338ce83-d2a2-4e80-9267-965b42beb314','20':'2b4ac29e-2472-4ea6-ae23-1c8093e91286','21':'580f776a-e19c-4365-a7b2-6f11002438c6','22':'64fc13fc-f6fd-4aad-b5f6-f75c2b7b9b7b','23a':'e2f03263-cca1-4fe9-ad16-5a263a2b109b','23b':'4a975620-49bc-4b64-b9bc-fa40cb892491','28':'cdbdb8a2-dea7-4e0b-989c-c86971e75bc7'}
 S1=('6f59fe86-f37f-4f07-9642-8582014b3a24','the character sheet of Claudia: her face, hair and silver coat')

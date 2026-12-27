@@ -1,0 +1,180 @@
+{
+ "requests": [
+  {
+   "index": 13,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and trench coat. Image 3 is the character sheet of the man. Image 4 is the character sheet of the ex-girlfriend. Image 5 is a finished picture of the same bar. Keep its stage, curtain, windows, blinds, door, counter, lamps, floor and film look exactly. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nMedium shot, shallow depth of field. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. Nobody has colored skin: every face, hand and neck is neutral grey. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. Claudia stands at the left at the standing microphone in front of the dark curtain, from the thighs up, in sharp focus, singing. At the lower right, close to the camera, large and out of focus, the couple dance past: the ex-girlfriend's head and wavy hair and the dark sleeve of the man's suit reaching around her. The rest of the picture is the soft dark curtain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "c3a20c34-5225-4f95-8c42-d5d007b33bd6"
+     },
+     {
+      "role": "image_references",
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456"
+     },
+     {
+      "role": "image_references",
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910"
+     },
+     {
+      "role": "image_references",
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391"
+     },
+     {
+      "role": "image_references",
+      "value": "742d88de-84ba-4991-9ac9-c49dd63eb6a4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of the man. Image 3 is the character sheet of the ex-girlfriend. Image 4 is a finished picture of the same bar. Keep its stage, curtain, windows, blinds, door, counter, lamps, floor and film look exactly. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nClose shot. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. Nobody has colored skin: every face, hand and neck is neutral grey. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. We look past the back of the man's head and dark shoulder at the right; we do not see his face. In his arms, facing us in the middle, is the ex-girlfriend, who is turning into a ghost. The ex-girlfriend's face is completely smooth, like an unfinished statue or a face rubbed out of a photograph: no eyes, no nose, no mouth. It is quiet and sad, not frightening: no wounds, no gore. The ghost is the same woman in the same dress and the same pose, but see-through and made only of pale white and grey light: fine horizontal scan lines, thin bands that slip sideways for a moment, small square pieces missing, like a broken video signal. No color, no skeleton, nothing frightening. Her hair, coat and hand on his shoulder still have her shape. He does not notice and holds her tenderly in a slow dance. Bright window blinds behind her at the left. Claudia is not in this picture; there is no orange anywhere.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d338ce83-d2a2-4e80-9267-965b42beb314"
+     },
+     {
+      "role": "image_references",
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910"
+     },
+     {
+      "role": "image_references",
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391"
+     },
+     {
+      "role": "image_references",
+      "value": "742d88de-84ba-4991-9ac9-c49dd63eb6a4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and trench coat. Image 3 is the character sheet of the man. Image 4 is the character sheet of the ex-girlfriend. Image 5 is a finished picture of the same bar. Keep its stage, curtain, windows, blinds, door, counter, lamps, floor and film look exactly. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nMedium wide shot. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. Nobody has colored skin: every face, hand and neck is neutral grey. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. In front, right of the middle, on the pale dance floor, the man slow dances with the ghost of the ex-girlfriend, both full-length, his arms around her, looking down at her, sad. The ghost is the same woman in the same dress and the same pose, but see-through and made only of pale white and grey light: fine horizontal scan lines, thin bands that slip sideways for a moment, small square pieces missing, like a broken video signal. No color, no skeleton, nothing frightening. She has no face, only smooth light, and we can see the bar through her. Behind them at the left Claudia stands on the little stage at the microphone, singing, looking at them. The door at the right is shut.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "2b4ac29e-2472-4ea6-ae23-1c8093e91286"
+     },
+     {
+      "role": "image_references",
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456"
+     },
+     {
+      "role": "image_references",
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910"
+     },
+     {
+      "role": "image_references",
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391"
+     },
+     {
+      "role": "image_references",
+      "value": "742d88de-84ba-4991-9ac9-c49dd63eb6a4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and trench coat. Image 3 is the character sheet of the man. Image 4 is the character sheet of the ex-girlfriend. Image 5 is a finished picture of the same bar. Keep its stage, curtain, windows, blinds, door, counter, lamps, floor and film look exactly. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot straight on. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. Nobody has colored skin: every face, hand and neck is neutral grey. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. The bar has no ceiling: above the walls is only black. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. At the right the man stands alone on a slab of pale parquet with rounded corners set in the floor, full-length, his arms still up in the dance hold. The ghost of the ex-girlfriend is rising straight up out of his arms, stretched tall above his head toward the black, made of thin white scan lines and breaking up into small white square specks that drift. Claudia stands on the floor at the left, in front of the little stage, looking up after the ghost. There is only one man.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "580f776a-e19c-4365-a7b2-6f11002438c6"
+     },
+     {
+      "role": "image_references",
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456"
+     },
+     {
+      "role": "image_references",
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910"
+     },
+     {
+      "role": "image_references",
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391"
+     },
+     {
+      "role": "image_references",
+      "value": "742d88de-84ba-4991-9ac9-c49dd63eb6a4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and trench coat. Image 3 is the character sheet of the man. Image 4 is a finished picture of the same bar. Keep its stage, curtain, windows, blinds, door, counter, lamps, floor and film look exactly. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nHigh angle shot looking down into the bar. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. Nobody has colored skin: every face, hand and neck is neutral grey. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. A slab of pale parquet with rounded corners floats in the air at the upper middle of the picture, well above the floor, with a visible edge and a shadow below. The man stands on it alone, full-length, arms still up in an empty dance hold, looking away. Below at the bottom left of the middle Claudia stands on the bar floor, small, and stretches one arm up toward the slab; her fingers do not reach it. The little stage with its curtain and an unused standing microphone is at the left, the counter with stools at the right. There is only one man.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "64fc13fc-f6fd-4aad-b5f6-f75c2b7b9b7b"
+     },
+     {
+      "role": "image_references",
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456"
+     },
+     {
+      "role": "image_references",
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910"
+     },
+     {
+      "role": "image_references",
+      "value": "742d88de-84ba-4991-9ac9-c49dd63eb6a4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and trench coat. Image 3 is a finished picture of the same bar. Keep its stage, curtain, windows, blinds, door, counter, lamps, floor and film look exactly. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot straight on. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. Nobody has colored skin: every face, hand and neck is neutral grey. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. She stands alone in the middle of the empty bar floor, full-length, facing us, singing, small and lost. The microphone stands unused on the little stage at the left. No dance floor slab, no man, nobody else.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "e2f03263-cca1-4fe9-ad16-5a263a2b109b"
+     },
+     {
+      "role": "image_references",
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456"
+     },
+     {
+      "role": "image_references",
+      "value": "742d88de-84ba-4991-9ac9-c49dd63eb6a4"
+     }
+    ]
+   }
+  }
+ ]
+}
