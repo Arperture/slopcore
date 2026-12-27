@@ -165,3 +165,11 @@ Acts 1 and 2 are good as they are in 4b, including the 480p rise at 1:17 without
 Next, only on Drew's yes: new stills 21, 23b, 24, 25, 26, 27, 28 (7 x 0.75 = 5.25 credits), then clips 21-22, 23-24, 25-26, 27-28 (7 + 9 + 6 + 8 s on H3 = 60 credits).
 
 Greybox v17 (same day, Drew: the dancers "drift like they are floating"): in the lines each dancer now keeps their spot, both feet planted, hips moving over them (replaces "dancers travel"); measured under 1 mm of foot slide per frame. The overhead rings still circle counterclockwise, in real steps. They form standing on the floor, not in the air.
+
+### Stills for greybox v17 (2026-12-27)
+
+7 made, one take each, nano_banana_3 2K, 5.25 credits (approval used up). Light copies in `stills/v17/`, full PNGs in project files `final-stills-v17/`. Awaiting Drew's OK (ghost 21 already approved). Jobs:
+21 6bb4aba6-cb39-47ef-aa5a-fa8079a844eb, 24 0ae33d80-bd85-43bb-a3b8-a6bf2c1c6e13, 23b c5893e3e-002e-444e-8f3b-973ab459a085, 25 3a7a4eb4-0353-4ec3-aa62-75a699668270, 26 14b0dce9-6a9a-409f-b364-538abb283a88, 27 3e2eef5f-341c-428c-8bdb-415f483878c2, 28 3a2245a3-f520-4970-8086-4016c836bbff.
+Hand-fixed (`tools/stills-v17/fix.py`): 27 two dancers had Claudia's streak and clip, 28 one TV had cracked glass. Use the fixed files, not the job ids, as references for 27 and 28.
+Left as is: 21 has no star clip.
+Next, only on Drew's yes: 4 H3 clips, 7 + 9 + 6 + 8 s = 60 credits.
