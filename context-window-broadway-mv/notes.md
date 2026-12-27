@@ -162,3 +162,5 @@ Acts 1 and 2 are good as they are in 4b, including the 480p rise at 1:17 without
 - Laptop messages at the end smaller: done in code, `clips-rc5/P.mp4`, `tools/rough-cut-5/pfix.py`.
 
 Next, only on Drew's yes: new stills 21, 23b, 24, 25, 26, 27, 28 (7 x 0.75 = 5.25 credits), then clips 21-22, 23-24, 25-26, 27-28 (7 + 9 + 6 + 8 s on H3 = 60 credits).
+
+Greybox v17 (same day, Drew: the dancers "drift like they are floating"): in the lines each dancer now keeps their spot, both feet planted, hips moving over them (replaces "dancers travel"); measured under 1 mm of foot slide per frame. The overhead rings still circle counterclockwise, in real steps. They form standing on the floor, not in the air.

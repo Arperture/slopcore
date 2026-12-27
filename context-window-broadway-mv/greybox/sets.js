@@ -109,7 +109,7 @@ export const lampAt=x=>123.3+Math.abs(x)/1.6*.17;
 {const g=set('stage'),dk='#1b1517',or='#d9561c';box(g,24,.3,14,'#2a2426',0,-.15,-2.3);box(g,24,1.4,.2,'#16100f',0,-.7,4.7);
  for(const r of[2.05,3.2,4.35]){const t=add(g,new T.TorusGeometry(r,.035,6,64),mat('#ff7a33',{glow:1}),0,.012,-.5);t.rotation.x=Math.PI/2}
  box(g,24,12,.3,or,0,6,-9);for(const s of[-1,1]){box(g,.3,12,13,'#b8440f',s*10.4,6,-2.5);for(const y of[2.9,5.8]){box(g,2.6,.14,11,dk,s*8.9,y,-3);for(let i=0;i<8;i++)bar(g,[s*7.7,y,-8+i*1.4],[s*7.7,y+.9,-8+i*1.4],.03,dk);box(g,.05,.05,11,dk,s*7.7,y+.9,-3)}for(let i=0;i<5;i++)bar(g,[s*7.7,0,-8+i*2.6],[s*7.7,9,-8+i*2.6],.07,dk)}
- S.beams=grp(g);for(let i=0;i<9;i++){const x=-6.4+i*1.6;box(g,.3,.35,.3,dk,x,8.4,-1);sph(g,.14,mat('#ffb27a',{glow:1}),x,8.2,-1);const b=cyl(S.beams,.1,.9,7.6,mat('#ff9a55',{glow:1,op:.055}),x*.82,4.5,-1.2,14);b.rotation.z=x*.045}
+ S.beams=grp(g);for(let i=0;i<9;i++){const x=-6.4+i*1.6;box(g,.3,.35,.3,dk,x,8.4,-1);sph(g,.14,mat('#ffb27a',{glow:1}),x,8.2,-1);const b=cyl(S.beams,.1,1.05,9.4,mat('#ff9a55',{glow:1,op:.055}),x*.82,3.6,-1.2,14);b.rotation.z=x*.045}
  S.tvs=[];const cols=['#ff9fc4','#61ba52','#5fb9ec','#ffd23a','#f3f3f3','#ff7a33','#a98bff'];let n=0;for(let r=0;r<6;r++)for(let c=0;c<8;c++){const w=1.12,h=.88,x=(c-3.5)*1.16,y=.5+r*.92,z=-6.6; // 8 across, 6 high, all the same size, no gaps, the same in every shot of act 3
   box(g,w,h,.7,'#2e2b30',x,y,z);const s=plane(g,w*.82,h*.78,new T.MeshBasicMaterial({color:cols[n%7]}),x,y,z+.36);S.tvs.push({s,r,c,n,col:cols[Math.floor(rnd(n+7)*7)]});n++}
  box(g,9.26,5.48,.1,'#1b191c',0,2.8,-6.98); // dark back of the wall, so nothing shows through between the sets
@@ -162,6 +162,7 @@ for(const n of['exPast'])cast(n,{skin:'#dedede',hair:'#4c4c4c',style:'long',top:
 cast('exNoir',{skin:'#dedede',hair:'#4c4c4c',style:'long',top:'#c3c0ba',belt:'#a3a09a',legs:'#d0d0d0',shoe:'#0d0d0d',skirt:'#c3c0ba',skirtLen:.62,skirtR:.28,h:1.72});
 export const couples=[['#ff7d66','#79b4ee','#e8c25a'],['#b98ae6','#8f6fc4','#a3431f'],['#ffb18a','#f08f5a','#2a1a14']].map(([d,s,h],i)=>{cast('w'+i,{skin:SK,hair:h,style:i===2?'bun':'long',top:d,fore:SK,legs:SK,shoe:d,skirt:d,skirtLen:.62,skirtR:.46,h:1.68});cast('m'+i,{skin:SK,hair:'#2e2018',top:s,legs:s,h:1.8,w:1.1});return[C['w'+i],C['m'+i]]});
 export const dancers=[];for(let i=0;i<24;i++){cast('d'+i,{skin:i%3?SK:'#8a5a3c',hair:'#17171b',style:'bun',top:'#2c2b33',belt:'#ff6a2b',legs:'#2c2b33',glove:'#ff6a2b',h:1.68+rnd(i)*.14});dancers.push(C['d'+i])}
+S.dshadow=grp(scene);for(const d of dancers){const m=add(S.dshadow,new T.CircleGeometry(1,24),mat('#000000',{glow:1,op:.42}),0,.008,0);m.rotation.x=-Math.PI/2;d.shadow=m}
 
 // ---------- the noir bar as one memory: a room that can go out piece by piece, and a stack of moments that scrolls up like an old chat
 {const g=set('club');S.clubBits=[];const it=(at,x=0,y=0,z=0)=>{const o=grp(g,x,y,z);S.clubBits.push({o,at});return o},W=(o)=>mat('#f2f2f2',{glow:1,...o});

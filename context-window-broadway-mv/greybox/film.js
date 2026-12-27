@@ -13,7 +13,7 @@ const PI=Math.PI,beat=t=>t/BEAT;
 const bg=c=>scene.background=c?new T.Color(c):null;
 const light=(h,s,dir=[4,8,6],sky='#ffffff',gr='#8a8a99')=>{hemi.intensity=h;sun.intensity=s;sun.position.set(...dir);hemi.color.set(sky);hemi.groundColor.set(gr)};
 const show=(...n)=>{for(const k of n)S[k].visible=true};
-const SETS=['piano','darkFloor','sparks','park','wallL','wallR','bits','night','phone','rain','bar','street','car','tower','tvwall','club','stage','fan','room','parkExt','parkSide','lights'];
+const SETS=['piano','darkFloor','sparks','park','wallL','wallR','bits','night','phone','rain','bar','street','car','tower','tvwall','club','stage','fan','room','parkExt','parkSide','lights','dshadow'];
 
 // sung words, seconds: drives the mouth
 const SUNG=[[14.5,16.4],[18,19.8],[21.1,23.2],[23.9,26.2],[29.9,33],[35.6,37.5],[38.7,39.9],[44.1,47.1],[49.5,53.8],[55.6,57.8],[59.3,65.3],[65.8,68.1],[70.7,71.9],[74.2,76],[77.2,79],[82.3,86.3],[87.9,89.5],[92.7,93.2],[99.1,100.4],[101.4,104.1],[106.2,107.6],[108.9,111.5],[113.3,115.3],[115.7,118.5],[120.1,125],[126.3,128.9],[130.9,132.3],[134.1,135.7],[139.1,142.6],[144,148.9],[151,153.8],[156.9,158.6],[160,162],[164.1,168.6]];
@@ -52,14 +52,22 @@ const SHAPES=[ // out R, elbow R, out L, elbow L, forward R, forward L, lean, tw
 const shape=(b,k)=>{const n=((b/4)%4+4)%4,i=Math.floor(n),u=n-i,p=j=>SHAPES[(i+j+4)%4][k],m1=(p(1)-p(-1))/2,m2=(p(2)-p(0))/2;return(2*u**3-3*u*u+1)*p(0)+(u**3-2*u*u+u)*m1+(3*u*u-2*u**3)*p(1)+(u**3-u*u)*m2};
 function danceMove(d,t,i,side=1,delay=0){const a=.9+.2*rnd(i+61),b=beat(t)-delay-.5*rnd(i+17),v=(k,late=0)=>shape(b-late,k)*a,R=side>0?[0,1,2,3,4,5]:[2,3,0,1,5,4],kn=v(9);
   d.arms(v(R[0]),v(R[1],.55),v(R[2]),v(R[3],.55),v(R[4]),v(R[5]));
-  const sway=side*v(6),c=((b+4)%16+16)%16,spin=c<4?ease(clamp(c/4))*PI*2*side:0; // one smooth turn on the way from the last shape to the first
-  d.body.rotation.z=sway;d.body.rotation.y=side*v(7,.2);d.head.rotation.set(v(11,.4),side*v(10,.7),-sway*.5);d.g.rotation.y+=spin;
-  const sh=side*v(8),low=clamp(.5+sh);d.body.position.y=.9-kn*.32;d.g.position.x+=sh;
-  // weight rolls from foot to foot: the leg it leaves stretches out, the other one bends under
-  d.lR.rotation.z=-sway-.12-.30*Math.max(0,sh);d.lL.rotation.z=-sway+.12+.30*Math.max(0,-sh);
-  d.lR.rotation.x=-.75*kn*2*(1-low);d.kR.rotation.x=1.5*kn*2*(1-low);d.lL.rotation.x=-.75*kn*2*low;d.kL.rotation.x=1.5*kn*2*low;
-  if(spin){const w=Math.sin(PI*c/4);d.lR.rotation.x-=.25*w;d.kR.rotation.x+=.55*w}}
-const chorus=(t,dz=0)=>dancers.forEach((d,i)=>{const row=i<12?0:1,k=i%12,side=k<6?-1:1,x=side*(2.2+(k%6)*1.08+row*.5);d.at(x,0,-2.6-row*1.5+dz,0);danceMove(d,t,i,side,(k%6)*.45+row*.8)});
+  // Nobody leaves their spot: both feet stay where they are and the hips move over them. Weight rolls from one foot to the
+  // other through bent knees; now and then the free foot is picked up and put down again in the same place.
+  const sh=side*v(8)*.3,c=((b%8)+8)%8,tap=u=>u>0&&u<1?Math.sin(PI*u)**2*.07:0,l=tap((c-2.6)/1.3),q=tap((c-6.6)/1.3);
+  d.body.rotation.z=side*v(6)*.8;d.body.rotation.y=side*v(7,.2);d.head.rotation.set(v(11,.4),side*v(10,.7),-side*v(6)*.4);
+  d.body.position.set(sh,.845-v(9)*.45,0);plant(d,[-.23,q,0],[.23,l,.03]);shade(d,.42,.26)}
+// legs reach from the hips to two given spots for the soles, knees forward, shoes flat
+const pA=new T.Vector3(),pX=new T.Vector3(),pY=new T.Vector3(),pZ=new T.Vector3(),pM=new T.Matrix4(),pQ=new T.Quaternion(),pR=new T.Quaternion(),EX=new T.Vector3(1,0,0);
+function plant(d,R,L,yaw=[-.3,.3],pitch=[0,0]){pQ.copy(d.body.quaternion).invert();[[d.lR,d.kR,R],[d.lL,d.kL,L]].forEach(([leg,knee,p],i)=>{
+  pA.set(...p).sub(d.body.position).applyQuaternion(pQ).sub(leg.position);const D=clamp(pA.length(),.3,.879),L1=.43,L2=.45;
+  pY.copy(pA).normalize().negate();pZ.set(Math.sin(yaw[i]),0,Math.cos(yaw[i])).applyQuaternion(pQ);pX.crossVectors(pY,pZ).normalize();pZ.crossVectors(pX,pY);
+  leg.quaternion.setFromRotationMatrix(pM.makeBasis(pX,pY,pZ)).multiply(pR.setFromAxisAngle(EX,-Math.acos(clamp((L1*L1+D*D-L2*L2)/(2*L1*D),-1,1))));
+  knee.rotation.set(PI-Math.acos(clamp((L1*L1+L2*L2-D*D)/(2*L1*L2),-1,1)),0,0);
+  const shoe=knee.children[knee.children.length-1];shoe.quaternion.copy(d.body.quaternion).multiply(leg.quaternion).multiply(knee.quaternion).invert().multiply(pR.setFromAxisAngle(pA.set(0,1,0),yaw[i])).multiply(new T.Quaternion().setFromAxisAngle(EX,pitch[i]));
+  shoe.position.set(0,0,.05).applyQuaternion(shoe.quaternion);shoe.position.y-=.415})}
+function shade(d,w,h){S.dshadow.visible=true;d.shadow.position.set(d.g.position.x,.008,d.g.position.z);d.shadow.scale.set(w,h,1);d.shadow.visible=true}
+const chorus=t=>dancers.forEach((d,i)=>{const row=i<12?0:1,k=i%12,side=k<6?-1:1;d.at(side*(2.0+(k%6)*1.12+row*.56),0,-2.6-row*1.5,0);danceMove(d,t,i,side,(k%6)*.45+row*.8)});
 const gown=(t,x,z,yaw=0)=>{const g=C.cGown;g.at(x,0,z,yaw);sing(g,t);g.skirt.rotation.z=Math.sin(beat(t)*PI/2)*.04;return g};
 
 const noir=(h=1.3,s=1.1,dir=[-4,7,4])=>{light(h*1.55,s*1.5,dir,'#ffffff','#4a4a4a');bg('#0b0b0c')};
@@ -154,7 +162,7 @@ function goneAndBuilt(t){club(t);tick(t);S.moments.forEach(m=>m.visible=false);
     S.balc.visible=false;S.beams.visible=true;S.beams.children.forEach((b,i)=>b.visible=blink(t,lampAt(-6.4+i*1.6)+.05,i+300));
     const k=ss(t,123.5,125.8);hemi.intensity=lerp(1.63,1.25,k);sun.intensity=lerp(1.9,1.5,k);sun.position.set(2,8,lerp(6,9,k));hemi.color.copy(blend('#ffffff','#ffd9c0',k));hemi.groundColor.copy(blend('#4a4a4a','#5a2a18',k));bg('#'+blend('#000000','#120807',k).getHexString());
     chorus(t);const list=[[0,-.5,-124.9,['#ff6a2b','#ffb27a','#17171b']]];
-    dancers.forEach((d,i)=>{const s=124.0+rnd(i*5+2)*1.25,e=ease(seg(t,s,s+.95));d.g.position.y+=(1-e)*.9;list.push([d.g.position.x,d.g.position.z,-(s+.9),['#ff6a2b','#ffffff','#ff9a5a']]);dissolve(d,1-seg(t,s,s+.9))});scatter(-t,list);
+    dancers.forEach((d,i)=>{const s=124.0+rnd(i*5+2)*1.25,e=ease(seg(t,s,s+.95));d.shadow.visible=e>.5;list.push([d.g.position.x,d.g.position.z,-(s+.9),['#ff6a2b','#ffffff','#ff9a5a']]);dissolve(d,1-seg(t,s,s+.9))});scatter(-t,list);
     const y=lerp(-.1,2.3,seg(t,123.45,124.95)),g=gown(t,0,-.5);pose(g);if(y<2.29)change(c,g,y);else c.g.visible=false}
   const p=path(GONECAM,t);shoot(p.slice(0,3),p.slice(3,6),28)}
 const smooth=(f,k)=>{f.blank.visible=k>0;f.blank.scale.set(.9*lerp(.72,1,k),1.12*lerp(.72,1,k),lerp(.8,1,k))};
@@ -203,15 +211,18 @@ const X=[
 {t:115.5,mm:'28 mm, from high up, looking down past him at her reaching',ly:"And I can't scroll back",f(t,u){club(t);moments(t);const c=C.cNoir,up=ss(t,115.7,116.5),dn=ss(t,118.5,119.6),j=Math.sin(clamp((t-116.6)/1.7)*PI);c.at(lerp(-.9,-.6,up),0,lerp(.6,.25,up),.35);sing(c,t);c.body.position.y+=.07*j;c.look(.12,lerp(-.75,-.1,dn));c.arms(.12,-.15,lerp(.12,.25,up*(1-dn)),-.15,-1.1*up*(1-dn),-2.75*up*(1-dn));const e=ease(u);shoot([lerp(-2.1,-1.7,e),lerp(4.5,5.0,e),lerp(4.9,3.6,e)],[lerp(.55,-.15,ss(t,116.6,118.6)),lerp(2.05,1.15,ss(t,116.6,118.6)),-.2],28)}},
 {t:120,mm:'28 mm, slow pull back: the room goes out, the theater builds itself around her',ly:"It's gone, it's gone, never coming back",sub:t=>t>123.2?{mm:'same shot, stage, gown and dancers appear in space',ly:"It's gone, it's gone, never coming back"}:null,f:goneAndBuilt},
 {t:126.3,mm:'28 mm, same shot: the pull back keeps going and reveals the whole stage',ly:"I'm running out of",f:goneAndBuilt},
-{t:129,mm:'28 mm, track back ahead of her',ly:'The windows',f(t,u){stage(t);chorus(t,lerp(0,1.6,u));const z=lerp(-.5,1.1,u),g=gown(t,0,z);g.walk(beat(t)*PI,.3);g.arms(.25,-1.9,1.25,-.2,-.5,0);shoot([0,1.3,z+3.7],[0,1.15,z],28)}},
-{t:132.5,mm:'75 mm, fast push',ly:'Every',f(t,u){stage(t);chorus(t,1.6);const g=gown(t,0,1.1);g.arms(.5,-.4,.5,-.4);g.look(0,-.12);const d=lerp(3.5,2.35,1-Math.pow(1-u,2));shoot([0,1.5,1.1+d],[0,1.45,1.1],75)}},
-{t:134.7,mm:'35 mm, straight down, she spins against the dancers',ly:'Word you...',f(t,u){stage(t);S.beams.visible=false;light(1.5,1.5,[1,10,2],'#ffd9c0','#5a2a18');const a=(t-134.7)*.42;dancers.forEach((d,i)=>{const o=i<10,n=o?10:14,r=o?2.05:3.2,k=(o?i:i-10)/n*PI*2+a*(o?1.15:1);const x=Math.cos(k)*r,z=-.5-Math.sin(k)*r;const w=Math.sin(k*(o?2:3)-(t-134.7)*2.1),w2=Math.sin(k*(o?2:3)-(t-134.7)*2.1-.6);d.at(x,0,z,Math.atan2(-x,-(z+.5))-1.0);d.walk((t-134.7)*PI*1.15+k,.3);d.arms(1.45+.28*w,-.25-.25*w2,1.45-.28*w,-.25+.2*w2,-.25,.1);d.body.rotation.z=.12*w2;d.body.rotation.y=.25*w;d.look(.35,-.12+.12*w)});
+{t:129,mm:'28 mm, track back ahead of her',ly:'The windows',f(t,u){stage(t);chorus(t);const z=lerp(-.5,1.1,u),g=gown(t,0,z);g.walk(beat(t)*PI,.3);g.arms(.25,-1.9,1.25,-.2,-.5,0);shoot([0,1.3,z+3.7],[0,1.15,z],28)}},
+{t:132.5,mm:'75 mm, fast push',ly:'Every',f(t,u){stage(t);chorus(t);const g=gown(t,0,1.1);g.arms(.5,-.4,.5,-.4);g.look(0,-.12);const d=lerp(3.5,2.35,1-Math.pow(1-u,2));shoot([0,1.5,1.1+d],[0,1.45,1.1],75)}},
+{t:134.7,mm:'35 mm, straight down, she spins against the dancers',ly:'Word you...',f(t,u){stage(t);S.beams.visible=false;light(1.5,1.5,[1,10,2],'#ffd9c0','#5a2a18');const a=(t-134.7)*.42;dancers.forEach((d,i)=>{const o=i<10,n=o?10:14,r=o?2.05:3.2,k=(o?i:i-10)/n*PI*2+a*(o?1.15:1);const x=Math.cos(k)*r,z=-.5-Math.sin(k)*r;const ga=.42*(o?1.15:1),St=.46,w=Math.sin(k*(o?2:3)-(t-134.7)*2.1),w2=Math.sin(k*(o?2:3)-(t-134.7)*2.1-.6),yw=Math.atan2(Math.cos(k)*0-Math.sin(k),-Math.cos(k));
+    d.at(x,0,z,yw);const sc=d.g.scale.x,p=((t-134.7)*ga*r)/(2*St)+rnd(i+5),foot=j=>{const q=p+j*.5,n=Math.floor(q),u=q-n,e=ease(clamp(u*2)),off=(n+e-q-.25)*2*St/sc;return[(j?.1:-.1),u<.5?Math.sin(PI*u*2)*.07:0,off]};
+    d.body.position.set(0,.85-.02*Math.cos(p*4*PI),0);d.body.rotation.set(.04,.5,.05*w2);const u0=((p%1)+1)%1;plant(d,foot(0),foot(1),[0,0]);shade(d,.3,.3);
+    d.arms(1.4+.28*w,-.25-.25*w2,1.4-.28*w,-.25+.2*w2,-.1,.1);d.look(.35,-.12+.12*w)});
   const g=gown(t,0,-.5);g.skirt.visible=false;show('fan');const cw=-(t-134.7)*1.15;S.fan.rotation.y=cw;g.g.rotation.y=cw;g.arms(1.45,-.1,1.45,-.1);g.look(0,-1.15);const r=(t-134.7)*.3;A.position.set(0,8.6-u*.7,-.5);A.up.set(Math.sin(r),0,-Math.cos(r));A.lookAt(0,0,-.5);A.fov=2*Math.atan(36/A.aspect/2/35)*180/PI;A.updateProjectionMatrix()}},
 {t:138.27,mm:'45 mm, push in to her face, the TVs go out behind her',ly:'Push another out',soft:t=>({fg:[C.cGown.g],f:0,b:lerp(.8,3,ss(t,139,142))}),f(t,u){
   // the wall dies from its edges inward, so the last sets to go are the ones around her head
   const off=v=>139.1+3.05*(1-clamp(Math.hypot((v.c-3.5)/4,(v.r-1.2)/4.6)))+rnd(v.n)*.3;stage(t,{tv:v=>{const o=off(v);return t>o+.07?'#0b0c10':t>o?'#e6ecf2':tvLive(t)(v)}});
   const d=ss(t,139.6,142.5);hemi.intensity=lerp(1.25,.5,d);sun.intensity=lerp(1.5,1.0,d);S.beams.visible=t<140.6;
-  tick(t);chorus(t);const list=[];dancers.forEach((f,i)=>{const go=138.75+rnd(i*5+2)*1.9;list.push([f.g.position.x,f.g.position.z,go,['#ff6a2b','#2c2b33','#ff9a5a']]);dissolve(f,seg(t,go,go+.9))});scatter(t,list);
+  tick(t);chorus(t);const list=[];dancers.forEach((f,i)=>{const go=138.75+rnd(i*5+2)*1.9;list.push([f.g.position.x,f.g.position.z,go,['#ff6a2b','#2c2b33','#ff9a5a']]);dissolve(f,seg(t,go,go+.9));f.shadow.visible=t<go+.45});scatter(t,list);
   const g=gown(t,0,.4),p=ss(t,139.0,139.6)*(1-ss(t,140.6,141.6));g.arms(.35+.5*p,-.5,.35+.5*p,-.5,-.25*p,-.25*p);g.look(.05*Math.sin((t-138.3)*1.3),-.04);
   const e=ease(u);shoot([lerp(-.35,0,e),lerp(1.45,1.5,e),.4+lerp(4.0,1.02,e)],[0,lerp(1.32,1.49,e),.4],45)}},
 {t:142.7,mm:'28 mm, locked',ly:'Who is it that I',f(t){stage(t,{spot:1,empty:1});const g=gown(t,0,0);g.look(0,.12);shoot([0,1.5,5.6],[0,1.55,0],28)}},
