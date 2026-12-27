@@ -173,3 +173,11 @@ Greybox v17 (same day, Drew: the dancers "drift like they are floating"): in the
 Hand-fixed (`tools/stills-v17/fix.py`): 27 two dancers had Claudia's streak and clip, 28 one TV had cracked glass. Use the fixed files, not the job ids, as references for 27 and 28.
 Left as is: 21 has no star clip.
 Next, only on Drew's yes: 4 H3 clips, 7 + 9 + 6 + 8 s = 60 credits.
+
+### Rough cut 5 (2026-12-27)
+
+Rough cut 4b with five clips changed (`clips-rc5/`): 21, 23, 25, 27 made on MiniMax H3 from greybox v17 and its stills (60 credits, one take each, requests and job ids in `prompts/video-v17/`), and P, the laptop chat. Build with `./rebuild.sh 5`. Full cut in project files `rough-cut-5/`, raw renders in `rough-cut-5/raw-clips/`.
+
+Checks: voice in 21, 23 and 27 sits exactly on the song (0 ms). 25 came back with its own music and a re-sung voice; its syllables start within about 0.1 s of the song. TV wall 8 by 6 in every full view. Overhead: Claudia clockwise, dancers counterclockwise (measured).
+Free fixes (`tools/clips-v17/`): 21, the slab rose, then was back on the floor after the cut, so it now stays down until the second shot; 25, the cut to the close-up moved 3 frames earlier onto the beat.
+Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut to the close-up is about 0.45 s later than in the greybox (2:12.96); the couple still wear a slightly different ghost look in 20 (solid) and 21 (see-through).
