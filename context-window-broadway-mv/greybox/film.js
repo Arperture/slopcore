@@ -42,10 +42,24 @@ const tvLive=t=>v=>['#5d7186','#74899c','#4c5f73','#8296a6'][(v.n*5+Math.floor(b
 function stage(t,o={}){show('stage');S.pieces.forEach(p=>{p.o.visible=true;p.o.position.copy(p.home);p.o.scale.set(1,1,1)});S.beams.children.forEach(b=>b.visible=true);S.fan.visible=false;S.cone.visible=S.pool.visible=!!o.spot;S.beams.visible=!o.spot;S.house.visible=true;S.crowd.visible=!o.empty;S.balc.visible=!!o.balc;S.riser.visible=!!o.riser;
   if(o.spot){light(.42,.3,[0,6,8],'#9fb0d8','#0a0a10');spot.intensity=5.5;spot.position.set(0,9,1.6);spot.target.position.set(0,0,0);spot.angle=.21;bg('#040406');tvs(()=>'#0d0f14')}
   else{light(1.25,1.5,[2,8,9],'#ffd9c0','#5a2a18');bg('#120807');tvs(o.tv||tvLive(t))}}
-function danceMove(d,t,i){const b=beat(t),k=Math.floor(b/8)%3,s=Math.sin(b*PI),c=Math.sin(b*PI/2+(i%2)*PI),bob=Math.abs(Math.sin(b*PI))*.05;d.body.position.y=.9-bob;
-  if(k===0)d.arms(1.2+.5*c,-.5,1.2-.5*c,-.5);else if(k===1)d.arms(.4,-1.6-.4*s,2.6,-.2,-.6,0);else d.arms(2.5+.2*s,-.2,2.5+.2*s,-.2);
-  d.lR.rotation.z=-.22-.08*c;d.lL.rotation.z=.22-.08*c;d.body.rotation.z=.07*c;d.kR.rotation.x=bob*5;d.kL.rotation.x=bob*5}
-const chorus=(t,dz=0)=>dancers.forEach((d,i)=>{const row=i<12?0:1,k=i%12,x=(k<6?-1:1)*(2.0+(k%6)*.95+row*.45);d.at(x+Math.sin(beat(t)*PI/4)*.25,0,-2.6-row*1.5+dz,0);danceMove(d,t,i)});
+// The dance: one 16-beat phrase of four long shapes that melt into each other (sweep one way, rise, sweep back, turn).
+// Nobody stops on a shape. Elbows and head arrive late, the phrase runs down the line like a wave, and everyone is a little different.
+const SHAPES=[ // out R, elbow R, out L, elbow L, forward R, forward L, lean, twist, travel, knees, head turn, head tilt
+  [1.45,-.25,.35,-.75,-.15,-1.15,-.20,-.42,-.42,.16,-.45,.02],
+  [2.35,-.55,2.55,-.55,-.25,-.25,.03,0,-.05,.02,0,-.28],
+  [.35,-.75,1.45,-.25,-1.15,-.15,.20,.42,.42,.16,.45,.02],
+  [.55,-1.15,.55,-1.15,-.75,-.75,0,0,.05,.09,0,.12]];
+const shape=(b,k)=>{const n=((b/4)%4+4)%4,i=Math.floor(n),u=n-i,p=j=>SHAPES[(i+j+4)%4][k],m1=(p(1)-p(-1))/2,m2=(p(2)-p(0))/2;return(2*u**3-3*u*u+1)*p(0)+(u**3-2*u*u+u)*m1+(3*u*u-2*u**3)*p(1)+(u**3-u*u)*m2};
+function danceMove(d,t,i,side=1,delay=0){const a=.9+.2*rnd(i+61),b=beat(t)-delay-.5*rnd(i+17),v=(k,late=0)=>shape(b-late,k)*a,R=side>0?[0,1,2,3,4,5]:[2,3,0,1,5,4],kn=v(9);
+  d.arms(v(R[0]),v(R[1],.55),v(R[2]),v(R[3],.55),v(R[4]),v(R[5]));
+  const sway=side*v(6),c=((b+4)%16+16)%16,spin=c<4?ease(clamp(c/4))*PI*2*side:0; // one smooth turn on the way from the last shape to the first
+  d.body.rotation.z=sway;d.body.rotation.y=side*v(7,.2);d.head.rotation.set(v(11,.4),side*v(10,.7),-sway*.5);d.g.rotation.y+=spin;
+  const sh=side*v(8),low=clamp(.5+sh);d.body.position.y=.9-kn*.32;d.g.position.x+=sh;
+  // weight rolls from foot to foot: the leg it leaves stretches out, the other one bends under
+  d.lR.rotation.z=-sway-.12-.30*Math.max(0,sh);d.lL.rotation.z=-sway+.12+.30*Math.max(0,-sh);
+  d.lR.rotation.x=-.75*kn*2*(1-low);d.kR.rotation.x=1.5*kn*2*(1-low);d.lL.rotation.x=-.75*kn*2*low;d.kL.rotation.x=1.5*kn*2*low;
+  if(spin){const w=Math.sin(PI*c/4);d.lR.rotation.x-=.25*w;d.kR.rotation.x+=.55*w}}
+const chorus=(t,dz=0)=>dancers.forEach((d,i)=>{const row=i<12?0:1,k=i%12,side=k<6?-1:1,x=side*(2.2+(k%6)*1.08+row*.5);d.at(x,0,-2.6-row*1.5+dz,0);danceMove(d,t,i,side,(k%6)*.45+row*.8)});
 const gown=(t,x,z,yaw=0)=>{const g=C.cGown;g.at(x,0,z,yaw);sing(g,t);g.skirt.rotation.z=Math.sin(beat(t)*PI/2)*.04;return g};
 
 const noir=(h=1.3,s=1.1,dir=[-4,7,4])=>{light(h*1.55,s*1.5,dir,'#ffffff','#4a4a4a');bg('#0b0b0c')};
@@ -148,14 +162,14 @@ function dance(t){hold(C.exNoir,C.mNoir,DX,DZ,1.9+(t-105.6)*.42,t,.42,.06);C.exN
 function singer(t){const c=C.cNoir;c.at(-2.3,.35,-3.0,.35);sing(c,t);c.arms(.28,-2.15,.28,-2.15,-.45,-.45);c.body.rotation.z=.035*Math.sin(beat(t)*PI/2);c.look(.15,.02);return c}
 const alone=(t,m,x,y,z)=>{hold(C.exPast,m,x,z,.45,t,.42,.03);C.exPast.g.visible=false;m.g.position.y=y;return m};
 // the ex never leaves: the body turns into a digital ghost he goes on dancing with, thinner and thinner
-const GH=t=>ss(t,107.65,109.2),turnYaw=t=>.45+.42*(Math.min(t,113.3)-107.0)*ss(t,107.0,108.7),YE=turnYaw(113.3);
-function ghostDance(t){tick(t);const x=C.exNoir,m=C.mNoir;hold(x,m,DX,DZ,turnYaw(t),t,.42,.05);smooth(x,1);ghost(x,GH(t));dissolve(x,.62*seg(t,110.2,113.5));m.look(.1,lerp(.02,.2,ss(t,111,113)))}
+const GH=t=>ss(t,107.65,109.2),LIFT=113.8,turnYaw=t=>.45+.42*(Math.min(t,108.7)-107.0)*ss(t,107.0,108.7)+.05*(clamp(t,108.7,LIFT)-108.7),YE=turnYaw(LIFT);
+function ghostDance(t){tick(t);const x=C.exNoir,m=C.mNoir;hold(x,m,DX,DZ,turnYaw(t),t,.42,.05);smooth(x,1);ghost(x,GH(t));dissolve(x,.4*seg(t,110.2,113.5));m.look(.1,lerp(.02,.2,ss(t,111,113)))}
 // each flick of the scroll carries what is left of the dance up, like an old chat: first the ghost, out of his arms, then the piece of floor he stands on
-const FLICK=[113.3,114.9,116.65,117.75,118.7],flick=(t,f)=>1-Math.pow(1-seg(t,f,f+.75),3),scroll=t=>2.4*flick(t,114.9)+FLICK.slice(2).reduce((a,f)=>a+1.2*flick(t,f),0);
+const FLICK=[LIFT,115.0,116.65,117.75,118.7],flick=(t,f)=>1-Math.pow(1-seg(t,f,f+.75),3),scroll=t=>2.4*flick(t,115.0)+FLICK.slice(2).reduce((a,f)=>a+1.2*flick(t,f),0);
 function moments(t){const y=scroll(t);S.clubBits.forEach(b=>{if(b.at===123.1)b.o.visible=false});S.moments.forEach((m,i)=>{m.visible=i===2;m.position.y=y});
-  if(t<113.3)return ghostDance(t);
-  tick(t);const m=C.mNoir,x=C.exNoir;hold(x,m,DX,DZ,YE,t,.42,.03);m.g.position.y+=y;m.look(0,lerp(.2,.4,ss(t,114,115)));
-  const up=2.0*flick(t,113.3)+2.6*flick(t,113.9);x.g.position.y+=up;smooth(x,1);ghost(x,1);dissolve(x,lerp(.62,1,seg(t,113.5,114.7)));if(t<116.4)scatter(t,[[x.g.position.x,x.g.position.z,113.15,['#ffffff','#9a9a9a','#dedede']]])}
+  if(t<LIFT)return ghostDance(t);
+  tick(t);const m=C.mNoir,x=C.exNoir;hold(x,m,DX,DZ,YE,t,.42,.03);m.g.position.y+=y;m.look(0,lerp(.2,-.55,ss(t,LIFT+.1,LIFT+.7))+.75*ss(t,115.3,116.2));
+  const up=2.0*flick(t,LIFT)+2.6*flick(t,LIFT+.5);x.g.position.y+=up;smooth(x,1);ghost(x,1);dissolve(x,lerp(.4,1,seg(t,LIFT+.3,LIFT+1.3)));if(t<116.4)scatter(t,[[x.g.position.x,x.g.position.z,LIFT-.05,['#ffffff','#9a9a9a','#dedede']]])}
 
 const X=[
 {t:0,mm:'65 mm, slow track to her face',ly:'',f(t,u){show('piano','darkFloor');light(1.5,1.6,[3,5,5]);bg('#07080c');play(C.cPiano,t);C.cPiano.look(0,.3);glow.position.set(.8,1.4,.1);glow.intensity=2;const e=ease(u);shoot([lerp(.55,.25,e),lerp(1.05,1.18,e),lerp(2.5,2.75,e)],[lerp(.42,.2,e),lerp(.95,1.12,e),0],65)}},
@@ -191,7 +205,7 @@ const X=[
 {t:126.3,mm:'28 mm, same shot: the pull back keeps going and reveals the whole stage',ly:"I'm running out of",f:goneAndBuilt},
 {t:129,mm:'28 mm, track back ahead of her',ly:'The windows',f(t,u){stage(t);chorus(t,lerp(0,1.6,u));const z=lerp(-.5,1.1,u),g=gown(t,0,z);g.walk(beat(t)*PI,.3);g.arms(.25,-1.9,1.25,-.2,-.5,0);shoot([0,1.3,z+3.7],[0,1.15,z],28)}},
 {t:132.5,mm:'75 mm, fast push',ly:'Every',f(t,u){stage(t);chorus(t,1.6);const g=gown(t,0,1.1);g.arms(.5,-.4,.5,-.4);g.look(0,-.12);const d=lerp(3.5,2.35,1-Math.pow(1-u,2));shoot([0,1.5,1.1+d],[0,1.45,1.1],75)}},
-{t:134.7,mm:'35 mm, straight down, she spins against the dancers',ly:'Word you...',f(t,u){stage(t);S.beams.visible=false;light(1.5,1.5,[1,10,2],'#ffd9c0','#5a2a18');const a=(t-134.7)*.42;dancers.forEach((d,i)=>{const o=i<10,n=o?10:14,r=o?2.05:3.2,k=(o?i:i-10)/n*PI*2+a*(o?1.15:1);const x=Math.cos(k)*r,z=-.5-Math.sin(k)*r;d.at(x,0,z,Math.atan2(-x,-(z+.5)));danceMove(d,t,i);d.arms(1.45,-.1,1.45,-.1);d.walk(beat(t)*PI,.25);d.arms(1.45+.1*Math.sin(beat(t)*PI),-.1,1.45+.1*Math.sin(beat(t)*PI),-.1)});
+{t:134.7,mm:'35 mm, straight down, she spins against the dancers',ly:'Word you...',f(t,u){stage(t);S.beams.visible=false;light(1.5,1.5,[1,10,2],'#ffd9c0','#5a2a18');const a=(t-134.7)*.42;dancers.forEach((d,i)=>{const o=i<10,n=o?10:14,r=o?2.05:3.2,k=(o?i:i-10)/n*PI*2+a*(o?1.15:1);const x=Math.cos(k)*r,z=-.5-Math.sin(k)*r;const w=Math.sin(k*(o?2:3)-(t-134.7)*2.1),w2=Math.sin(k*(o?2:3)-(t-134.7)*2.1-.6);d.at(x,0,z,Math.atan2(-x,-(z+.5))-1.0);d.walk((t-134.7)*PI*1.15+k,.3);d.arms(1.45+.28*w,-.25-.25*w2,1.45-.28*w,-.25+.2*w2,-.25,.1);d.body.rotation.z=.12*w2;d.body.rotation.y=.25*w;d.look(.35,-.12+.12*w)});
   const g=gown(t,0,-.5);g.skirt.visible=false;show('fan');const cw=-(t-134.7)*1.15;S.fan.rotation.y=cw;g.g.rotation.y=cw;g.arms(1.45,-.1,1.45,-.1);g.look(0,-1.15);const r=(t-134.7)*.3;A.position.set(0,8.6-u*.7,-.5);A.up.set(Math.sin(r),0,-Math.cos(r));A.lookAt(0,0,-.5);A.fov=2*Math.atan(36/A.aspect/2/35)*180/PI;A.updateProjectionMatrix()}},
 {t:138.27,mm:'45 mm, push in to her face, the TVs go out behind her',ly:'Push another out',soft:t=>({fg:[C.cGown.g],f:0,b:lerp(.8,3,ss(t,139,142))}),f(t,u){
   // the wall dies from its edges inward, so the last sets to go are the ones around her head

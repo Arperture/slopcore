@@ -110,7 +110,9 @@ export const lampAt=x=>123.3+Math.abs(x)/1.6*.17;
  for(const r of[2.05,3.2,4.35]){const t=add(g,new T.TorusGeometry(r,.035,6,64),mat('#ff7a33',{glow:1}),0,.012,-.5);t.rotation.x=Math.PI/2}
  box(g,24,12,.3,or,0,6,-9);for(const s of[-1,1]){box(g,.3,12,13,'#b8440f',s*10.4,6,-2.5);for(const y of[2.9,5.8]){box(g,2.6,.14,11,dk,s*8.9,y,-3);for(let i=0;i<8;i++)bar(g,[s*7.7,y,-8+i*1.4],[s*7.7,y+.9,-8+i*1.4],.03,dk);box(g,.05,.05,11,dk,s*7.7,y+.9,-3)}for(let i=0;i<5;i++)bar(g,[s*7.7,0,-8+i*2.6],[s*7.7,9,-8+i*2.6],.07,dk)}
  S.beams=grp(g);for(let i=0;i<9;i++){const x=-6.4+i*1.6;box(g,.3,.35,.3,dk,x,8.4,-1);sph(g,.14,mat('#ffb27a',{glow:1}),x,8.2,-1);const b=cyl(S.beams,.1,.9,7.6,mat('#ff9a55',{glow:1,op:.055}),x*.82,4.5,-1.2,14);b.rotation.z=x*.045}
- S.tvs=[];const cols=['#ff9fc4','#61ba52','#5fb9ec','#ffd23a','#f3f3f3','#ff7a33','#a98bff'];let n=0;for(let r=0;r<6;r++)for(let c=0;c<8;c++){const w=1.12,h=.88,x=(c-3.5)*1.2+(rnd(n)-.5)*.1,y=.55+r*.95,z=-6.6+(rnd(n+40)-.5)*.5;box(g,w,h,.7,'#2e2b30',x,y,z);const s=plane(g,w*.82,h*.78,new T.MeshBasicMaterial({color:cols[n%7]}),x,y,z+.36);S.tvs.push({s,r,c,n,col:cols[Math.floor(rnd(n+7)*7)]});n++}
+ S.tvs=[];const cols=['#ff9fc4','#61ba52','#5fb9ec','#ffd23a','#f3f3f3','#ff7a33','#a98bff'];let n=0;for(let r=0;r<6;r++)for(let c=0;c<8;c++){const w=1.12,h=.88,x=(c-3.5)*1.16,y=.5+r*.92,z=-6.6; // 8 across, 6 high, all the same size, no gaps, the same in every shot of act 3
+  box(g,w,h,.7,'#2e2b30',x,y,z);const s=plane(g,w*.82,h*.78,new T.MeshBasicMaterial({color:cols[n%7]}),x,y,z+.36);S.tvs.push({s,r,c,n,col:cols[Math.floor(rnd(n+7)*7)]});n++}
+ box(g,9.26,5.48,.1,'#1b191c',0,2.8,-6.98); // dark back of the wall, so nothing shows through between the sets
  box(g,2.6,.4,2.2,'#3a3236',0,.2,-3.4);S.riser=g.children.at(-1);
  for(const s of[-1,1])box(g,3.4,14,.8,'#7a2410',s*9.9,6,4.4);box(g,23,3.4,.8,'#7a2410',0,10.6,4.4);for(const s of[-1,1])box(g,.25,9.4,.9,'#e0a050',s*8.15,4.3,4.42);box(g,16.5,.25,.9,'#e0a050',0,8.95,4.42);
  // house

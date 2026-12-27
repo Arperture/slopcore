@@ -151,3 +151,14 @@ Drew approved both retries (51 + 10 credits), so both stand-ins are gone. `clips
 
 - 04 (same request again) passed the filter: one unbroken take, follows the greybox closely. Seedance re-sang the voice, so sync is not exact: measured within 70 ms on "Tell me / Everything", about 190 ms late on "You said you saw her at park" (small, in profile), about 30 ms on "You'd had a bad day" (weaker measurement). The piano lamp from shot 3 is missing after the cut at 0:21.
 - 20 (`request-shot-20.json`, no video reference, so the greybox look can't leak): sync 0 ms. Lesson: in the grey noir scene H3 mistook the greybox for the look.
+
+### Drew's notes on rough cut 4 (2026-12-27)
+
+Acts 1 and 2 are good as they are in 4b, including the 480p rise at 1:17 without rain. Change only these:
+
+- 1:53 ghost must follow the greybox. Greybox v16 turns the couple side-on, so he is visible before the ghost lifts (at 1:53.8, second flick 1:54.3, slab 1:55.0).
+- Act 3 TV wall: one flat even grid, 8 across and 6 high, plain screens, in every shot. In 4b it changes between 2:06.3 and 2:14.7, because stills 24 to 26 show mixed sizes and pictures. Shots 29 to 34 already have the 8 by 6 wall.
+- Act 3 dancers too robotic: greybox has a new flowing phrase that runs down the line, and overhead rings that glide. The visors go (the greybox never had them).
+- Laptop messages at the end smaller: done in code, `clips-rc5/P.mp4`, `tools/rough-cut-5/pfix.py`.
+
+Next, only on Drew's yes: new stills 21, 23b, 24, 25, 26, 27, 28 (7 x 0.75 = 5.25 credits), then clips 21-22, 23-24, 25-26, 27-28 (7 + 9 + 6 + 8 s on H3 = 60 credits).
