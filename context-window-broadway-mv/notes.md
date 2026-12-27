@@ -195,3 +195,8 @@ Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut 
 ## Rough cut 7 (2026-12-27)
 - The transition above is in. Drew liked the preview ("This is good"), then approved the mic clip: MiniMax H3, 8 s, 16 credits, one take, job 9ae44103-2ad5-4026-818a-01d2835cd50c. Voice sync 0 ms (match .90), no cuts, her look right in stills.
 - clips-rc7/: 14 (ends at 1:35.0), T (the transition and the mic shot), 17 (from the couple). The two older shots of Claudia in the bar at 1:39 to 1:45.5 are out. `rebuild.sh` builds it.
+
+## Rough cut 8 (2026-12-27)
+- Drew approved a 4.41-credit upscale of the 480p park rise (ByteDance on Higgsfield, 1080p, standard), job e2a04697-638f-4d02-bf9e-10c474a01120. Everything else is rough cut 7, which Drew called perfect.
+- clips-rc8/14: made by `tools/clips-rc8/rise.py`. The old slowdown (20.5 s to 22 s) repeated a frame about every 15; this one draws in-between frames instead. clips-rc8/T: the breakup made again from the sharper footage with `tools/transition/digital.py`.
+- Picture sits within 0.3 px of the old one, colour within 2 levels of 255, about twice the fine detail.
