@@ -1,7 +1,7 @@
 // The film: 36 shots, one function each. Everything is a function of song time.
 import {T,clamp,lerp,seg,ease,ss,mix,rnd,outBack,BEAT,hold} from './kit.js';
 import {lampAt,scene,S,C,all,couples,dancers,hemi,sun,spot,glow,rain,growPark,laptop} from './sets.js';
-import {tick,change,hologram,solid,dissolve,scatter} from './holo.js';
+import {tick,ghost,change,hologram,solid,dissolve,scatter} from './holo.js';
 const q=new URLSearchParams(location.search),W=+q.get('w')||1280,H=+q.get('h')||720,NOLABEL=!!window.PREVIS&&!q.has('labels');let CLEAN=NOLABEL;
 const out=document.getElementById('c');out.width=W;out.height=H;const ctx=out.getContext('2d');
 const gl=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});gl.setPixelRatio(1);gl.setSize(W,H,false);gl.outputColorSpace=T.SRGBColorSpace;
@@ -147,16 +147,15 @@ const smooth=(f,k)=>{f.blank.visible=k>0;f.blank.scale.set(.9*lerp(.72,1,k),1.12
 function dance(t){hold(C.exNoir,C.mNoir,DX,DZ,1.9+(t-105.6)*.42,t,.42,.06);C.exNoir.look(-.3,.05);C.mNoir.look(.2,.12)}
 function singer(t){const c=C.cNoir;c.at(-2.3,.35,-3.0,.35);sing(c,t);c.arms(.28,-2.15,.28,-2.15,-.45,-.45);c.body.rotation.z=.035*Math.sin(beat(t)*PI/2);c.look(.15,.02);return c}
 const alone=(t,m,x,y,z)=>{hold(C.exPast,m,x,z,.45,t,.42,.03);C.exPast.g.visible=false;m.g.position.y=y;return m};
-// the ex lets go, walks to the door and out into white light; his arms stay where the ex was
-function leave(t){const go=ss(t,109.0,109.7),x=C.exNoir;alone(t,C.mNoir,DX,0,DZ);const m=C.mNoir;m.look(0,.1+.3*ss(t,111.6,112.6));
-  if(t<109.0){hold(C.exNoir,m,DX,DZ,.45,t,.42,.04);smooth(x,1)}
-  else if(t<112.3){const P=[[109.0,[1.31,-.99]],[109.7,[1.28,-1.45]],[110.6,[1.95,-2.45]],[111.4,[2.6,-3.45]],[112.3,[2.8,-4.6]]],p=path(P,t),n=path(P,Math.min(112.3,t+.15)),q=path(P,Math.max(109,t-.15)),h=Math.atan2(n[0]-q[0],n[1]-q[1]);x.at(p[0],0,p[1],lerp(.45,h>0?h:h+2*PI,go));x.walk((t-109)*7.2,.45*go);x.arms(.08,-.25,.08,-.25);smooth(x,1)}
-  S.clubDoor.rotation.y=-1.9*ss(t,110.5,111.2)*(1-ss(t,112.2,112.75));if(x.g.position.z<-3.9)x.g.visible=false}
-// each flick of the scroll carries the whole stack up
-const FLICK=[113.55,114.6,116.65,117.75,118.7],scroll=t=>FLICK.reduce((a,f)=>a+1.2*(1-Math.pow(1-seg(t,f,f+.75),3)),0);
-function moments(t){const y=scroll(t),at=[y+2.8,y+9,y];S.clubBits.forEach(b=>{if(b.at===123.1)b.o.visible=false});S.moments.forEach((m,i)=>{m.visible=i!==1;m.position.y=at[i]});
-  hold(C.exPast,C.mPast,DX,DZ,.9+(t-113)*.35,t,.42,.05);smooth(C.exPast,1);C.exPast.g.position.y+=at[0];C.mPast.g.position.y+=at[0];
-  const m=C.mNoir;hold(C.exNoir,m,DX,DZ,.45,t,.42,.03);C.exNoir.g.visible=false;m.g.position.y=at[2];m.look(0,.4)}
+// the ex never leaves: the body turns into a digital ghost he goes on dancing with, thinner and thinner
+const GH=t=>ss(t,107.65,109.2),turnYaw=t=>.45+.42*(Math.min(t,113.3)-107.0)*ss(t,107.0,108.7),YE=turnYaw(113.3);
+function ghostDance(t){tick(t);const x=C.exNoir,m=C.mNoir;hold(x,m,DX,DZ,turnYaw(t),t,.42,.05);smooth(x,1);ghost(x,GH(t));dissolve(x,.62*seg(t,110.2,113.5));m.look(.1,lerp(.02,.2,ss(t,111,113)))}
+// each flick of the scroll carries what is left of the dance up, like an old chat: first the ghost, out of his arms, then the piece of floor he stands on
+const FLICK=[113.3,114.9,116.65,117.75,118.7],flick=(t,f)=>1-Math.pow(1-seg(t,f,f+.75),3),scroll=t=>2.4*flick(t,114.9)+FLICK.slice(2).reduce((a,f)=>a+1.2*flick(t,f),0);
+function moments(t){const y=scroll(t);S.clubBits.forEach(b=>{if(b.at===123.1)b.o.visible=false});S.moments.forEach((m,i)=>{m.visible=i===2;m.position.y=y});
+  if(t<113.3)return ghostDance(t);
+  tick(t);const m=C.mNoir,x=C.exNoir;hold(x,m,DX,DZ,YE,t,.42,.03);m.g.position.y+=y;m.look(0,lerp(.2,.4,ss(t,114,115)));
+  const up=2.0*flick(t,113.3)+2.6*flick(t,113.9);x.g.position.y+=up;smooth(x,1);ghost(x,1);dissolve(x,lerp(.62,1,seg(t,113.5,114.7)));if(t<116.4)scatter(t,[[x.g.position.x,x.g.position.z,113.15,['#ffffff','#9a9a9a','#dedede']]])}
 
 const X=[
 {t:0,mm:'65 mm, slow track to her face',ly:'',f(t,u){show('piano','darkFloor');light(1.5,1.6,[3,5,5]);bg('#07080c');play(C.cPiano,t);C.cPiano.look(0,.3);glow.position.set(.8,1.4,.1);glow.intensity=2;const e=ease(u);shoot([lerp(.55,.25,e),lerp(1.05,1.18,e),lerp(2.5,2.75,e)],[lerp(.42,.2,e),lerp(.95,1.12,e),0],65)}},
@@ -184,10 +183,10 @@ const X=[
 {t:91.5,mm:'35 mm, same move, rising to 45 degrees',ly:'Tonight',phone:1,f(t){phoneScene();oneMove(t);const f=ss(t,93.4,97);if(f>0)rain(t,0,14,14,46,34,.55,f)}},
 {t:99,mm:'28 mm, wide, slow push in',ly:'Your favorite song',f(t,u){club(t);dance(t);singer(t);const e=ease(u);shoot([lerp(-.9,-.5,e),1.65,lerp(5.4,4.6,e)],[-.25,1.25,-1.6],28)}},
 {t:101.2,mm:'80 mm, on her at the microphone, the couple turning past in front',ly:'Was the first part of our exchange',soft:()=>({fg:[C.mNoir.g,C.exNoir.g],f:7,b:0}),f(t,u){club(t);dance(t);const c=singer(t);c.look(.32,.05);const e=ease(u);shoot([lerp(3.0,2.7,e),1.78,lerp(2.5,2.1,e)],[lerp(-.75,-.9,e),1.66,-2.7],80)}},
-{t:105.6,mm:'65 mm, past his shoulder, the ex turns to us and the face goes smooth',ly:"Your ex's name",f(t,u){club(t);const w=ss(t,105.7,107.0);singer(t);hold(C.exNoir,C.mNoir,DX,DZ,lerp(1.9,.45,w),t,.42,.05);C.exNoir.look(lerp(-.5,.12,w),0);smooth(C.exNoir,ss(t,106.7,107.5));const e=ease(u);shoot([lerp(1.05,1.12,e),1.62,lerp(2.0,1.75,e)],[lerp(1.32,1.3,e),1.52,DZ],65)}},
-{t:108.7,mm:'28 mm, locked, wide',ly:'The reason you feel pain',f(t){club(t);singer(t);leave(t);shoot([3.4,1.65,4.9],[1.15,1.2,-1.3],28)}},
-{t:113.1,mm:'25 mm, level: the moments scroll up and away like an old chat',ly:'Is somewhere way up there',f(t,u){club(t);moments(t);const c=C.cNoir;c.at(-1.25,0,.9,1.25);sing(c,t);c.look(-.1,lerp(-.2,-.5,ss(t,113.3,114.4)));c.arms(.1,-.15,.1,-.15);const e=ease(u);shoot([-.2,lerp(2.0,2.2,e),lerp(6.3,6.0,e)],[.25,lerp(2.3,2.65,e),-.6],25)}},
-{t:115.5,mm:'28 mm, from high up, looking down past the moments at her reaching',ly:"And I can't scroll back",f(t,u){club(t);moments(t);const c=C.cNoir,up=ss(t,115.7,116.5),dn=ss(t,118.5,119.6),j=Math.sin(clamp((t-116.6)/1.7)*PI);c.at(lerp(-.9,-.6,up),0,lerp(.6,.25,up),.35);sing(c,t);c.body.position.y+=.07*j;c.look(.12,lerp(-.75,-.1,dn));c.arms(.12,-.15,lerp(.12,.25,up*(1-dn)),-.15,-1.1*up*(1-dn),-2.75*up*(1-dn));const e=ease(u);shoot([lerp(-2.1,-1.7,e),lerp(4.5,5.0,e),lerp(4.9,3.6,e)],[lerp(.55,-.15,ss(t,116.6,118.6)),lerp(2.05,1.15,ss(t,116.6,118.6)),-.2],28)}},
+{t:105.6,mm:'65 mm, past his shoulder: the face goes, then the body turns to static',ly:"Your ex's name",f(t,u){club(t);const w=ss(t,105.7,107.0);singer(t);hold(C.exNoir,C.mNoir,DX,DZ,lerp(1.9,turnYaw(t),w),t,.42,.05);C.exNoir.look(lerp(-.5,.12,w),0);smooth(C.exNoir,ss(t,106.7,107.5));tick(t);ghost(C.exNoir,GH(t));const e=ease(u);shoot([lerp(1.05,1.12,e),1.62,lerp(2.0,1.75,e)],[lerp(1.32,1.3,e),1.52,DZ],65)}},
+{t:108.7,mm:'35 mm, slow push in: he goes on dancing with a ghost',ly:'The reason you feel pain',f(t,u){club(t);singer(t);ghostDance(t);const e=ease(u);shoot([lerp(3.3,2.7,e),1.65,lerp(4.4,3.0,e)],[lerp(.45,.75,e),1.25,-1.3],35)}},
+{t:113.1,mm:'25 mm, level: the ghost scrolls up out of his arms like an old chat',ly:'Is somewhere way up there',f(t,u){club(t);moments(t);const c=C.cNoir;c.at(-1.25,0,.9,1.25);sing(c,t);c.look(-.1,lerp(-.2,-.5,ss(t,113.3,114.4)));c.arms(.1,-.15,.1,-.15);const e=ease(u);shoot([-.2,lerp(2.0,2.2,e),lerp(6.3,6.0,e)],[.25,lerp(2.3,2.65,e),-.6],25)}},
+{t:115.5,mm:'28 mm, from high up, looking down past him at her reaching',ly:"And I can't scroll back",f(t,u){club(t);moments(t);const c=C.cNoir,up=ss(t,115.7,116.5),dn=ss(t,118.5,119.6),j=Math.sin(clamp((t-116.6)/1.7)*PI);c.at(lerp(-.9,-.6,up),0,lerp(.6,.25,up),.35);sing(c,t);c.body.position.y+=.07*j;c.look(.12,lerp(-.75,-.1,dn));c.arms(.12,-.15,lerp(.12,.25,up*(1-dn)),-.15,-1.1*up*(1-dn),-2.75*up*(1-dn));const e=ease(u);shoot([lerp(-2.1,-1.7,e),lerp(4.5,5.0,e),lerp(4.9,3.6,e)],[lerp(.55,-.15,ss(t,116.6,118.6)),lerp(2.05,1.15,ss(t,116.6,118.6)),-.2],28)}},
 {t:120,mm:'28 mm, slow pull back: the room goes out, the theater builds itself around her',ly:"It's gone, it's gone, never coming back",sub:t=>t>123.2?{mm:'same shot, stage, gown and dancers appear in space',ly:"It's gone, it's gone, never coming back"}:null,f:goneAndBuilt},
 {t:126.3,mm:'28 mm, same shot: the pull back keeps going and reveals the whole stage',ly:"I'm running out of",f:goneAndBuilt},
 {t:129,mm:'28 mm, track back ahead of her',ly:'The windows',f(t,u){stage(t);chorus(t,lerp(0,1.6,u));const z=lerp(-.5,1.1,u),g=gown(t,0,z);g.walk(beat(t)*PI,.3);g.arms(.25,-1.9,1.25,-.2,-.5,0);shoot([0,1.3,z+3.7],[0,1.15,z],28)}},
