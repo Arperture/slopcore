@@ -191,3 +191,7 @@ Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut 
 - From 1:35 the park tiles break up to white wireframe and sparks from the edges in, the man on his bench goes last, black at about 1:38. The bar stage builds out of the black, Claudia first, from 1:38.1; she sings "Your favorite song was the first part of our exchange"; cut to the couple at 1:45.5 (frame 2532, unchanged). The old wide bar shot (1:39.0 to 1:41.3) and the shot with the couple passing her go out.
 - Made in code: tools/transition/digital.py (tiles pinned to the ground with a tracked homography). Claudia's part is a stand-in cropped from the current clip.
 - Needs one new clip of Claudia leaning into the mic, frames 2354 to 2531 (7.4 s): MiniMax H3, 8 s, quoted 16 credits. References: stills/v15/shot-18 cropped to her, character sheet 3 noir, voice from 1:38.08.
+
+## Rough cut 7 (2026-12-27)
+- The transition above is in. Drew liked the preview ("This is good"), then approved the mic clip: MiniMax H3, 8 s, 16 credits, one take, job 9ae44103-2ad5-4026-818a-01d2835cd50c. Voice sync 0 ms (match .90), no cuts, her look right in stills.
+- clips-rc7/: 14 (ends at 1:35.0), T (the transition and the mic shot), 17 (from the couple). The two older shots of Claudia in the bar at 1:39 to 1:45.5 are out. `rebuild.sh` builds it.
