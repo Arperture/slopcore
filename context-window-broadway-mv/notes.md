@@ -14,7 +14,7 @@ Frames: 01 0784132f-4562-4945-90bd-c58826a058be, 02 14fe641f-4eae-4d69-9945-7ea2
 
 ## Round 2 job ids (review notes, 2026-12-24; these replace the ones above)
 06 b9deee02-8410-47c6-b6d4-08e715a53187, 07 0f895649-ede3-4f7e-ada8-83d72d88f60f, 08 0aa3a4a2-409a-4b95-bbed-1975f49f8b70, 09 fb4ef521-cc10-4298-92b4-37800419a10c, 13 cc4dd5c5-e48f-4ab8-86fe-c065349da6c9, 14 f49b8c51-4a6e-44ab-a7c5-3cedd314b264, 15 98470804-aecc-4fe4-8a6a-75c710b0f80f, 16 bdcc1545-c92c-43b4-9124-5ca6c346743b, 17 5efa1e25-366f-43b2-9c5c-541f351882f5, 18 cd411b81-3454-4a90-89dd-b901e6d8c63f, 19 e34325f9-d9e3-4e82-9f35-8239433ac400, 19b 21519106-9829-4b23-b5d7-ad2d5c9790b5, 22 308998c8-fc1a-4bda-bcfb-695a307565f2, 23 dd71017e-97a2-472a-89e2-4fdbab77d2b0, 25 26c4741e-bfd3-44c2-8ad0-5e43840010d5, 26 2464e274-6edf-4975-b3c2-052d081d90b1, 27 e564cb00-c6f0-4cc8-afaf-a2f45f173447, 35 d80f817c-33b0-406c-b254-27af0506c68e, 36 c195d46f-a259-4075-a9a9-514a34b10a0f
-19b is cropped. Shot times changed: 26 2:12.5 to 2:14.7, 27 2:14.7 to 2:20.7, 28 2:20.7 to 2:22.7. Greybox v13: 27 is 2:14.7 to 2:18.3, 28 (push in to her face, TVs go out, dancers dissolve) is 2:18.3 to 2:22.7.
+19b is cropped. Shot times changed: 26 2:12.5 to 2:14.7, 27 2:14.7 to 2:20.7, 28 2:20.7 to 2:22.7. Greybox v13: 27 is 2:14.7 to 2:18.3, 28 (push in to her face, TVs go out, dancers dissolve) is 2:18.3 to 2:22.7. Greybox v14: 23 and 24 are one pull back, 2:00 to 2:09 (bar goes out, theater, gown and dancers appear); 25 starts at 2:09.
 
 ## Character sheets (2026-12-24, Nano Banana 3, 2K, 12 credits)
 Files in character-sheets/. Job ids, chosen first then alternate:

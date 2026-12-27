@@ -6,12 +6,15 @@ import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 import {S,C,couples,dancers} from './sets.js';
 const clock={value:0};
 // ---- digital noise: small cubes of the figure turn to static, then to nothing
-function noisy(f){const amt={value:0},seen=new Map();f.g.traverse(o=>{if(!o.isMesh)return;let m=seen.get(o.material);if(!m){m=o.material.clone();seen.set(o.material,m);m.onBeforeCompile=s=>{s.uniforms.uD=amt;s.uniforms.uT=clock;
+function noisy(f){const amt={value:0},sweep={value:-99},side={value:1},seen=new Map();f.g.traverse(o=>{if(!o.isMesh)return;let m=seen.get(o.material);if(!m){m=o.material.clone();seen.set(o.material,m);m.onBeforeCompile=s=>{s.uniforms.uD=amt;s.uniforms.uT=clock;s.uniforms.uS=sweep;s.uniforms.uK=side;
   s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
-  s.fragmentShader='uniform float uD,uT;varying vec3 vW;float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\n'+s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
-  if(uD>0.){vec3 q=floor(vW*vec3(24.,30.,24.));float k=hh(q),n=hh(q+floor(uT*12.)*7.);float e=k*.8+n*.12;if(e<uD*1.12-.12)discard;if(e<uD*1.12+.16)gl_FragColor.rgb=n>.66?vec3(1.):n>.33?gl_FragColor.rgb*1.5:vec3(.04);}`)};m.customProgramCacheKey=()=>'noisy'}o.material=m});return amt}
-const NOISE=new Map([...couples.flat(),C.mPark,...dancers].map(f=>[f,noisy(f)]));
+  s.fragmentShader='uniform float uD,uT,uS,uK;varying vec3 vW;float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\n'+s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+  if(uS>-90.){vec3 q=floor(vW*vec3(26.,32.,26.));float d=(uS-vW.y-hh(q)*.3)*uK;if(d<0.)discard;if(d<.05)gl_FragColor.rgb=hh(q+floor(uT*12.)*7.)>.5?vec3(1.,.55,.25):vec3(1.);}
+  if(uD>0.){vec3 q=floor(vW*vec3(24.,30.,24.));float k=hh(q),n=hh(q+floor(uT*12.)*7.);float e=k*.8+n*.12;if(e<uD*1.12-.12)discard;if(e<uD*1.12+.16)gl_FragColor.rgb=n>.66?vec3(1.):n>.33?gl_FragColor.rgb*1.5:vec3(.04);}`)};m.customProgramCacheKey=()=>'noisy'}o.material=m});amt.sweep=sweep;amt.side=side;return amt}
+const NOISE=new Map([...couples.flat(),C.mPark,C.cNoir,C.cGown,...dancers].map(f=>[f,noisy(f)]));
 export const dissolve=(f,k)=>{NOISE.get(f).value=k;if(k>=1)f.g.visible=false};
+export const tick=t=>{clock.value=t};
+export const change=(from,to,y)=>{for(const[f,s]of[[from,-1],[to,1]]){const n=NOISE.get(f);n.sweep.value=y;n.side.value=s}};
 // ---- cubes of static drifting off into space. list: [x, z, start, colours]
 const D=new T.Object3D(),col=new T.Color();
 export function scatter(t,list){S.bits.visible=true;const per=Math.floor(S.bits.count/list.length);let n=0;for(const[px,pz,go,cs]of list)for(let j=0;j<per;j++){const a=go+rnd(j)*1.0,v=clamp((t-a)/(1.1+rnd(j+50)*1.3)),h=.1+rnd(j+99)*1.7,th=rnd(j+7)*6.283,r=.12+.2*rnd(j+31),out=v*(.5+1.5*rnd(j+70));
@@ -42,4 +45,4 @@ export function hologram(t,W){clock.value=t;for(const it of items){const far=Mat
    if(it.kind==='tree'||it.kind==='sky'){it.o.visible=!on;continue}
    for(const[m,mm]of it.mesh)m.material=on?BLACK:mm;for(const l of it.line)l.visible=on;if(it.hide)for(const h of it.hide)h.visible=!on;if(it.kind==='stone')it.o.visible=!on}
   S.pathLine.visible=t>W.ground-.6}
-export function solid(){for(const it of items){it.o.visible=true;for(const[m,mm]of it.mesh)m.material=mm;for(const l of it.line)l.visible=false;if(it.hide)for(const h of it.hide)h.visible=true}S.pathLine.visible=false;for(const u of NOISE.values())u.value=0}
+export function solid(){for(const it of items){it.o.visible=true;for(const[m,mm]of it.mesh)m.material=mm;for(const l of it.line)l.visible=false;if(it.hide)for(const h of it.hide)h.visible=true}S.pathLine.visible=false;for(const u of NOISE.values()){u.value=0;u.sweep.value=-99}}

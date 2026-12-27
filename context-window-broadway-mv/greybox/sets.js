@@ -105,6 +105,7 @@ export function rain(t,cx,cy,cz,W,H,L,frac=1){const a=S.rainG.attributes.positio
  box(g,14,.1,8,'#333',0,-.05,0)}
 
 // ---------- the big stage: floor y=0, z -9..4.6; house from z=6
+export const lampAt=x=>123.3+Math.abs(x)/1.6*.17;
 {const g=set('stage'),dk='#1b1517',or='#d9561c';box(g,24,.3,14,'#2a2426',0,-.15,-2.3);box(g,24,1.4,.2,'#16100f',0,-.7,4.7);
  for(const r of[2.05,3.2,4.35]){const t=add(g,new T.TorusGeometry(r,.035,6,64),mat('#ff7a33',{glow:1}),0,.012,-.5);t.rotation.x=Math.PI/2}
  box(g,24,12,.3,or,0,6,-9);for(const s of[-1,1]){box(g,.3,12,13,'#b8440f',s*10.4,6,-2.5);for(const y of[2.9,5.8]){box(g,2.6,.14,11,dk,s*8.9,y,-3);for(let i=0;i<8;i++)bar(g,[s*7.7,y,-8+i*1.4],[s*7.7,y+.9,-8+i*1.4],.03,dk);box(g,.05,.05,11,dk,s*7.7,y+.9,-3)}for(let i=0;i<5;i++)bar(g,[s*7.7,0,-8+i*2.6],[s*7.7,9,-8+i*2.6],.07,dk)}
@@ -117,7 +118,18 @@ export function rain(t,cx,cy,cz,W,H,L,frac=1){const a=S.rainG.attributes.positio
  S.balc=grp(H);for(const b of[0,1,2]){const y=3+b*3;box(S.balc,26,.9,.4,'#b07a3a',0,y,20+b);for(const s of[-1,1])box(S.balc,.4,.9,13,'#b07a3a',s*12.4,y,14);for(let r=0;r<3;r++)rowS(y+.6+r*.4,21+b+r*.9,34);for(let i=0;i<9;i++)sph(S.balc,.1,mat('#ffcf8a',{glow:1}),-10+i*2.5,y,19.7+b)}box(S.balc,30,16,.3,'#3a1a14',0,6,27);seat.count=k;H.add(seat);
  S.crowd=new T.InstancedMesh(new T.SphereGeometry(.15,10,8),mat('#120d0e'),400);k=0;for(let r=0;r<14;r++)for(let i=0;i<26;i++){const x=(i-12.5)*.62;d.position.set(x+(rnd(i+r*30)-.5)*.1,-.5+r*.1+rnd(i*3+r)*.08,6.7+r);d.updateMatrix();S.crowd.setMatrixAt(k++,d.matrix)}S.crowd.count=k;H.add(S.crowd);
  S.cone=add(g,new T.CylinderGeometry(.15,1.5,9,32,1,true),new T.MeshBasicMaterial({color:'#dfe8ff',transparent:true,opacity:.1,depthWrite:false,side:T.BackSide}),0,4.5,0);S.pool=add(g,new T.CircleGeometry(1.5,40),mat('#cfd8ee',{glow:1,op:.3}),0,.02,0);S.pool.rotation.x=-Math.PI/2;
- S.fan=grp(scene,0,.75,-.5);for(let i=0;i<16;i++){const w=add(S.fan,new T.CylinderGeometry(.12,1.25,.7,3,1,true,i*Math.PI/8,Math.PI/8),mat(i%2?'#17171b':'#ff6a2b',{two:1,flat:1}),0,-.36,0)}}
+ S.fan=grp(scene,0,.75,-.5);for(let i=0;i<16;i++){const w=add(S.fan,new T.CylinderGeometry(.12,1.25,.7,3,1,true,i*Math.PI/8,Math.PI/8),mat(i%2?'#17171b':'#ff6a2b',{two:1,flat:1}),0,-.36,0)}
+ // when each piece of the theatre turns up as it builds itself around her (shot 23): floor circles, lamps, floor, televisions from the middle out, scaffolding, walls, arch and house
+ const scr=new Map(S.tvs.map(v=>[v.s,v]));let tv=0;
+ S.pieces=g.children.map((o,i)=>{const p=o.position,k=rnd(i*3+1),type=o.geometry?.type,P=o.geometry?.parameters||{};let at=125.6,far=0;
+  if(o===S.cone||o===S.pool||o===S.riser)at=Infinity;else if(o===S.beams)at=0;else if(o===S.house)at=125.5;
+  else if(type==='TorusGeometry')at=123.15+(P.radius-2.05)/1.15*.22;
+  else if(p.z===-1&&p.y>8)at=lampAt(p.x);
+  else if(P.width===24&&P.depth===14)at=123.45;else if(P.width===24&&P.height===1.4)at=124.6;
+  else if(scr.has(o)||P.depth===.7&&P.height===.88){const v=scr.get(o)||S.tvs[tv++];at=123.75+Math.hypot(v.c-3.5,(v.r-1.5)*.9)*.33+rnd(v.n+3)*.25+(scr.has(o)?.22:0);far=v.n+1}
+  else if(Math.abs(p.x)>=7&&Math.abs(p.x)<9.2&&p.z<4){at=124.3+k*1.0;far=100+i}
+  else if(p.z===-9||Math.abs(p.x)===10.4)at=125.05+k*.3;
+  return{o,at,far,home:p.clone(),floor:P.width===24&&P.depth===14}})}
 
 // ---------- living room
 {const g=set('room');box(g,9,.1,9,'#5a4030',0,-.05,0);box(g,9,3.4,.1,'#6c6350',0,1.7,-3.1);box(g,.1,3.4,9,'#5f5746',-3.4,1.7,0);box(g,.1,3.4,9,'#5f5746',4,1.7,0);
