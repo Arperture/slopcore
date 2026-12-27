@@ -1,0 +1,132 @@
+{
+ "requests": [
+  {
+   "index": 1,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and silver coat. Image 3 is a finished picture from the same film. Take only the look of the piano and the colored lights from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot in a dark empty space. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a long pearl-silver satin coat over a black turtleneck. She sits at the left edge in profile, facing right, on a piano bench, playing a black grand piano with its lid open. Because we see her other side, no star clip and no streak are visible. A thick stream of small glowing lights in pink, mint, yellow and pale blue pours up out of the open piano and draws the shapes of several blossom trees in the dark behind it, trunks and round crowns made only of lights. A few first real pink blossoms and small patches of real green grass begin to appear around the piano. Shiny black space all around. 1950s Technicolor musical film look.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "1d1e7f4c-62be-4b39-b4ae-bf5a0ec3e3c0"
+     },
+     {
+      "role": "image_references",
+      "value": "6f59fe86-f37f-4f07-9642-8582014b3a24"
+     },
+     {
+      "role": "image_references",
+      "value": "04458025-a675-4c37-85e2-42fcccc41047"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Image 3 is the character sheet of the man. Image 4 is a finished picture from the same film. Take only the look of the park, the light and the film color from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nMedium wide shot from the front. This is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. The couples are adults in 1950s dress clothes, waltzing slowly in a ballroom hold. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. He sits on a white park bench, right of the middle, head low, looking at the ground. Claudia stands BEHIND the bench, left of him, both hands on its top rail, leaning in and looking down at him, singing. He does not notice her. A violet couple behind at the left, a peach couple behind at the right, the white bridge at the left, a thick brown tree trunk at the right.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "93d48740-902e-4d0f-b162-36157fd891dd"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     },
+     {
+      "role": "image_references",
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0"
+     },
+     {
+      "role": "image_references",
+      "value": "10c78927-959c-4d48-bb7f-c030a0647cc5"
+     }
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. She stands full-length just right of the middle in front of the empty bench, arms at her sides, facing us, mouth closed, alone. Everything around her is black empty space with thin white wireframe lines, like an old computer model: a grid for the ground, an empty wireframe park bench, a wireframe bridge at the left and round wireframe bushes. No trees, no grass, no sky. She is the only thing that is real and in full color, softly lit from behind so her black hair stands out from the black. A thin glowing orange line rises straight up behind her. Small square pixels in white, olive and blue drift up from the empty seat of the bench: the last of the man who sat there. He is gone. Real photography of a real woman.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "98bd9fb5-1f64-456d-981a-a01ed6a2bd74"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     }
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and trench coat. Image 3 is the character sheet of the man. Image 4 is the character sheet of the ex-girlfriend. Image 5 is a finished picture from the same film. Take only the black and white film look and the lighting from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. Claudia stands on the little stage at the left, full-length, at the standing microphone, singing; she is lit by one small spotlight. On the pale parquet at the right the man and the ex-girlfriend slow dance close together, full-length, he with his back to us, she held in his arms with her head by his shoulder. They do not look at Claudia. Nobody else is in the bar.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "22e24ee3-d97a-40d3-84d2-248789700904"
+     },
+     {
+      "role": "image_references",
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456"
+     },
+     {
+      "role": "image_references",
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910"
+     },
+     {
+      "role": "image_references",
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391"
+     },
+     {
+      "role": "image_references",
+      "value": "1759df85-972b-4800-8924-fa8e3942d1e2"
+     }
+    ]
+   }
+  },
+  {
+   "index": 19,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture from the same film. Take only the look of the theater, televisions, dancers and gown from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot straight on, symmetrical, from slightly above. A huge theater is building itself out of black empty space. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She stands small in the middle, full-length, on the inside of the smallest of three thin glowing orange circles set flat in a polished black floor. Behind her old televisions, already switched on with a pale grey glow, float in the dark and slide together into a tall wall; some are still tilted and apart. In rows on both sides of her dancers form out of drifting small square specks of white and orange light: some are finished, some are still half made of specks. The dancers are adults in black suits with orange piping, orange belts and black visors, their mouths closed. Black scaffolding and tall orange walls are only partly there at the back. Stage lamps shine down from above. No platform, no steps, no audience. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "4a975620-49bc-4b64-b9bc-fa40cb892491"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "5b4b043a-c25c-475a-8e43-f00ccc37f6ee"
+     }
+    ]
+   }
+  }
+ ]
+}
