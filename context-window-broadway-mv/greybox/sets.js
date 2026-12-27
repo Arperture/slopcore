@@ -143,6 +143,30 @@ cast('mPark',{skin:SK,hair:'#3a2a20',top:'#4b5a34',under:'#a9adb3',hood:'#a9adb3
 cast('mNoir',{skin:'#cfcfcf',hair:'#1c1c1c',top:'#33363b',under:'#f0f0f0',legs:'#2c2f33',shoe:'#0c0c0c',h:1.82,w:1.18});
 cast('exRed',{skin:SK,hair:'#a3431f',style:'long',top:'#e01c24',fore:SK,legs:SK,shoe:'#b0151c',skirt:'#e01c24',skirtLen:.62,skirtR:.45,h:1.7});
 cast('exM',{skin:SK,hair:'#4a3020',top:'#b99b72',legs:'#b99b72',h:1.82,w:1.12});
+for(const n of['mPast'])cast(n,{skin:'#cfcfcf',hair:'#1c1c1c',top:'#33363b',under:'#f0f0f0',legs:'#2c2f33',shoe:'#0c0c0c',h:1.82,w:1.18});
+for(const n of['exPast'])cast(n,{skin:'#dedede',hair:'#4c4c4c',style:'long',top:'#c3c0ba',belt:'#a3a09a',legs:'#d0d0d0',shoe:'#0d0d0d',skirt:'#c3c0ba',skirtLen:.62,skirtR:.28,h:1.72});
 cast('exNoir',{skin:'#dedede',hair:'#4c4c4c',style:'long',top:'#c3c0ba',belt:'#a3a09a',legs:'#d0d0d0',shoe:'#0d0d0d',skirt:'#c3c0ba',skirtLen:.62,skirtR:.28,h:1.72});
 export const couples=[['#ff7d66','#79b4ee','#e8c25a'],['#b98ae6','#8f6fc4','#a3431f'],['#ffb18a','#f08f5a','#2a1a14']].map(([d,s,h],i)=>{cast('w'+i,{skin:SK,hair:h,style:i===2?'bun':'long',top:d,fore:SK,legs:SK,shoe:d,skirt:d,skirtLen:.62,skirtR:.46,h:1.68});cast('m'+i,{skin:SK,hair:'#2e2018',top:s,legs:s,h:1.8,w:1.1});return[C['w'+i],C['m'+i]]});
 export const dancers=[];for(let i=0;i<24;i++){cast('d'+i,{skin:i%3?SK:'#8a5a3c',hair:'#17171b',style:'bun',top:'#2c2b33',belt:'#ff6a2b',legs:'#2c2b33',glove:'#ff6a2b',h:1.68+rnd(i)*.14});dancers.push(C['d'+i])}
+
+// ---------- the noir bar as one memory: a room that can go out piece by piece, and a stack of moments that scrolls up like an old chat
+{const g=set('club');S.clubBits=[];const it=(at,x=0,y=0,z=0)=>{const o=grp(g,x,y,z);S.clubBits.push({o,at});return o},W=(o)=>mat('#f2f2f2',{glow:1,...o});
+ let q=it(124.35);box(q,13,.1,11,'#454545',0,-.05,.4);for(let i=0;i<13;i++)box(q,.02,.012,11,'#343434',-6+i,.002,.4);
+ q=it(124.0);box(q,13,4.4,.2,'#707070',0,2.2,-4.3);box(q,13,1.1,.24,'#424242',0,.55,-4.27);
+ q=it(123.8);box(q,.2,4.4,9,'#5c5c5c',-6.4,2.2,.1);box(q,.2,4.4,9,'#5c5c5c',6.4,2.2,.1);
+ // little stage with a curtain and a microphone
+ q=it(123.4,-2.3,0,-3.1);box(q,3.0,.35,1.9,'#2d2d2d',0,.175,0);box(q,3.0,.04,.06,W(),0,.33,.96);for(let i=0;i<15;i++)cyl(q,.11,.13,3.3,i%2?'#3c3c3c':'#4b4b4b',-1.4+i*.2,2.0,-.95,10);box(q,3.2,.3,.3,'#262626',0,3.65,-.95);
+ S.mic=it(120.9,-2.3,.35,-2.62);cyl(S.mic,.15,.17,.03,'#111',0,.02,0);cyl(S.mic,.012,.012,1.36,'#cfcfcf',0,.7,0,8);sph(S.mic,.045,'#e0e0e0',0,1.42,0);
+ for(const[x,t]of[[.55,121.3],[4.95,121.0]]){q=it(t,x,0,-4.12);box(q,1.1,1.8,.1,'#262626',0,2.1,0);for(let i=0;i<13;i++)box(q,.94,.075,.05,W(),0,1.33+i*.128,.07)}
+ // the door out
+ q=it(122.9,2.75,0,-4.14);box(q,1.35,2.5,.1,'#1b1b1b',0,1.25,0);S.clubGlow=box(q,1.1,2.3,.04,W(),0,1.17,.05);S.clubDoor=grp(q,-.55,0,.09);box(S.clubDoor,1.1,2.3,.06,'#333333',.55,1.17,0);sph(S.clubDoor,.04,'#ccc',.98,1.1,.06);
+ q=it(120.3,5.3,0,-1.6);box(q,.8,1.02,3.4,'#363636',0,.51,0);box(q,1.0,.07,3.6,'#9a9a9a',0,1.05,0);for(let i=0;i<6;i++)cyl(q,.05,.05,.28,i%2?'#ddd':'#888',.1,1.22,-1.3+i*.5);for(const z of[-1.1,0,1.1]){cyl(q,.2,.2,.08,'#5e5e5e',-.85,.74,z);cyl(q,.03,.16,.72,'#222',-.85,.36,z)}
+ for(const[x,z,t]of[[-4.6,-.9,121.9],[-4.2,1.5,122.3],[4.4,2.0,122.6]]){q=it(t,x,0,z);cyl(q,.42,.42,.04,'#777',0,.74,0);cyl(q,.04,.22,.74,'#2c2c2c',0,.37,0);sph(q,.07,W(),0,.83,0);cyl(q,.13,.13,.4,'#4a4a4a',.62,.2,0);cyl(q,.13,.13,.4,'#4a4a4a',-.62,.2,0)}
+ for(const[x,z,t]of[[1.4,-.8,123.1],[-3.4,.3,121.6],[4.4,.4,122.1]]){q=it(t,x,0,z);bar(q,[0,3.3,0],[0,4.4,0],.012,'#222');cyl(q,.08,.36,.2,'#bcbcbc',0,3.2,0);sph(q,.1,W(),0,3.1,0)}
+ // moments, oldest on top
+ S.moments=[0,1,2].map(()=>{const o=grp(g,1.4,0,-.8);const sh=new T.Shape(),w=1.5,h=1.15,r=.35;sh.moveTo(-w+r,-h);sh.lineTo(w-r,-h);sh.quadraticCurveTo(w,-h,w,-h+r);sh.lineTo(w,h-r);sh.quadraticCurveTo(w,h,w-r,h);sh.lineTo(-w+r,h);sh.quadraticCurveTo(-w,h,-w,h-r);sh.lineTo(-w,-h+r);sh.quadraticCurveTo(-w,-h,-w+r,-h);const m=add(o,new T.ExtrudeGeometry(sh,{depth:.09,bevelEnabled:false}),'#8d8d8d',0,.02,0);m.rotation.x=Math.PI/2;m.position.y=.03;return o});
+ // theatre lamps and floor circles, exactly where the finale has them
+ S.clubLamps=[];for(let i=0;i<9;i++){const x=-6.4+i*1.6,o=grp(g,x,8.4,-1);box(o,.3,.35,.3,'#1b1517');sph(o,.17,mat('#ff9a50',{glow:1}),0,-.2,0);cyl(o,.1,.9,7.6,mat('#ff8a40',{glow:1,op:.07}),-x*.18,-3.9,-.2,14).rotation.z=x*.045;S.clubLamps.push(o)}
+ S.clubRings=[2.05,3.2,4.35].map(r=>{const t=add(g,new T.TorusGeometry(r,.035,6,64),mat('#ff7a33',{glow:1}),0,.012,-.5);t.rotation.x=Math.PI/2;return t})}
+// the ex's face can go smooth: nobody left to remember
+for(const n of['exNoir','exPast']){const f=C[n],b=f.blank=sph(f.head,.121,'#dedede',0,.165,.012);b.scale.set(.9,1.12,1.0);b.visible=false}

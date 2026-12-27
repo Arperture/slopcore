@@ -60,22 +60,22 @@
   "still": 95.25
  },
  {
-  "id": "I_shots17-18",
+  "id": "I_shots17-20_bar",
   "a": 99,
-  "b": 108.7,
-  "still": 102.3
+  "b": 113.1,
+  "still": 107.8
  },
  {
-  "id": "J_shots19-21",
-  "a": 108.7,
+  "id": "J_shots21-22_scroll",
+  "a": 113.1,
   "b": 120,
-  "still": 110.9
+  "still": 114.5
  },
  {
-  "id": "K_shots22-23",
+  "id": "K_shot23_gone",
   "a": 120,
   "b": 126.3,
-  "still": 121.1
+  "still": 122
  },
  {
   "id": "L1_shots24-26",

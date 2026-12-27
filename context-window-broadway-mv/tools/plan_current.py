@@ -1,4 +1,4 @@
-# Prompts for every clip that greybox v11 changed. The older ones in prompts/ made the rough cuts; plan.py has them.
+# Prompts for every clip that the current greybox changed. The older ones in prompts/ made the rough cuts; plan.py has them.
 import os,sys
 sys.path.insert(0,os.path.dirname(__file__))
 from plan import CL,MAN1,PARK,NOIR,EX2,MAN2
@@ -57,12 +57,37 @@ clip('14-15-phone',77.0,91.5,15,'G_shots14-15',[('14-new','the look at 3 to 5 se
 0.0 to 1.5 seconds: the picture on a phone fills most of the frame: a small woman with a black bob in a yellow dress between two panes of glass, in a black space with a thin white wireframe ground and bench. 1.5 to 4.5 seconds: the camera pulls straight back and the edges of the phone appear, then his hands holding it, then the side of his face and his shoulder. 4.5 to 8 seconds: it keeps pulling back over his shoulder until we look over his back at his head, his grey hood and the glowing phone. 8 to 14.5 seconds: it keeps moving back and climbs, showing the back of the wooden bench he sits on, alone, then the wet path and the grass around him, looking down more and more. The movement never stops or changes direction.
 
 He sits still, looking at the phone, breathing, his thumb moving once. Nobody else is there. All mouths stay closed.''')
-clip('22-car',120.0,122.2,4,'K_shots22-23 (first 2.2 seconds)',[('22-new','the look of the shot'),('M2','a character sheet, only for the man'),('X2','a character sheet, only for the ex-girlfriend')],f'''One shot with no cuts, on a rainy city street at night.
+NOIR2=NOIR.replace("Skin, clothes and everything else stay grey","Skin, clothes, lips and everything else stay grey")
+BAR="A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light."
+TRENCH="She wears a dark belted trench coat."
+BLANK="The ex-girlfriend's face is completely smooth, like an unfinished statue or a face rubbed out of a photograph: no eyes, no nose, no mouth. It is quiet and sad, not frightening: no wounds, no gore."
+N3=[('S3','a character sheet, only for Claudia'),('M2','a character sheet, only for the man'),('X2','a character sheet, only for the ex-girlfriend')]
+clip('17-20-bar',99.0,113.1,15,'I_shots17-20_bar',[('17-new','the look of the first shot'),('18-new','the look of the second shot'),('19-new','the look of the third shot'),('20-new','the look of the fourth shot')]+N3,f'''Four shots, joined by three hard cuts, all in the same small bar. A singer on a little stage, and a couple slow dancing in front of her: a memory that is starting to be forgotten.
 
-{NOIR.replace(", with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes and everything else stay grey, even though the character sheets are in color",", even though the character sheets are in color")} {MAN2} {EX2}
+{NOIR2} {BAR} {CL} {TRENCH} {MAN2} {EX2} The couple never look at Claudia.
 
-0.0 to 2.2 seconds: over the man's shoulder, his back dark at the left. A black 1940s car stands seen from behind: trunk, rear window, license plate without readable letters, two small dim taillights. The ex-girlfriend sits in it, and the car drives forward, away from us, down the wet cobbled street and gets smaller. It never reverses and we never see its front. The camera does not move. All mouths stay closed.''')
-SONG={'04-one-take','07-08','09-10','11-cube','13-walls'}
+0.0 to 2.2 seconds, first shot: wide. Claudia stands on the little stage at the microphone and sings "Your favorite song" from 0.1 to 1.4 seconds. The man and the ex-girlfriend slow dance close together on the pale dance floor, turning slowly. The camera pushes in slowly. Hard cut at 2.2 seconds.
+
+2.2 to 6.6 seconds, second shot: Claudia at the microphone at the left, in sharp focus, singing "Was the first part of our exchange" from 2.4 to 5.1 seconds, then closing her mouth and watching them. The dancing couple turn past at the right, close to the camera, dark and out of focus. Hard cut at 6.6 seconds.
+
+6.6 to 9.7 seconds, third shot: close on the couple. They turn until we look past the back of the man's head at the ex-girlfriend's face. As her face comes around to us from 7.7 to 8.5 seconds, its features melt away. {BLANK} Claudia is not in this shot; her voice sings "Your ex's name" from 7.2 to 8.6 seconds. Hard cut at 9.7 seconds.
+
+9.7 to 14.1 seconds, fourth shot: wide, the camera does not move. Claudia sings "The reason you feel pain" from 9.9 to 12.5 seconds on the stage at the left. The ex-girlfriend lets go of the man, turns, walks to the door in the back wall, opens it onto bright white light and is gone. The door closes. The man stays on the dance floor exactly as he was, his arms still up in the dance hold, holding nobody. He lowers his head.''')
+clip('21-22-scroll',113.1,120.0,7,'J_shots21-22_scroll',[('21-new','the look of the first shot'),('22-new','the look of the second shot')]+N3,f'''Two shots, joined by one hard cut, in the same small bar. Moments from a memory float in the air on slabs of dance floor and scroll upward out of reach, the way old messages scroll off the top of a chat.
+
+{NOIR2} {BAR} The bar has no ceiling, only black above. {CL} {TRENCH} {MAN2} {EX2} {BLANK}
+
+0.0 to 2.4 seconds, first shot: wide, straight on. At the right, two slabs of pale parquet with rounded corners, one above the other. On the upper slab the man and the ex-girlfriend slow dance. On the lower slab, on the floor, the same man stands alone with his arms around nobody. Both slabs move up together in two quick smooth flicks, at 0.5 and 1.5 seconds, stopping after each one, until the dancers are gone into the black above. Claudia stands at the left, off the stage, looks up after them and sings "Is somewhere way up there" from 0.2 to 2.2 seconds. Hard cut at 2.4 seconds.
+
+2.4 to 6.9 seconds, second shot: from high up, looking down. Claudia stands on the floor below and looks up. She stretches one arm up toward the slab with the man on it and sings "And I can't scroll back" from 2.6 to 5.4 seconds. The slab flicks upward at 3.6 and 4.7 seconds, just out of reach of her fingers, and leaves the top of the picture. The man never looks down. She stays there alone with her arm up, then slowly lowers it.''')
+clip('23-gone',120.0,126.3,7,'K_shot23_gone',[('23a','the look at the start: the empty bar'),('23b','the look at the end: orange stage lights in the black'),('S3','a character sheet, only for Claudia')],f'''One continuous slow pull back with no cuts. A woman stands in an empty bar while the room disappears around her piece by piece, and a theatre begins.
+
+{NOIR2} {BAR} {CL} {TRENCH} Nobody else is there.
+
+0.0 to 4.4 seconds: Claudia stands in the middle of the bar facing us, full-length, looking around, and sings "It's gone, it's gone, never coming back" from 0.1 to 5.0 seconds. One after another, things blink out of existence and leave nothing behind: the bar counter at 0.3 seconds, the microphone, the windows, the tables and hanging lamps one by one, the door at 2.9 seconds, the stage and curtain at 3.4 seconds, the walls at 4.0 seconds, the floor at 4.4 seconds. She stays, softly lit, in total black.
+
+4.4 to 6.3 seconds: high above her a row of nine stage lamps switches on from the middle outward, each with a beam of warm orange light, and three thin glowing orange circles light up on the floor around her feet, one after another. Orange is the first color in the picture. She closes her mouth and looks up at the light. The camera keeps pulling back until she is small.''')
+SONG={'04-one-take','07-08','09-10','11-cube','13-walls','17-20-bar','21-22-scroll','23-gone'}
 def prompt(id):
     c=V[id];r=' '.join(f'Image reference {i+1} is {x[1]}.' for i,x in enumerate(c['imgs']))
     s='The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\n' if id in SONG else ''
@@ -73,6 +98,6 @@ def prompt(id):
 
 {e}Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.'''
 if __name__=='__main__':
-    d=os.path.join(os.path.dirname(__file__),'../prompts/greybox-v11');os.makedirs(d,exist_ok=True)
+    d=os.path.join(os.path.dirname(__file__),'../prompts/current-greybox');os.makedirs(d,exist_ok=True)
     for k in V:
         open(f'{d}/{k}.txt','w').write(prompt(k)+'\n');print(k,V[k]['a'],V[k]['b'],V[k]['dur'],'s',len(prompt(k)),'characters')

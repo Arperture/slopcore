@@ -18,10 +18,10 @@ clips/              the 17 clips as used in the cut: trimmed to their place in t
 clips-rc2/          the ten clips changed for rough cut 2
 rebuild.sh          joins the clips and the song into renders/tmp/ (add 1 for rough cut 1)
 storyboard/         storyboard frames and the first look tests
-greybox/            the greybox: three.js source and renders (v11 is the latest full version, with the song)
+greybox/            the greybox: three.js source and renders (v12 is the latest full version, with the song)
 character-sheets/   Claudia, the man and the ex in each scene's clothes
 stills/             the final still for every shot
-prompts/            the video prompt for every clip in the rough cuts; prompts/greybox-v11/ has the new ones for shots the greybox changed
+prompts/            the video prompt for every clip in the rough cuts; prompts/current-greybox/ has the new ones for shots the greybox changed
 tools/              the scripts used for generating, checking, fixing and cutting
 notes.md            sung line times and generation job ids
 ```
