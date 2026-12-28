@@ -221,3 +221,9 @@ Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut 
 - Drew: at 1:17 the picture on the phone freezes while "keep you in the chat" plays; make a short clip of Claudia singing it between the glass walls and put it on the phone in code. One MiniMax H3 take, 5 s, 10 credits (job 463e5472-6ef5-426e-bd32-e02b5eaa0195, `prompts/video-rc12/`), driven by her own voice from 1:16.75; lip sync offset 0 ms.
 - `CRF=0 python3 tools/clips-rc10/rise.py RAW LAST13.png rise0.mp4 park0.mp4`, then `python3 tools/clips-rc12/phone.py rise0.mp4 SINGING.mp4 LAST13.png tools/clips-rc12/Hs.npy clips-rc12/14.mp4`. She sings from 1:17.0 to 1:21.9 (frames 1848-1965). The crane shot slowly lifts her arms, so after about a second only her head, neck and chest come from the singing clip.
 - The phone still turns to a bright glow at about 1:23.8, as in the crane shot itself. Refreshed in final/: widescreen and both verticals. Shorts and thumbnails do not use this part.
+
+## Rough cut 13: the cube shot, 0:59.5 to 1:10.3
+- Drew: the figures looked robotic, too much of the grey box. New grey box (`greybox/`, `cube-remake/`: closer camera, even stroll, plain stand-ins) and one Seedance 2.6 Flash take, 11 s 1080p, 33 credits (job 67e3ffb8-5af2-469a-93d4-48bb2a1c59dc, `prompts/cube-remake/`).
+- Voice sent as the sound of a black-screen video (Drew's tip): lines one and two came back exactly in sync, line three 0.23 then 0.45 s late.
+- Fixed in code (`tools/clips-rc13/`, run in a folder with the raw take as raw.mp4): `heads.py raw.mp4` gives hair to four dancers who came back with bald, dress-coloured heads (the stand-ins had no hair), then `retime.py clips-rc13/11.mp4` brings line three into sync (all phrases now within 0.02 s where she sings), skips one repeated frame and matches the colour to the neighbouring shots.
+- `tools/final/vertical.py` has new framing for this shot. Everything outside frames 1428-1686 is identical to rough cut 12.
