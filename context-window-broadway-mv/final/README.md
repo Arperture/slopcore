@@ -1,4 +1,4 @@
-Posting package made from rough cut 11 (`../rebuild.sh` builds that cut).
+Posting package made from rough cut 12 (`../rebuild.sh` builds that cut).
 
 1. `python3 tools/final/lyrics.py final/context-window-broadway.srt final/lyrics-9x16.ass`
 2. `python3 tools/final/vertical.py renders/tmp/rough-cut-11.mp4 v-master-clean.mp4` (RAW=folder with the untouched renders, see the top of the script)

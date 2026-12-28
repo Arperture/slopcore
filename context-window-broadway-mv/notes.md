@@ -216,3 +216,8 @@ Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut 
 ## Rough cut 11 (2026-12-28)
 - Drew: at 0:22, while Claudia looks into the camera, the dots that make the trees should already be coming out of the piano, on each side so her face stays clear, a few at first, then many. Made in code, no credits: `python3 tools/clips-rc11/piano_sparks.py clips-rc6/B.mp4 clips-rc11/B.mp4`. First spark at frame 505 (0:21.0), about 500 have left the piano by the cut at 546.
 - Vertical: the crop opens from full height to .42 of the width from 0:20.7 to 0:22 and the sparks are drawn again for the tall frame. Refreshed in final/: widescreen, both verticals, Short 1.
+
+## Rough cut 12 (2026-12-28)
+- Drew: at 1:17 the picture on the phone freezes while "keep you in the chat" plays; make a short clip of Claudia singing it between the glass walls and put it on the phone in code. One MiniMax H3 take, 5 s, 10 credits (job 463e5472-6ef5-426e-bd32-e02b5eaa0195, `prompts/video-rc12/`), driven by her own voice from 1:16.75; lip sync offset 0 ms.
+- `CRF=0 python3 tools/clips-rc10/rise.py RAW LAST13.png rise0.mp4 park0.mp4`, then `python3 tools/clips-rc12/phone.py rise0.mp4 SINGING.mp4 LAST13.png tools/clips-rc12/Hs.npy clips-rc12/14.mp4`. She sings from 1:17.0 to 1:21.9 (frames 1848-1965). The crane shot slowly lifts her arms, so after about a second only her head, neck and chest come from the singing clip.
+- The phone still turns to a bright glow at about 1:23.8, as in the crane shot itself. Refreshed in final/: widescreen and both verticals. Shorts and thumbnails do not use this part.

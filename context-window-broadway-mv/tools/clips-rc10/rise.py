@@ -3,7 +3,8 @@
 # It also opens a little squeezed and paler than that frame, so its first second is eased from an exact match into its own framing and colour.
 # Usage: rise.py RENDER LAST_FRAME.png OUT_14 OUT_PARK   OUT_14 = 432 frames (to 1:35.0), OUT_PARK = the 96 after it, for tools/transition/digital.py
 # The render's first frame repeats the end of the shot before, so it is left out.
-import cv2,numpy as np,subprocess as sp,sys
+# CRF=0 in the environment writes lossless copies, to work on further (see tools/clips-rc12/phone.py)
+import cv2,numpy as np,os,subprocess as sp,sys
 W,H=1920,1080;SPAN=66;X,Y,CW,CH=700,60,540,430
 L=cv2.cvtColor(cv2.resize(cv2.imread(sys.argv[2]),(W,H),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2RGB);S=L[Y:Y+CH,X:X+CW]
 yy,xx=np.mgrid[:CH,:CW].astype(np.float32);r=np.hypot((xx+X-962)/142,(yy+Y-258)/150);M=np.clip((1.06-r)/.16,0,1);M=M*M*(3-2*M)
@@ -39,7 +40,7 @@ def lay(f,A,prev,o):
 def rd():
     p=sp.Popen(['ffmpeg','-v','error','-i',sys.argv[1],'-vf','scale=in_color_matrix=bt709','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=sp.PIPE)
     while len(b:=p.stdout.read(W*H*3))==W*H*3:yield np.frombuffer(b,np.uint8).reshape(H,W,3)
-def enc(f):return sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','24','-i','-','-an','-c:v','libx264','-crf','14','-preset','fast','-vf','scale=out_color_matrix=bt709:out_range=tv','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','12288',f],stdin=sp.PIPE)
+def enc(f):return sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','24','-i','-','-an','-c:v','libx264','-crf',os.environ.get('CRF','14'),'-preset','fast','-vf','scale=out_color_matrix=bt709:out_range=tv','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','12288',f],stdin=sp.PIPE)
 R=rd();next(R);head=[next(R) for _ in range(SPAN)];match(head);T=track(head);gain=None;e=[enc(sys.argv[3]),enc(sys.argv[4])];n=0
 for i,f in enumerate(head):
     head[i],gain=lay(f,T[i],gain,float(np.clip((SPAN-i)/14,0,1)))
