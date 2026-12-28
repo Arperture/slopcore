@@ -22,7 +22,7 @@ def track():
         h,_=cv2.findHomography(a,b,cv2.RANSAC,1.5);M.append(M[-1]@h)
     return M
 Hm=track()
-CELL=.034;YH=-1150.;MAN=np.array([960,600.])
+CELL=.034;YH=-1150.;MAN=np.array([930,555.])   # the man in the first frame (960,600 in the rise used up to rough cut 9)
 def ground(x,y):                                        # first-frame pixel -> position on the ground, in tiles
     d=(y-YH)/2000;return (x-960)/2000/d/CELL,-1/d/CELL
 gu0,gv0=ground(*MAN)

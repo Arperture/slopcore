@@ -205,3 +205,10 @@ Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut 
 - Vertical: every shot reframed by hand (`tools/final/vertical.py`); eleven shots cropped from the untouched 1440p renders, the rest from the 1080p cut. The box at 0:59, the phone at 1:20, the stage reveal at 2:08 and the TV and laptop at the end are framed wider over a soft surround.
 - Shorts: 20.75-49.208 (sound raised 4.5 dB), 97.458-126.0, 126.0-151.0, 151.0-192.92 s.
 - The clean vertical, the masters and the widescreen files are in the project files, `final/`.
+
+## Rough cut 10 (2026-12-28)
+- Drew: Claudia's face was garbled at the start of the park rise (1:17), left over from the 480p draft. Approved one new take: Seedance 2.6 Flash, 22 s, 1080p, 66 credits (spent), job 12eb4af3-b9ca-459f-aabc-8f4aab81f8dc, prompt and references in prompts/video-rc10/.
+- clips-rc10/14 and the park for the breakup: `tools/clips-rc10/rise.py`. It lays the clean head from the end of the shot before over hers while she shrinks on the phone (the take's eyes slip from about frame 7), and eases the opening into the take's own framing and colour (it opened up to 34 px off and paler).
+- clips-rc10/T: `python3 tools/transition/digital.py PARK MIC clips-rc10/T.mp4 930,420` (930,420 is the stage centre used in every version). MIC = the mic clip from frame 2354.
+- Left as it is: the phone picture turns from Claudia to a bright glow around 1:24, when it is already small.
+- Everything outside frames 1848-2537 is identical to rough cut 9. Refreshed in final/: widescreen, both verticals, Short 2.
