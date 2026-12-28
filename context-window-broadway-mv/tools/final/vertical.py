@@ -1,13 +1,14 @@
-# The 9:16 version: every shot reframed by hand from the finished widescreen cut (rough cut 8).
+# The 9:16 version: every shot reframed by hand from the finished widescreen cut (rough cut 9).
 # Usage: vertical.py CUT.mp4 OUT.mp4 [--stills DIR t,t,..]
-# Where the untouched MiniMax renders (2560x1440) are the same picture as the cut, the crop is taken from those, so it stays sharper.
+# Where the untouched MiniMax renders (2560x1440) are the same picture as the cut, the crop is taken from those, so it stays sharper
+# (not for the shots with pictures on the TVs, 2880-3232 and 3316-3424, which exist only in the cut).
 import cv2,numpy as np,subprocess as sp,sys,os,tempfile
 from concurrent.futures import ProcessPoolExecutor
 cv2.setNumThreads(1)
 P=os.environ.get('RAW','/mnt/project-files/context-window-broadway/');a=P+'rough-cut-4/clips-as-rendered/';b=P+'rough-cut-5/raw-clips/';v=P+'video-clips/'
 CUT=sys.argv[1];W,H=1080,1920;FULL=.31640625
 # (first frame, frames, raw render, frame of the render that lands on the first frame)
-RAW=[(902,279,a+'07-08.mp4',0),(1181,247,a+'09-10.mp4',0),(1428,259,a+'11.mp4',0),(1687,161,a+'13.mp4',0),(2402,136,P+'rough-cut-7/raw-clips/claudia-at-the-mic.mp4',48),(2538,70,a+'17-20.mp4',162),(2608,106,a+'20.mp4',0),(2880,216,b+'23-24.mp4',0),(3233,192,b+'27-28.mp4',0),(3425,199,v+'M.mp4',0),(3938,348,v+'O.mp4',0)]
+RAW=[(902,279,a+'07-08.mp4',0),(1181,247,a+'09-10.mp4',0),(1428,259,a+'11.mp4',0),(1687,161,a+'13.mp4',0),(2402,136,P+'rough-cut-7/raw-clips/claudia-at-the-mic.mp4',48),(2538,70,a+'17-20.mp4',162),(2608,106,a+'20.mp4',0),(3233,83,b+'27-28.mp4',0),(3425,199,v+'M.mp4',0),(3938,348,v+'O.mp4',0)]
 # Shots: start time, then (time, centre of the crop as a part of the width, width of the crop; FULL fills the screen, more shows more and adds a soft surround)
 F=FULL
 S=[(0,[(0,.33),(6.5,.41)]),(6.9,[(6.9,.62),(14,.635)]),(14.29,[(14.3,.5)]),(22.75,[(23.4,.385),(25,.41),(26.5,.38),(28,.36),(29,.40),(30,.43),(31,.42),(32.5,.44),(34,.45),(35,.50),(35.9,.49),(37,.38),(37.5,.38)]),
