@@ -212,3 +212,7 @@ Left as is: in 21's first shot Claudia's mouth moves very little; in 25 the cut 
 - clips-rc10/T: `python3 tools/transition/digital.py PARK MIC clips-rc10/T.mp4 930,420` (930,420 is the stage centre used in every version). MIC = the mic clip from frame 2354.
 - Left as it is: the phone picture turns from Claudia to a bright glow around 1:24, when it is already small.
 - Everything outside frames 1848-2537 is identical to rough cut 9. Refreshed in final/: widescreen, both verticals, Short 2.
+
+## Rough cut 11 (2026-12-28)
+- Drew: at 0:22, while Claudia looks into the camera, the dots that make the trees should already be coming out of the piano, on each side so her face stays clear, a few at first, then many. Made in code, no credits: `python3 tools/clips-rc11/piano_sparks.py clips-rc6/B.mp4 clips-rc11/B.mp4`. First spark at frame 505 (0:21.0), about 500 have left the piano by the cut at 546.
+- Vertical: the crop opens from full height to .42 of the width from 0:20.7 to 0:22 and the sparks are drawn again for the tall frame. Refreshed in final/: widescreen, both verticals, Short 1.
