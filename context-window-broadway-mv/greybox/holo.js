@@ -13,6 +13,7 @@ function noisy(f){const amt={value:0},sweep={value:-99},side={value:1},ghost={va
   if(uS>-90.){vec3 q=floor(vW*vec3(26.,32.,26.));float d=(uS-vW.y-hh(q)*.3)*uK;if(d<0.)discard;if(d<.05)gl_FragColor.rgb=hh(q+floor(uT*12.)*7.)>.5?vec3(1.,.55,.25):vec3(1.);}
   if(uD>0.){vec3 q=floor(vW*vec3(24.,30.,24.));float k=hh(q),n=hh(q+floor(uT*12.)*7.);float e=k*.8+n*.12;if(e<uD*1.12-.12)discard;if(e<uD*1.12+.16)gl_FragColor.rgb=n>.66?vec3(1.):n>.33?gl_FragColor.rgb*1.5:vec3(.04);}`)};m.customProgramCacheKey=()=>'noisy'}o.material=m});amt.sweep=sweep;amt.side=side;amt.ghost=ghost;return amt}
 const NOISE=new Map([...couples.flat(),C.mPark,C.cNoir,C.cGown,C.exNoir,...dancers].map(f=>[f,noisy(f)]));
+export const noise=f=>NOISE.set(f,noisy(f));
 export const dissolve=(f,k)=>{NOISE.get(f).value=k;if(k>=1)f.g.visible=false};
 // a figure as a projection: scan lines, slipping bands, missing cubes. k 0 solid to 1 ghost
 export const ghost=(f,k)=>{NOISE.get(f).ghost.value=k};

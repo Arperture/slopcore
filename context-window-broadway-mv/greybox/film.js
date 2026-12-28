@@ -1,7 +1,9 @@
 // The film: 36 shots, one function each. Everything is a function of song time.
 import {T,clamp,lerp,seg,ease,ss,mix,rnd,outBack,BEAT,hold} from './kit.js';
 import {lampAt,scene,S,C,all,couples,dancers,hemi,sun,spot,glow,rain,growPark,laptop} from './sets.js';
-import {tick,ghost,change,hologram,solid,dissolve,scatter} from './holo.js';
+import {tick,ghost,change,hologram,solid,dissolve,scatter,noise} from './holo.js';
+import {P} from './shapes.js';
+for(const f of[P.man,...P.pair.flat()])noise(f);
 const q=new URLSearchParams(location.search),W=+q.get('w')||1280,H=+q.get('h')||720,NOLABEL=!!window.PREVIS&&!q.has('labels');let CLEAN=NOLABEL;
 const out=document.getElementById('c');out.width=W;out.height=H;const ctx=out.getContext('2d');
 const gl=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});gl.setPixelRatio(1);gl.setSize(W,H,false);gl.outputColorSpace=T.SRGBColorSpace;
@@ -126,22 +128,23 @@ function oneTake(t){show('piano','park','parkExt');S.darkFloor.visible=t<30;S.pi
 
 // shot 11: the whole park is a hologram cube in black space. Pull out, it turns, push back in while it comes apart and she walks round the bench
 const TURN={trees:64.3,treeSpan:2.3,sky:65.6,ground:68.3,bench:69.0},GONE=[64.5,65.7,66.8],MANGO=68.3,GX=2.3;
-const CUBEWALK=[[62.3,[3.36,-.84]],[63.4,[2.75,-.86]],[64.6,[1.85,-.88]],[65.6,[1.1,-.9]],[66.3,[.72,-.55]],[66.9,[.68,.1]],[67.5,[.95,.72]],[68.4,[1.5,.98]],[69.5,[GX,1.0]]];
-const cubeLen=(()=>{const a=[0];let p=path(CUBEWALK,62.3);for(let i=1;i<=360;i++){const q=path(CUBEWALK,62.3+i*.02);a.push(a[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]));p=q}return t=>{const k=clamp((t-62.3)/.02,0,359.99),i=Math.floor(k);return lerp(a[i],a[i+1],k-i)}})();
-// camera: turn (radians), distance, height, target
-const CUBECAM=[[59.5,[4.4,1.5,2.5,1.15,0]],[60.1,[15,3.6,1.6,2.0,-1.2]],[60.9,[36,8.5,.3,3.7,-2.8]],[61.8,[46,11.5,0,4.1,-3.1]],[62.8,[44,10.8,0,4.0,-3]],[64.2,[21,5.4,.9,2.3,-1.4]],[65.6,[10.2,2.9,1.7,1.35,-.5]],[67.4,[7.0,2.0,1.75,1.12,0]],[70.3,[5.2,1.55,2.35,1.05,.4]]];
+const CUBEWALK=[[0,[3.36,-.84]],[1,[2.75,-.88]],[2,[1.85,-.92]],[3,[1.1,-.92]],[4,[.66,-.6]],[5,[.6,.05]],[6,[.95,.72]],[7,[1.5,.95]],[8,[GX,1.0]]];
+// one even stroll: position by distance walked, so she never rushes and never waits
+const cubePath=(()=>{const pts=[],a=[0];for(let i=0;i<=800;i++){pts.push(path(CUBEWALK,i/100));if(i)a.push(a[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]))}
+  const L=a[800],at=s=>{s=clamp(s,0,L);let i=0;while(i<799&&a[i+1]<s)i++;const k=(s-a[i])/((a[i+1]-a[i])||1);return mix(pts[i],pts[i+1],clamp(k))};return{L,at}})();
+const WALK0=62.7,WALK1=69.6,RAMP=.7,strolled=t=>{const D=WALK1-WALK0,x=clamp(t-WALK0,0,D),v=cubePath.L/(D-RAMP);return x<RAMP?v*x*x/2/RAMP:x>D-RAMP?cubePath.L-v*(D-x)**2/2/RAMP:v*(x-RAMP/2)};
+// camera: distance, height, target. Far out only while the cube is the picture, then close enough to see people
+const CUBECAM=[[59.5,[4.4,1.5,2.5,1.15,0]],[60.1,[14,3.4,1.6,2.0,-1.2]],[60.8,[33,8,.3,3.6,-2.7]],[61.5,[40,10,0,4.0,-3]],[62.2,[33,8,.3,3.6,-2.6]],[63.1,[14,3.6,1.3,2.0,-1.2]],[64.0,[7.6,2.05,1.75,1.25,-.5]],[65.2,[5.7,1.65,1.6,1.12,-.2]],[67.2,[5.1,1.55,1.75,1.05,0]],[68.8,[5.1,1.55,2.1,1.05,.3]],[70.3,[5.2,1.55,2.35,1.05,.4]]];
 function cube(t){show('park');parkLight();growPark(Infinity);S.frame.visible=true;bg('#000000');hologram(t,TURN);
-  allCouples(t);GONE.forEach((g,i)=>couples[i].forEach(f=>dissolve(f,seg(t,g,g+1.3))));
-  const m=manBench(t);dissolve(m,seg(t,MANGO,MANGO+1.2));
+  // couples: two plain shapes close together, turning slowly on their spot
+  [[-1.1,-3.4],[1.0,-3.0],[2.9,-4.6]].forEach(([x,z],i)=>{const a=[.4,2.2,4.1][i]+(i===1?-1:1)*(t-59.5)*.55,sway=.05*Math.sin(beat(t)*PI/2+i),dx=Math.sin(a)*.19,dz=Math.cos(a)*.19;
+    P.pair[i].forEach((f,j)=>{const k=j?-1:1;f.at(x+dx*k+.15*Math.sin(a*.7),0,z+dz*k,a);f.body.rotation.z=sway*k;dissolve(f,seg(t,GONE[i],GONE[i]+1.3))})});
+  P.man.at(2.75,0,-.02,-.12);P.man.body.rotation.x=.02+.012*Math.sin(t*1.6);dissolve(P.man,seg(t,MANGO,MANGO+1.2));
   scatter(t,[[-1.1,-3.4,GONE[0],['#ff7d66','#79b4ee']],[1.0,-3.0,GONE[1],['#b98ae6','#8f6fc4']],[2.9,-4.6,GONE[2],['#ffb18a','#f08f5a']],[2.75,0,MANGO,['#4b5a34','#3d5a86','#a9adb3']]]);
-  let c;if(t<62.3){c=behind(t,3.36,{lean:.8*(1-ss(t,61.4,62.3)),yaw:-.08,hR:3.06,hL:3.3});c.look(0,-.1)}
-  else{const p=path(CUBEWALK,t),n=path(CUBEWALK,Math.min(69.5,t+.2)),q=path(CUBEWALK,Math.max(62.3,t-.2)),mv=ss(t,62.3,62.9)*(1-ss(t,68.9,69.5)),turn=ss(t,68.9,69.8),head=Math.atan2(n[0]-q[0],n[1]-q[1]);
-    // she turns from facing us to facing left, round the end, then right, and at last to us
-    let yaw=t<63.1?lerp(-.08,-PI/2,ss(t,62.3,63.1)):t<69.3?head:PI/2;if(yaw>PI*.75&&t<66)yaw-=2*PI;if(t>=63.1&&t<63.4)yaw=lerp(-PI/2,yaw,seg(t,63.1,63.4));yaw=lerp(yaw,-.15,turn);
-    c=C.cPark;const ph=cubeLen(t)*PI/.66,s=Math.sin(ph);c.at(p[0],0,p[1],yaw);c.walk(ph,.42*mv);c.arms(.22,-.3,.22,-.3,-s*.3*mv,s*.3*mv);c.skirt.rotation.z=.05*s*mv;c.skirt.rotation.x=.06*mv;
-    reach(c,'L',[clamp(p[0]+.12,1.32,3.3),...RAIL],ss(t,62.4,62.9)*(1-ss(t,65.2,65.7)));
-    const cam=(t<66?1:0)*ss(t,63,63.5)*(1-ss(t,65.2,66));c.look(.75*cam-.35*ss(t,67.4,68)*(1-turn),-.04)}
-  sing(c,t);
+  // she turns from us to face left, strolls round the bench, and turns to us at the end
+  const s=strolled(t),p=cubePath.at(s),n=cubePath.at(s+.18),q=cubePath.at(s-.18),mv=ss(t,WALK0,WALK0+.7)*(1-ss(t,WALK1-.7,WALK1)),turn=ss(t,68.8,69.9);let head=Math.atan2(n[0]-q[0],n[1]-q[1]);if(head>PI*.75)head-=2*PI;
+  const yaw=lerp(lerp(-.08,head,ss(t,62.5,63.5)),-.15,turn),step=s*PI/.6;
+  P.lady.at(p[0],.018*Math.abs(Math.sin(step))*mv,p[1],yaw);P.lady.body.rotation.z=.03*Math.sin(step)*mv;P.lady.body.rotation.x=.05*mv+.12*(1-ss(t,62,62.9));
   const k=path(CUBECAM,t),az=lerp(.55,-.42,seg(t,59.5,70.3));shoot([k[2]+Math.sin(az)*k[0],k[1],k[4]+Math.cos(az)*k[0]],[k[2],k[3],k[4]],28)}
 
 // the noir bar: the ex and the man dance, Claudia sings on the little stage, and the memory is wiped line by line
@@ -197,8 +200,8 @@ const X=[
   const a=ss(t,50.1,51.3),b=ss(t,51.7,53.1),k=ss(t,54.0,55.2),c=behind(t,3.24,{lean:1,yaw:-.12,wR:1-a*(1-k)});reach(c,'R',[2.98,lerp(1.24,.98,b),lerp(-.16,.02,b)],a*(1-k));c.look(-.5,.22+.1*b);
   const e=ss(t,50.2,53.2);shoot([lerp(2.85,2.95,e),1.4,lerp(3.0,2.35,e)],[lerp(2.85,2.95,e),lerp(1.2,1.16,e),-.2],50)}},
 {t:55.5,mm:'85 mm, push in past his shoulder, she has run out of bench',ly:"I'm running out of room",soft:()=>({fg:[C.mPark.g],f:7,b:0}),f(t,u){show('park','parkExt');parkLight();growAround(Infinity);manBench(t,2.75);const g=ss(t,55.5,57.6),c=behind(t,lerp(3.24,3.36,g),{lean:.8,yaw:-.05,hR:lerp(3.0,3.06,g),hL:3.3});c.look(lerp(-.35,.02,ss(t,55.6,56.4)),lerp(.1,-.22,ss(t,55.6,56.4)));const e=ease(u);shoot([lerp(3.36,3.34,e),1.46,lerp(3.2,2.65,e)],[lerp(3.24,3.27,e),1.38,-.6],85)}},
-{t:59.5,lab:()=>'11',mm:'28 mm, one move: pull out, the cube turns slowly in space',ly:"The window's getting small",f:cube},
-{t:63.1,lab:()=>'11',mm:'same move, pushing back in as the park comes apart',ly:'Every word you give me / Pushes out another one',f:cube},
+{t:59.5,lab:()=>'11',mm:'28 mm, one move: pull out, the cube turns in space',ly:"The window's getting small",f:cube},
+{t:62.4,lab:()=>'11',mm:'same move, back in close: she strolls round the bench as the park comes apart',ly:'Every word you give me / Pushes out another one',f:cube},
 {t:70.3,mm:'40 mm, push in',ly:"I'm trying",f:glass},
 {t:77,mm:'35 mm, one move: back through the glass, over his back, up',ly:'To keep you in the chat',phone:1,f(t){phoneScene();oneMove(t)}},
 {t:83,mm:'35 mm, same move',ly:'If I can hold all of it / Tell me again',phone:1,f(t){phoneScene();oneMove(t)}},
