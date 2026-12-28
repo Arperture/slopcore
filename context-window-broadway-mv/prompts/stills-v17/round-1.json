@@ -1,0 +1,60 @@
+{
+ "requests": [
+  {
+   "index": 1,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing, and the number of televisions in its rows and columns. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and trench coat. Image 3 is the character sheet of the man. Image 4 is the character sheet of the ex-girlfriend. Image 5 is a finished picture of the same bar. Keep its stage, curtain, windows, blinds, door, counter, lamps, floor and film look exactly. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot straight on. This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. Nobody has colored skin: every face, hand and neck is neutral grey. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. The bar has no ceiling: above the walls is only black. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. On the slab of pale parquet, right of the middle, the man and the ghost of the ex-girlfriend stand face to face in a close slow dance hold, both full-length, both seen from the side in profile. HE is on the right, facing left: solid, real, in his dark suit, his face clearly visible in profile, one hand on her back and one hand holding hers. SHE is on the left, facing him, the same height as he is, feet at the floor: a see-through ghost made only of pale grey light in fine horizontal scan lines with gaps between them, so the wall and floor show through her. She has the soft outline of her long wavy hair and her belted coat, and her head is a smooth blank: no eyes, no nose, no mouth. A few small white square specks come loose from her. No bright glow, no blocks, no bricks. Claudia stands on the bar floor at the left, in front of the little stage, nearer to us than the couple, turned to the right, watching them. The standing microphone on the little stage is unused. There is only one man and one ghost.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3cea7c8e-7037-4f51-b3cc-8bc2bbb53719"
+     },
+     {
+      "role": "image_references",
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456"
+     },
+     {
+      "role": "image_references",
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910"
+     },
+     {
+      "role": "image_references",
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391"
+     },
+     {
+      "role": "image_references",
+      "value": "0c1ffe93-bb22-4a60-925f-4cc928a67337"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing, and the number of televisions in its rows and columns. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture of the upper part of the same theater. Take the look of the televisions, scaffolding, orange walls, stage lamps and haze from it, not its framing. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nVery wide shot straight on, symmetrical, from far back and slightly above: a whole theater stage inside a plain gold arch at the left and right edges. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She is small in the middle, full-length, standing on the floor inside the smallest circle, arms open wide. The floor is flat polished black wood with three thin glowing orange circles set flat in it, sharing one centre. No platform, no steps, no spokes, no other lines. Behind her, in the middle of the back, stands one wall of old televisions: a flat, even grid of rows and columns, every set the same model and the same size, touching its neighbours, each screen glowing plain pale blue-grey with nothing on it: no pictures, no shapes, no text. The wall is exactly 8 televisions across and 6 high: 48 sets, a complete rectangle with straight edges, free of the side walls. In one line on each side of her, in front of the wall, stand eight dancers, with clear space between them. The dancers are men and women in black suits with thin orange piping, orange belts and black gloves with orange fingertips. Their faces are bare, with visible eyes: no visor, no goggles, no mask, no glasses. Each is a different person, mouth closed. Both feet of every dancer are flat on the floor with a small dark shadow under them. They dance: soft flowing arms lifted to the side at different heights, like one wave running down the line, knees a little bent, bodies leaning; not arms up in a V, not all the same. Tall orange walls at the back and sides, black scaffolding with two levels of railings at the left and the right, a row of stage lamps at the top with beams in the haze. No audience, no other people. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "0720aaf9-bcbd-4fb9-aafc-4433bbca11fa"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "9b5fa551-84d4-42c7-92ea-a892ab18de99"
+     }
+    ]
+   }
+  }
+ ]
+}

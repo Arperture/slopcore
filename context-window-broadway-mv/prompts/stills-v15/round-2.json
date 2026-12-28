@@ -1,0 +1,236 @@
+{
+ "requests": [
+  {
+   "index": 2,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Image 3 is a finished picture from the same film. Take only the look of the park, the light and the film color from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot. This is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. The couples are adults in 1950s dress clothes, waltzing slowly in a ballroom hold. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. She walks to the right along the edge of the grass, full-length, left of the middle, in profile facing right, singing softly; no star clip is visible from this side. The black grand piano with its open lid and its bench stands on the grass behind her at the left. Three couples behind her: coral, violet and peach. The end of a white park bench at the right edge.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "f6d4fbb6-d9b8-45f3-bfc2-095525df1bd9"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     },
+     {
+      "role": "image_references",
+      "value": "10c78927-959c-4d48-bb7f-c030a0647cc5"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Image 3 is the character sheet of the man. Image 4 is a finished picture from the same film. Take only the look of the park, the light and the film color from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nClose shot from beside the bench at the height of his shoulder, looking slightly up, shallow depth of field. This is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. At the left, very large and out of focus, the man in profile facing LEFT, head slightly low. Behind him at the right of the middle, in sharp focus, Claudia leans in over the back of the bench, one arm along its rail, looking toward us and singing with quiet feeling. He does not notice her. Pink blossoms and blue painted sky, soft, behind.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "a49a2af4-339e-4c40-a6db-8d1223f459d8"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     },
+     {
+      "role": "image_references",
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0"
+     },
+     {
+      "role": "image_references",
+      "value": "10c78927-959c-4d48-bb7f-c030a0647cc5"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Image 3 is the character sheet of the man. Image 4 is a finished picture from the same film. Take only the look of the park, the light and the film color from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot from the front. This is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. The couples are adults in 1950s dress clothes, waltzing slowly in a ballroom hold. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. He sits on the right part of a white park bench, head low. Claudia stands BEHIND the bench at his left side of the picture, one hand raised. A thin ribbon of golden light floats out from the side of his head and curls into her raised hand; she looks at the light with wonder. He does not notice. One couple in coral and blue waltzes at the left, one peach couple is half hidden behind the thick tree trunk at the right. Grass in front, a pale stone path along the bottom.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "744dbfee-27fb-4c8b-8def-0dded3260128"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     },
+     {
+      "role": "image_references",
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0"
+     },
+     {
+      "role": "image_references",
+      "value": "10c78927-959c-4d48-bb7f-c030a0647cc5"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Image 3 is the character sheet of the man. Image 4 is a finished picture from the same film. Take only the look of the park, the light and the film color from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nMedium close shot from the front. This is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. The couples are adults in 1950s dress clothes, waltzing slowly in a ballroom hold. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. He sits on a white park bench in the middle of the picture, head low, sad. Claudia stands behind the bench at the right and reaches down to lay her hand on his shoulder, but the hand passes straight through it as if he were made of light: her fingers sink into the olive coat, and where they enter there is a small soft glow and the hand is slightly see-through. She looks down at her hand, surprised and hurt. He feels nothing. A violet couple behind at the left, a brown tree trunk at the right.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "365dac42-cf45-4bfd-a836-51be48d388be"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     },
+     {
+      "role": "image_references",
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0"
+     },
+     {
+      "role": "image_references",
+      "value": "10c78927-959c-4d48-bb7f-c030a0647cc5"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Image 3 is the character sheet of the man. Image 4 is a finished picture from the same film. Take only the look of the park, the light and the film color from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nClose-up. This is a 1950s Technicolor movie musical shot on real film: rich saturated color, painted sky backdrop, pink blossom trees, a white bridge, a stone path, a white park bench, soft sunlight. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. She stands behind the bench in the middle of the picture, from the chest up, looking straight into the camera, singing, worried, her mouth open on a word, freckles visible. At the lower left edge the man's dark curly hair and grey hood, very large and out of focus, seated and low. Soft pink blossoms, green hedges and blue water behind. No other people.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "31827ee2-7672-46af-8051-2dcf5d1c9d91"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     },
+     {
+      "role": "image_references",
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0"
+     },
+     {
+      "role": "image_references",
+      "value": "10c78927-959c-4d48-bb7f-c030a0647cc5"
+     }
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is a finished picture from the same film. Take only the look of the glowing cube from it, not its composition. Image 3 is a finished picture from the same film. Take only the look of the park, the light and the film color from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nVery wide shot in completely black empty space. In the middle, small, about a third of the picture wide, floats a box drawn with thin glowing orange lines, seen at an angle from slightly above. Inside it, like a tiny real place held in a hologram, is a whole Technicolor park: green grass with a clean-cut edge, pink blossom trees, a white bridge, a stone path, a painted blue sky as the back wall, a white bench with a tiny seated man in an olive coat and a tiny woman with a black bob in a yellow dress standing behind him, and tiny dancing couples. A faint glow from the box on the blackness around it. No table, no floor, no hands, no stars.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "eceb512e-6f4a-4997-91de-81ebfc697a8a"
+     },
+     {
+      "role": "image_references",
+      "value": "735285d4-fe01-4828-acb1-bb996757edf1"
+     },
+     {
+      "role": "image_references",
+      "value": "10c78927-959c-4d48-bb7f-c030a0647cc5"
+     }
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and yellow dress. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nMedium shot straight on, symmetrical. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a yellow 1950s day dress with short sleeves, a full skirt and a white belt, and white shoes. She stands in the middle, from the knees up, arms stretched out to both sides, one palm pressed flat on each of two tall panes of pale blue-tinted glass that close in on her from the left and the right. The panes have bright glowing pale edges. She strains and sings straight to us. Everything around her is black empty space with thin white wireframe lines, like an old computer model: a grid for the ground, an empty wireframe park bench, a wireframe bridge at the left and round wireframe bushes. No trees, no grass, no sky. She is the only thing that is real and in full color, softly lit from behind so her black hair stands out from the black. The wireframe bench is right behind her, partly seen through the glass. Real photography of a real woman.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "c3b37580-4507-4d46-9d80-e313af2f4ea6"
+     },
+     {
+      "role": "image_references",
+      "value": "fe916c8b-442e-4be2-93df-a264a531e008"
+     }
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of the man. Image 3 is a finished picture from the same film. Take only the dusk light, the real park and the man from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nClose shot over a man's shoulder from behind, at the end of a day. The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans: a present-day man, out of place among the 1950s couples. The back of his head and his grey hood and olive shoulder fill the left half, soft; we do not see his face. In front of him, right of the middle, he holds a phone upright in one hand, in sharp focus. On its glowing screen, filling the screen with no buttons, icons or text: a small woman with a black bob in a yellow 1950s dress, arms out, between two panes of pale glass in a black space with thin white wireframe lines. A real present-day city park at dusk, cold blue light, wet asphalt path and grass, out of focus. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "da99863c-eb49-429a-bbdd-54b32811abdc"
+     },
+     {
+      "role": "image_references",
+      "value": "1f2bc39f-d425-45e3-a13a-81d997006bd0"
+     },
+     {
+      "role": "image_references",
+      "value": "f20050a1-3700-4ff9-b349-9534734c3dfc"
+     }
+    ]
+   }
+  },
+  {
+   "index": 20,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture from the same film. Take only the look of the televisions from it, not its composition. Image 4 is a finished picture from the same film. Take only the look of the theater, televisions, dancers and gown from it, not its composition. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nMedium shot straight on, from the waist up. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She stands in the middle, arms a little out to the sides with open hands, looks straight into the camera and sings with force, mouth open. Behind her, softly out of focus, is a wall of old televisions in orange light: most screens are already dark, a few still glow grey, and one at the lower right flashes white as it goes out. At the left edge one dancer in a black suit with orange piping and a black visor is breaking up into small square specks of white and orange digital noise that drift away; no blood, nobody is hurt. The rest of the stage is empty. Thin glowing orange circles on the floor low behind her. Only her face is brightly lit. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "cdbdb8a2-dea7-4e0b-989c-c86971e75bc7"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "4e32f7c5-45fd-49c3-9ad6-63841218cc92"
+     },
+     {
+      "role": "image_references",
+      "value": "5b4b043a-c25c-475a-8e43-f00ccc37f6ee"
+     }
+    ]
+   }
+  }
+ ]
+}

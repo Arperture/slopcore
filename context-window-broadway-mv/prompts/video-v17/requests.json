@@ -1,0 +1,148 @@
+{
+ "requests": [
+  {
+   "index": 1,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for Claudia. Image reference 4 is a character sheet, only for the man. Image reference 5 is a character sheet, only for the ex-girlfriend. Character sheets are never shown as a shot.\n\nTwo shots, joined by one hard cut, in the same small bar. A memory scrolls upward out of reach, the way old messages scroll off the top of a chat.\n\nThis is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. The bar has no ceiling, only black above. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie. There is only one man and he appears only once in every picture. The ex-girlfriend is in her thirties with long wavy hair, in a light belted wool coat and heels. She is only seen as a ghost here. The ghost is the same woman in the same dress and the same pose, but see-through and made only of pale white and grey light: fine horizontal scan lines, thin bands that slip sideways for a moment, small square pieces missing, like a broken video signal. No color, no skeleton, nothing frightening.\n\n0.0 to 2.4 seconds, first shot: wide, straight on. At the right, on a slab of pale parquet with rounded corners set in the floor, the man and the ghost of the ex-girlfriend are slow dancing, seen from the side: he is on the right, facing left, fully visible from the first frame, and the ghost is on the left, facing him, inside his arms. The ghost has no face: a smooth blank, no eyes, no nose, no mouth. Her whole body is broken into horizontal scan lines with gaps between them; she has no glowing outline. They hold each other until 0.7 seconds. Then the ghost lifts straight up out of his arms in one quick smooth flick, and in a second flick at 1.2 seconds she is gone into the black above, breaking up into small white square specks that drift and fade. He stays on the floor and looks up after her, his arms still up in the dance hold, holding nobody. At 1.9 seconds the slab he stands on slides up too, carrying him to well above head height. Claudia stands at the left, off the stage, looks up after them and sings \"Is somewhere way up there\" from 0.2 to 2.2 seconds. Hard cut at 2.4 seconds.\n\n2.4 to 6.9 seconds, second shot: from high up, looking down. The man stands alone on the floating slab. Claudia stands on the floor below and looks up. She stretches one arm up toward him and sings \"And I can't scroll back\" from 2.6 to 5.4 seconds. The slab flicks upward at 3.6 and 4.7 seconds, just out of reach of her fingers, and leaves the top of the picture. The man never looks at her. She stays there alone with her arm up, then slowly lowers it.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 7,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "b2f6ef87-2972-4301-8625-6707849ccbef",
+      "role": "video_references"
+     },
+     {
+      "value": "d14c10e3-2a0b-4a1c-b625-3d2930ad1cc7",
+      "role": "image_references"
+     },
+     {
+      "value": "3eec4f1b-ae8d-42ed-8e0e-c5163cb8ef09",
+      "role": "image_references"
+     },
+     {
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456",
+      "role": "image_references"
+     },
+     {
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910",
+      "role": "image_references"
+     },
+     {
+      "value": "f9cc1821-a763-484f-96d4-0fa0a005a391",
+      "role": "image_references"
+     },
+     {
+      "value": "293e06e1-8b7f-4e4b-86e9-2fec8b925afa",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look at the start: the empty bar. Image reference 2 is the look in the middle: the stage, gown and dancers appearing out of the black. Image reference 3 is the look at the end: the whole stage. Image reference 4 is a character sheet, Claudia at the start. Image reference 5 is a character sheet, Claudia at the end: face, hair and gown. Character sheets are never shown as a shot. The image references are single moments: take the look, faces and set from them, and take every pose and movement of the dancers from the video reference.\n\nOne continuous pull back with no cuts, straight on, always moving away from her, never pushing in. A woman stands in an empty black and white bar while the room disappears around her, and then a huge orange and black theatre builds itself around her out of the darkness.\n\nClaudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She is the same woman from first frame to last, in the same place, the centre of the picture.\n\n0.0 to 3.0 seconds: This is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. She wears a dark belted trench coat. Nobody else is there. She faces us, full-length, looking around, and sings \"It's gone, it's gone, never coming back\" from 0.1 to 5.0 seconds. One after another, things blink out of existence and leave nothing behind: the bar counter, the microphone, the windows, the tables and lamps, the door, the little stage, the walls, and last the floor. By 3.0 seconds she stands softly lit in total black.\n\n3.0 to 6.3 seconds: color comes into the picture, warm orange. Everything now appears in empty space, piece by piece, the way the bar went. Three thin glowing orange circles light up on the floor around her feet. Stage lamps high above switch on from the middle outward. A flat black floor spreads out from under her. From her feet upward a band of small square orange and white sparks climbs her body from 3.5 to 5.0 seconds: below it the grey trench coat has become the finished gown, and when it passes her face her skin has its natural color. She looks down at the gown, then up. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. Old televisions appear one by one floating in the dark, already switched on, and slide together into the wall behind her, from the middle outward, one flat even grid 8 across and 6 high, complete by 6.0 seconds; after that no set moves, changes size or changes its screen. In rows on both sides of her, dancers form out of square specks of white and orange light, each standing on their own spot with both feet on the floor, and are already dancing. The dancers are adults in black suits with orange piping, orange belts and black gloves with orange fingertips, bare faces with nothing over their eyes, each one a different person, their mouths closed. They dance like trained Broadway dancers: long flowing arm lines, soft elbows and wrists, weight rolling from foot to foot, bodies that lean and turn, one shape melting into the next and running down the line like a wave, everyone slightly different. In the lines every dancer keeps their own spot: feet planted flat on the floor with real weight and a small shadow under them, knees bending, hips moving over the feet. Nobody slides, drifts, floats or changes place. Never stiff, never frozen in a pose, never marching, no arms held up in a V. Black scaffolding and tall orange walls rise at the back and sides. Her arms open wide.\n\n6.3 to 9.0 seconds: everything is finished and solid. The camera keeps pulling back at the same speed and rises a little, revealing how large the stage is, until the whole theatre stage is in the picture inside its gold arch and she is small in the middle of it. She sings \"I'm running out of\" from 6.3 to 8.9 seconds, arms open, the dancers moving together. The stage: a dark industrial theatre, black scaffolding on both sides, one wall of old televisions at the back: a flat, even grid, exactly 8 across and 6 high, every set the same size and the same model, touching, with plain pale blue-grey glowing screens and no pictures on them. The wall has this same shape, size and grid from the moment it is complete to the end, before and after every cut. The floor is flat polished black wood with thin glowing orange circles set flat in it, all sharing one centre. No platform, riser, step or spokes. The floor and circles are the same before and after every cut. She stands on the floor inside the smallest circle. Real photography, film grain.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 9,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "a8a4895f-0bc0-4902-8690-77c9eccad9d0",
+      "role": "video_references"
+     },
+     {
+      "value": "5c8806fe-4058-47e2-ac28-ca84b5304b38",
+      "role": "image_references"
+     },
+     {
+      "value": "a7b6f898-b814-4c5c-8eb8-bd2a34ecc5e3",
+      "role": "image_references"
+     },
+     {
+      "value": "fe71b974-a025-496f-9874-86098f94ceac",
+      "role": "image_references"
+     },
+     {
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456",
+      "role": "image_references"
+     },
+     {
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8",
+      "role": "image_references"
+     },
+     {
+      "value": "310e55c0-ab7a-4af0-83fc-b725cfdd6b3c",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for her face, hair and gown. Character sheets are never shown as a shot. The image references are single moments: take the look, faces and set from them, and take every pose and movement of the dancers from the video reference.\n\nTwo shots of a live-action Broadway number, joined by one hard cut.\n\nClaudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. The dancers are adults in black suits with orange piping, orange belts and black gloves with orange fingertips, bare faces with nothing over their eyes, each one a different person, their mouths closed. They dance like trained Broadway dancers: long flowing arm lines, soft elbows and wrists, weight rolling from foot to foot, bodies that lean and turn, one shape melting into the next and running down the line like a wave, everyone slightly different. In the lines every dancer keeps their own spot: feet planted flat on the floor with real weight and a small shadow under them, knees bending, hips moving over the feet. Nobody slides, drifts, floats or changes place. Never stiff, never frozen in a pose, never marching, no arms held up in a V. The stage: a dark industrial theatre, black scaffolding on both sides, one wall of old televisions at the back: a flat, even grid, exactly 8 across and 6 high, every set the same size and the same model, touching, with plain pale blue-grey glowing screens and no pictures on them. The wall has this same shape, size and grid from the moment it is complete to the end, before and after every cut. The floor is flat polished black wood with thin glowing orange circles set flat in it, all sharing one centre. No platform, riser, step or spokes. The floor and circles are the same before and after every cut. She stands on the floor inside the smallest circle. Real photography, film grain.\n\n0.0 to 3.5 seconds, first shot: she walks forward toward us and the camera moves back ahead of her at the same speed, full-length to the knees. She sings \"The windows\" from 1.9 to 3.3 seconds, one hand near her face, the other arm sweeping out to the side. Behind her on both sides the dancers stay where they are, feet planted, while she walks away from them toward us. They dance on the spot in one long flowing phrase: arms sweep from side to side, rise, and melt into the next line, without bouncing. Hard cut at 3.5 seconds.\n\n3.5 to 5.7 seconds, second shot: a fast smooth push in to a close-up of her face, the wall of televisions behind her. She looks into the camera and begins to sing \"Every word\" from 5.1 seconds.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "339dc5dd-2119-44cb-afe6-8ba91c510a67",
+      "role": "video_references"
+     },
+     {
+      "value": "8e1917cc-c8aa-4ed4-91b4-8294f8659f55",
+      "role": "image_references"
+     },
+     {
+      "value": "cf8f9636-6c89-430e-a2ad-04eaea4a98a2",
+      "role": "image_references"
+     },
+     {
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8",
+      "role": "image_references"
+     },
+     {
+      "value": "cabb2a1b-5f4f-43ca-b404-a8848a9b6a13",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nThe video reference is a rough animation. Copy its camera moves, lens, cut times and where everyone stands and moves. Do not copy its look: its plain dolls stand for real people and its simple flat shapes stand for real places and things. Image reference 1 is the look of the first shot. Image reference 2 is the look of the second shot. Image reference 3 is a character sheet, only for her face, hair and gown. Character sheets are never shown as a shot. The image references are single moments: take the look, faces and set from them, and take every pose and movement of the dancers from the video reference.\n\nTwo shots of a live-action Broadway number, joined by one hard cut.\n\nClaudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. The dancers are adults in black suits with orange piping, orange belts and black gloves with orange fingertips, bare faces with nothing over their eyes, each one a different person, their mouths closed. They dance like trained Broadway dancers: long flowing arm lines, soft elbows and wrists, weight rolling from foot to foot, bodies that lean and turn, one shape melting into the next and running down the line like a wave, everyone slightly different. In the lines every dancer keeps their own spot: feet planted flat on the floor with real weight and a small shadow under them, knees bending, hips moving over the feet. Nobody slides, drifts, floats or changes place. Never stiff, never frozen in a pose, never marching, no arms held up in a V. The stage: a dark industrial theatre, black scaffolding on both sides, one wall of old televisions at the back: a flat, even grid, exactly 8 across and 6 high, every set the same size and the same model, touching, with plain pale blue-grey glowing screens and no pictures on them. The wall has this same shape, size and grid from the moment it is complete to the end, before and after every cut. The floor is flat polished black wood with thin glowing orange circles set flat in it, all sharing one centre. No platform, riser, step or spokes. The floor and circles are the same before and after every cut. She stands on the floor inside the smallest circle. Real photography, film grain.\n\n0.0 to 3.6 seconds, first shot: seen from straight above. She is in the centre, her black and orange skirt spread in a full circle, arms open, face up to the camera. She spins clockwise and the skirt turns with her. Around her two rings of dancers, upright on their feet and turned the way they travel, walk around her counterclockwise, the opposite way, in smooth real steps with each foot set down firmly, their arms out to the sides rising and falling as one slow wave that runs round each ring. The camera turns slowly and comes down a little. She finishes singing \"word you\" by 1.0 second, then closes her mouth. Hard cut at 3.6 seconds.\n\n3.6 to 8.0 seconds, second shot: one smooth push in, straight on, from the waist up to a close-up of her face, ending with her face filling the frame. She stands still in the centre, looks straight into the camera and sings \"Push another out\" from 4.4 to 7.9 seconds, holding the last word. Her arms lift a little on \"push\" and settle again. She stays in sharp focus while everything behind her goes softly out of focus. Behind her the dancers stop being there: one after another, from 4.0 to 6.9 seconds, each one breaks up into small square specks of white and orange digital noise that drift away, until the stage is empty. Behind them the wall of televisions goes out, set by set, each with a short white flash, from the edges of the wall inward, from 4.4 to 7.8 seconds, so the last ones to go dark are the ones around her head. The stage light drops with them and only her face stays lit. No dancer walks off, and nobody is hurt.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Natural anatomy and hands. Faces stay the same in every shot. No text, captions, subtitles or logos.",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "medias": [
+     {
+      "value": "ce5f7dab-fd43-4906-9121-160ba3a7a12d",
+      "role": "video_references"
+     },
+     {
+      "value": "270f858a-4c5c-4080-ba80-551baf22dc0e",
+      "role": "image_references"
+     },
+     {
+      "value": "1c279b0e-552f-4e9d-a46c-cf97fec859cb",
+      "role": "image_references"
+     },
+     {
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8",
+      "role": "image_references"
+     },
+     {
+      "value": "8bc1eff3-04c3-4d29-a787-6f80d7f10d38",
+      "role": "audio_references"
+     }
+    ],
+    "model": "minimax_h3",
+    "resolution": "2K"
+   }
+  }
+ ]
+}

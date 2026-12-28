@@ -1,0 +1,124 @@
+{
+ "requests": [
+  {
+   "index": 3,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing, and the number of televisions in its rows and columns. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture of the same stage. Take the look of the televisions, floor, light, gown and dancers from it, not its framing or camera angle. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nWide shot straight on, symmetrical. A theater stage is building itself out of black empty space. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She stands in the middle, full-length, inside the smallest circle, arms at her sides, looking ahead, mouth closed. The floor is flat polished black wood with three thin glowing orange circles set flat in it, sharing one centre. No platform, no steps, no spokes, no other lines. Behind her one wall of old televisions: a flat, even grid of rows and columns, every set the same model and the same size, touching its neighbours, each screen glowing plain pale blue-grey with nothing on it: no pictures, no shapes, no text. The lower and middle part of the wall is already finished and perfectly even; around its top and sides the last televisions, the same model and size, still float in the dark, a little tilted, on their way to their empty places in the grid. In one line on each side of her stand dancers: some are finished, some are still half made of small square specks of white and orange light. The dancers are men and women in black suits with thin orange piping, orange belts and black gloves with orange fingertips. Their faces are bare, with visible eyes: no visor, no goggles, no mask, no glasses. Each is a different person, mouth closed. Both feet of every dancer are flat on the floor with a small dark shadow under them. Orange walls and black scaffolding fade in at the sides, dark above, stage lamp beams from the top. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "cd9044ac-41a1-4dc0-a559-d3b2eee944ad"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "0ae33d80-bd85-43bb-a3b8-a6bf2c1c6e13"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing, and the number of televisions in its rows and columns. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture of the same stage. Take the look of the televisions, floor, light, gown and dancers from it, not its framing or camera angle. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nFull shot straight on. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She walks toward us in the middle, seen from head to below the knees, large in the picture, singing, mouth open, one hand near her chest, the other arm sweeping out to the right of the picture. The floor is flat polished black wood with three thin glowing orange circles set flat in it, sharing one centre. No platform, no steps, no spokes, no other lines. Behind her, filling the back from edge to edge of the middle, one wall of old televisions: a flat, even grid of rows and columns, every set the same model and the same size, touching its neighbours, each screen glowing plain pale blue-grey with nothing on it: no pictures, no shapes, no text. It is exactly 8 televisions across, and its columns and rows are straight. At the left and the right, a few steps behind her, stand groups of four dancers. The dancers are men and women in black suits with thin orange piping, orange belts and black gloves with orange fingertips. Their faces are bare, with visible eyes: no visor, no goggles, no mask, no glasses. Each is a different person, mouth closed. Both feet of every dancer are flat on the floor with a small dark shadow under them. They dance with long flowing arm lines and soft elbows, each a little different, leaning into the movement. Orange walls and black scaffolding at the far sides, beams of stage light in the haze. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "88d885cc-7753-4d6f-87bd-36a65bcf7edf"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "0ae33d80-bd85-43bb-a3b8-a6bf2c1c6e13"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing, and the number of televisions in its rows and columns. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture of the same stage. Take the look of the televisions, floor, light, gown and dancers from it, not its framing or camera angle. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nClose-up straight on, from the chest up, shallow depth of field. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She is in the middle, looks straight into the camera and begins to sing, lips just parted, intense, freckles visible. Behind her, softly out of focus and filling the whole background, one wall of old televisions: a flat, even grid of rows and columns, every set the same model and the same size, touching its neighbours, each screen glowing plain pale blue-grey with nothing on it: no pictures, no shapes, no text: very large behind her, about four across and three high in this picture, straight rows and columns. Warm orange light on her cheeks from both sides. Nobody else in the picture. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "dbdc33f7-8e07-40a4-aa39-79378a8c3e04"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "0ae33d80-bd85-43bb-a3b8-a6bf2c1c6e13"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing, and the number of televisions in its rows and columns. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture of the same stage. Take the look of the televisions, floor, light, gown and dancers from it, not its framing or camera angle. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nSeen from exactly above, straight down, from high under the roof. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She is in the exact middle, spinning, her head tipped back so her face looks up at the camera, arms open, her full skirt spread out into a wide round of black and orange pleated silk. The floor is flat polished black wood with three thin glowing orange circles set flat in it, sharing one centre. No platform, no steps, no spokes, no other lines. Around her two rings of dancers walk in a circle, all in the same direction, counterclockwise. The dancers are men and women in black suits with thin orange piping, orange belts and black gloves with orange fingertips. Their faces are bare, with visible eyes: no visor, no goggles, no mask, no glasses. Each is a different person, mouth closed. Both feet of every dancer are flat on the floor with a small dark shadow under them. Because the camera is straight above them we see the tops of their heads, their hair, their shoulders and their arms held out to the sides; their bodies are upright and hidden under their shoulders, only the tip of a stepping shoe shows. Nobody lies down, nobody looks up except Claudia, nobody is seen from the side. A small round shadow sits under each dancer. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "f97e6a14-f3e4-465b-9af2-57857a00b716"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "0ae33d80-bd85-43bb-a3b8-a6bf2c1c6e13"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "nano_banana_3",
+    "prompt": "Make one finished film still. Image 1 is a rough 3D layout of this exact shot. Keep its framing, camera angle, lens and the place, size, pose and facing of every person and thing, and the number of televisions in its rows and columns. Replace everything in it: the plain dolls become real people with natural faces, hands and clothes, and the simple flat shapes become real, detailed places and things. Image 2 is the character sheet of Claudia: her face, hair and gown. Image 3 is a finished picture of the same stage. Take the look of the televisions, floor, light, gown and dancers from it, not its framing or camera angle. Character sheets are only for identity and clothes: never show a sheet or its grey background.\n\nMedium shot straight on, from the waist up. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a high-collared black gown with orange piping, the skirt open at the front over pleated orange silk, and a thin headset microphone. She stands in the middle, arms a little out to the sides with open hands, looks straight into the camera and sings with force, mouth open. Behind her, softly out of focus and filling the background, one wall of old televisions: a flat, even grid of rows and columns, every set the same model and the same size, touching its neighbours, each screen glowing plain pale blue-grey with nothing on it: no pictures, no shapes, no text, straight rows and columns, in the same place as before. The sets near the edges of the picture are already switched off, dark grey glass; one at the right edge flashes white as it goes out; the sets around her head still glow. At the right edge one dancer is breaking up into small square specks of white and orange digital noise that drift away; no blood, nobody is hurt. At the left edge part of another dancer, still whole. The dancers are men and women in black suits with thin orange piping, orange belts and black gloves with orange fingertips. Their faces are bare, with visible eyes: no visor, no goggles, no mask, no glasses. Each is a different person, mouth closed. Both feet of every dancer are flat on the floor with a small dark shadow under them. Glowing orange circles on the floor low behind her. Real photography, film grain.\n\nOne single picture filling the whole frame. Natural anatomy and hands. No text, letters, captions, logos, borders or split screens.",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "aa1cf8a2-d9c5-4a2c-8546-6895917dc5f3"
+     },
+     {
+      "role": "image_references",
+      "value": "f3e2c1ff-a2d4-436c-8ced-44342b06b6d8"
+     },
+     {
+      "role": "image_references",
+      "value": "0ae33d80-bd85-43bb-a3b8-a6bf2c1c6e13"
+     }
+    ]
+   }
+  }
+ ]
+}

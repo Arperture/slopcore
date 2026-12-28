@@ -1,0 +1,36 @@
+{
+ "requests": [
+  {
+   "index": 1,
+   "params": {
+    "prompt": "The soundtrack of this video is the audio reference itself, copied unchanged: her voice alone. No music, no other voices, no sound effects.\n\nImage reference 1 is the room, the light and where everyone is: the singer on the little stage at the left, the couple on the pale dance floor at the right. Image reference 2 is the look of the ghost and how he holds her. Image reference 3 is a character sheet, only for Claudia. Image reference 4 is a character sheet, only for the man. Character sheets are never shown as a shot.\n\nOne continuous shot with no cuts, in a small bar. A singer on a little stage, and a man slow dancing with a ghost: a memory that is being forgotten.\n\nThis is a 1940s film noir shot on real black and white film: hard light, deep shadows, wet surfaces, film grain. Every picture is black and white, with one exception: Claudia's hair streak and star clip stay orange. Skin, clothes, lips and everything else stay grey, even though the character sheets are in color. A small 1940s bar at night: a low little stage with a dark curtain and a standing microphone at the left, a square of pale parquet as the dance floor at the right, two windows with bright blinds, one door in the back wall, a bar counter with stools far right, a few small tables with candles, hanging lamps, smoke in the light. Claudia is an adult woman in her late twenties with a glossy black blunt bob, heavy straight bangs, one clay-orange streak in the bangs and one small flat eight-pointed orange star clip, both on her left side, the right side of the picture when she faces us. Pale freckled skin, blue-grey eyes. She wears a dark belted trench coat. The man is in his late thirties with short curly dark hair and light stubble, in a charcoal suit, white shirt and thin black tie.\n\n0.0 to 5.0 seconds: a wide shot that shows the couple from head to toe, larger in the picture than in image reference 1, with Claudia small behind them at the left. The camera pushes in slowly. The man slow dances on the pale dance floor with the ghost of a woman, holding her close, one hand clasped with hers and the other on her back. They sway and turn slowly together, about one step a second, and never let go. He looks down at her, sad, and does not look at anyone else.\n\nThe ghost is a real woman's figure made only of soft white light, see-through, with long wavy hair and a belted wool coat, exactly like image reference 2. Her face is smooth and blank. Fine horizontal scan lines run through her and thin bands slip sideways for a moment, like a broken video signal. She gets thinner and more see-through from start to end, but she stays in his arms. She is not made of bricks or blocks. It is quiet and sad, not frightening.\n\nClaudia stands at the microphone on the little stage and sings \"The reason you feel pain\" from 0.2 to 2.8 seconds, then closes her mouth and watches them.\n\nLip sync word by word to the audio reference, her mouth closed while it is silent. Only Claudia sings; every other mouth stays closed. Everyone is a real person in a real room. Natural anatomy and hands. No text, captions, subtitles or logos.",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "model": "minimax_h3",
+    "resolution": "2K",
+    "medias": [
+     {
+      "value": "0c1ffe93-bb22-4a60-925f-4cc928a67337",
+      "role": "image_references"
+     },
+     {
+      "value": "14a555f4-2202-4d50-8627-1c3164c39cd8",
+      "role": "image_references"
+     },
+     {
+      "value": "cb9d8ebd-7f71-48ca-9c62-dc2ad2815456",
+      "role": "image_references"
+     },
+     {
+      "value": "43ce1b7a-56be-4c18-a753-6b26fde1a910",
+      "role": "image_references"
+     },
+     {
+      "value": "0aa51442-4349-4207-b996-44571bfecb0c",
+      "role": "audio_references"
+     }
+    ]
+   }
+  }
+ ]
+}

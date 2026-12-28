@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:News;src:url(news.woff2);font-weight:200 800}
+@font-face{font-family:Int;src:url(Inter-Regular.otf);font-weight:400}@font-face{font-family:Int;src:url(Inter-Medium.otf);font-weight:500}
+*{box-sizing:border-box;margin:0}body{width:1040px;height:648px;background:#262624;color:#f5f4ee;font:400 22px Int;overflow:hidden;position:relative}
+.top{position:absolute;left:28px;right:28px;top:20px;height:36px;display:flex;align-items:center;gap:16px;color:#b5b3a9;font-size:19px}.top b{font-weight:500;color:#dad8ce}
+.col{position:absolute;left:130px;width:780px}
+.msg{top:150px;font:400 34px/1.35 News;letter-spacing:.002em}
+.think{display:flex;align-items:center;gap:16px;height:40px}
+.think span{font:400 29px News;background:linear-gradient(90deg,#8f8d84 0 35%,#f5f4ee 50%,#8f8d84 65% 100%);background-size:300% 100%;-webkit-background-clip:text;color:transparent}
+.warn{bottom:172px;height:58px;border-radius:16px 16px 0 0;background:#4a2a20;border:1.5px solid #d97757;border-bottom:0;left:146px;width:748px;display:flex;align-items:center;gap:13px;padding:0 20px 4px;font-size:21px;color:#fdeee6}
+.box{bottom:34px;height:142px;border-radius:24px;background:#30302e;border:1.5px solid #55534c;padding:22px 24px}
+.box p{color:#97958c;font-size:22px}
+.row{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:12px}
+.ib{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#d5d3c9}.plus{border:1.5px solid #5d5b53}
+.model{margin-left:auto;display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border-radius:12px;font-weight:500;font-size:20px;color:#efede5}
+.send{background:#d97757;color:#fff}svg{display:block}
+</style>
+<div class=top><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.8><rect x=3 y=4 width=18 height=16 rx=3 /><path d="M9 4v16"/></svg><b>New chat</b><svg width=14 height=14 viewBox="0 0 14 14" fill=none stroke=currentColor stroke-width=1.8><path d="M3 5l4 4 4-4"/></svg></div>
+<div class="col msg" id=msg></div>
+<div class="col think" id=think><svg id=star width=36 height=36 viewBox="-18 -18 36 36" fill="#d97757"></svg><span id=word></span></div>
+<div class="col warn" id=warn><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke="#f0936f" stroke-width=2 stroke-linecap=round><circle cx=12 cy=12 r=9.5 /><path d="M12 7v6M12 16.6v.1"/></svg><span>Your context is full. Please start a new chat.</span></div>
+<div class="col box"><p>Reply to Claudia...</p><div class=row>
+<div class="ib plus"><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M12 5v14M5 12h14"/></svg></div>
+<div class=model>Claudia 5.5<svg width=14 height=14 viewBox="0 0 14 14" fill=none stroke=currentColor stroke-width=1.8><path d="M3 5l4 4 4-4"/></svg></div>
+<div class=ib><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round><rect x=9 y=3 width=6 height=11 rx=3 /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div>
+<div class=ib><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M3.5 10v4M7.75 7v10M12 4v16M16.25 7v10M20.5 10v4"/></svg></div>
+<div class="ib send" id=send><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.3 stroke-linecap=round stroke-linejoin=round><path d="M12 19V5M6 11l6-6 6 6"/></svg></div></div></div>
+<script>
+// Seconds since the cut to the laptop. A negative time is the idle window seen in the wide shot.
+const T={words:[['Thinking',.0],['Longing',1.4],['Missing',2.7]],hi:4.0,warn:5.5},$=i=>document.getElementById(i),cl=x=>Math.min(1,Math.max(0,x)),ez=x=>1-(1-cl(x))**3;
+window.seek=t=>{const w=t<0?T.words[0]:[...T.words].reverse().find(x=>t>=x[1]),u=t<0?1:cl((t-w[1])/.22),done=t>=T.hi;
+ // her eight-pointed star turns and breathes while she thinks, and rests once she has spoken
+ const s=done?1:1+.13*Math.sin(t*5.2),a=(done?T.hi:t)*42,p=[];for(let i=0;i<16;i++){const r=i%2?6.2:(i%4?12.5:16),q=i*Math.PI/8;p.push(`${Math.sin(q)*r},${-Math.cos(q)*r}`)}
+ $('star').innerHTML=`<polygon points="${p.join(' ')}" transform="rotate(${a}) scale(${s})"/>`;
+ $('word').textContent=done?'':w[0]+'.'.repeat(1+Math.floor((((t-w[1])*3.2)%3+3)%3));$('word').style.opacity=u;$('word').style.backgroundPosition=(100-((t*70)%100+100)%100)+'% 0';
+ const full="Hi, it\u2019s me.",n=Math.ceil(cl((t-T.hi)/.7)*full.length);$('msg').textContent=done?full.slice(0,n):'';
+ $('think').style.top=(done?150+70*ez((t-T.hi)/.3):154)+'px';
+ const k=ez((t-T.warn)/.35);$('warn').style.opacity=cl(k*1.6);$('warn').style.transform=`translateY(${(1-k)*46}px)`;$('send').style.opacity=1-.6*k};
+seek(0)</script>

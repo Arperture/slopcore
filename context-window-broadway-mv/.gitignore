@@ -1,0 +1,5 @@
+node_modules/
+renders/tmp/
+.DS_Store
+__pycache__/
+tools/k/
