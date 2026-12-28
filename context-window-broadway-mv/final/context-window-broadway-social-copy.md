@@ -4,7 +4,7 @@ Nothing here has been posted. Turn on each platform's AI-content label when you 
 
 ## YouTube, full video (widescreen)
 
-**File:** `context-window-broadway-16x9.mp4` (or the `-master` file). **Thumbnail:** `thumb-16x9-b-three-acts-no-memory.jpg`. **Subtitles:** `context-window-broadway.srt`
+**File:** `context-window-broadway-16x9.mp4` (or the `-master` file). **Thumbnail:** `thumb-16x9-b-three-acts-no-memory.jpg`, or the variant `thumb-16x9-c-2-percent-left.jpg`. **Subtitles:** `context-window-broadway.srt`
 
 **Title (pick one)**
 1. Context Window: The Broadway Version | An AI Musical in Three Acts and No Memory
