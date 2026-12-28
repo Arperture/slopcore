@@ -1,0 +1,13 @@
+The first frame is the given start image. The video reference is a rough animation: copy its camera path, speed, lens and where everything stands, but not its look. Its plain dolls stand for real people, its flat shapes for real places, and its rain is left out. Image reference 1 is the look at 3 seconds, image reference 2 the look at 8 seconds, image reference 3 the look at 18 seconds. Image reference 4 is a character sheet for the woman on the phone screen, image reference 5 a character sheet for the man. Character sheets are never shown as a shot.
+
+One continuous shot with no cuts. It opens on a picture that turns out to be playing on a phone. The camera pulls back over a man's shoulder, over his back, and rises behind him until he is tiny in a huge empty park.
+
+The woman on the screen is in her late twenties with a glossy black blunt bob, heavy bangs, one clay-orange streak and a small orange eight-pointed star clip, pale freckled skin and blue-grey eyes, in a yellow 1950s dress with a white belt. Her face is sharp, clean and natural from the very first frame, both eyes level and matching, and stays the same face for as long as it can be seen. She looks into the camera with her palms on the glass, singing softly, her lips moving gently.
+
+The man is in his late thirties with short curly dark brown hair and light stubble, in an olive wool coat over a grey hoodie and blue jeans. It is dusk in a real present-day city park: cold blue light, wet asphalt path, bare trees, lit street lamps, damp grass with fallen leaves. Real photography, fine film grain, sharp detail everywhere.
+
+0.0 to 1.0 seconds: the start image fills the frame and the camera is already easing back. 1.0 to 3.0 seconds: the edges of the phone come into view, then the fingers holding it, then the wet path behind it. 3.0 to 5.5 seconds: the side of his face and his shoulder come in. 5.5 to 8 seconds: over his shoulder, until we look at the back of his head, his grey hood and the small phone. 8 to 13 seconds: farther back and climbing, the back of the wooden bench he sits on, alone, then the path and the grass around him. 13 to 22 seconds: the same move goes on, farther back and higher, looking down more and more, until he is a tiny figure on the bench in the middle of the park, with paths, street lamps with pools of warm light and bare trees all around. The movement never stops, never cuts, never jumps and never changes direction, and the light stays the same cold blue dusk.
+
+The phone always shows the same dark picture of the woman in yellow, never a bright or white screen. He sits still, looking at it, breathing, his mouth closed. Nobody else is there. No rain.
+
+Natural anatomy and hands. No text, captions, subtitles or logos.
