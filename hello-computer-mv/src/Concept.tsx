@@ -23,12 +23,12 @@ export const Custom: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: n
   return <Placeholder label={sh.id ?? 'custom'} kind="custom scene" />;
 };
 
-/** Drew's meme: three pasted-on heads over a made-up 1980s office still, bobbing on the beat. Rough edges on purpose.
+/** Drew's meme: three pasted-on heads on the headless bodies of a made-up 1980s office still, bobbing on the beat. Rough edges on purpose.
  *  Head spots are in the background still's own pixels (896x1120), chin at `y`. */
 const MEME_HEADS: {src: string; x: number; y: number; w: number}[] = [
-  {src: 'meme_left', x: 150, y: 452, w: 235},
-  {src: 'meme_mid', x: 420, y: 432, w: 225},
-  {src: 'meme_right', x: 762, y: 472, w: 222},
+  {src: 'meme_left', x: 140, y: 470, w: 235},
+  {src: 'meme_mid', x: 420, y: 458, w: 225},
+  {src: 'meme_right', x: 782, y: 460, w: 222},
 ];
 const MemeHeads: React.FC<{t: number}> = ({t}) => {
   const bw = 1080, bh = 1350, top = 270, sc = bw / 896;
