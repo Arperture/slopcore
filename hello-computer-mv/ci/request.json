@@ -1,0 +1,14 @@
+{
+ "note": "Edit this file and push to run the render job. stills: [name, times, cols, composition]; render: tall, wide, thumbs.",
+ "run": 7,
+ "stills": [
+  [
+   "s5_meme",
+   "b36.8,b37.05,b37.2,b37.35,b37.5,b37.65,b37.8,b37.95,b38.2,b38.7",
+   5
+  ]
+ ],
+ "render": [
+  "tall"
+ ]
+}
