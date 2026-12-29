@@ -8,8 +8,8 @@
 // video and build it here. Time everything from the lyric (LINES[i].s, LINES[i].words[j]) or the bar grid (bar(n)),
 // never from hand-typed seconds, so a re-timed song still lines up.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
-import {LINES, TITLE, bar, section, pulse} from './data';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {LINES, TITLE, bar, barAt, section, pulse} from './data';
 import {Shot, SHOTS} from './shots';
 import {T} from './theme';
 import {Chip, Storm, Placeholder, inOut, tw, typed} from './lib';   // also there: tw, typed, Meter, fmt, clamp01
@@ -18,9 +18,38 @@ const DEMO = TITLE === 'Demo';   // eslint-disable-line @typescript-eslint/no-un
 
 /** One-off scenes. A shot of kind 'custom' with id 'x' is drawn here. `poster` asks for a still version
  *  (used for the neighbouring panels in the 16:9 carousel). */
-export const Custom: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: number; poster?: boolean}> = ({sh}) => {
-  // if (sh.id === 'typed_post') return <TypedPost t={t} ta={bar(sh.a)} />;
+export const Custom: React.FC<{sh: Shot; t: number; f: number; fa: number; fb: number; poster?: boolean}> = ({sh, t}) => {
+  if (sh.id === 'meme_heads') return <MemeHeads t={t} />;
   return <Placeholder label={sh.id ?? 'custom'} kind="custom scene" />;
+};
+
+/** Drew's meme: three pasted-on heads over a made-up 1980s office still, bobbing on the beat. Rough edges on purpose.
+ *  Head spots are in the background still's own pixels (896x1120), chin at `y`. */
+const MEME_HEADS: {src: string; x: number; y: number; w: number}[] = [
+  {src: 'meme_left', x: 150, y: 452, w: 235},
+  {src: 'meme_mid', x: 420, y: 432, w: 225},
+  {src: 'meme_right', x: 762, y: 472, w: 222},
+];
+const MemeHeads: React.FC<{t: number}> = ({t}) => {
+  const bw = 1080, bh = 1350, top = 270, sc = bw / 896;
+  const ph = barAt(t) * 4;
+  return (
+    <AbsoluteFill style={{background: T.bg, overflow: 'hidden'}}>
+      <Img src={staticFile('img/meme_bg.jpg')} style={{position: 'absolute', inset: -80, width: 1240, height: 2080, objectFit: 'cover', filter: 'blur(40px) brightness(.5) saturate(1.3)'}} />
+      <div style={{position: 'absolute', left: 0, top, width: bw, height: bh, overflow: 'hidden'}}>
+        <Img src={staticFile('img/meme_bg.jpg')} style={{width: bw, height: bh, objectFit: 'cover'}} />
+        {MEME_HEADS.map((h, i) => {
+          const p = ph + i * 0.5;
+          const lift = -22 * Math.abs(Math.sin(Math.PI * p));
+          const rot = 8 * Math.sin(Math.PI * p) * (i % 2 ? -1 : 1);
+          return (
+            <Img key={h.src} src={staticFile(`img/${h.src}.png`)} style={{position: 'absolute', width: h.w * sc, left: (h.x - h.w / 2) * sc, bottom: bh - h.y * sc,
+              transformOrigin: '50% 95%', transform: `translateY(${lift}px) rotate(${rot}deg)`, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,.45))'}} />
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
 };
 
 /** Drawn on top of every shot and moves with it: who posted it and the caption.

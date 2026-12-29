@@ -68,10 +68,9 @@ export const SHOTS: Shot[] = [
   lip(31.75, 36, 'l06', 65.8, 'cu_orb', {cap: 'sorry, go ahead'}),
   // break
   perf(36, 37, 'd_studio', 1.0, ''),
-  insert(37, 37.5, 'dog_headset', '@goodboy.support', 'your call is important to him'),
-  insert(37.5, 38, 'mouse_cake', '@bakes.by.deb', 'made my son a computer mouse cake!!'),
-  insert(38, 38.5, 'microwave_post', '@thought.leader.ken', 'agree?'),
-  insert(38.5, 39, 'parking_post', '@just.feelings', 'relatable'),
+  s(37, 38, 'custom', {id: 'meme_heads', user: '@founder.memes', cap: 'the boardroom when the demo works', enter: 'scroll'}),
+  insert(38, 38.5, 'mouse_cake', '@bakes.by.deb', 'made my son a computer mouse cake!!'),
+  insert(38.5, 39, 'microwave_post', '@thought.leader.ken', 'agree?'),
   // pre 2: the car, the kettle, the door
   s(39, 40, 'img', {src: 'place_kitchen_night', user: HOST, cap: 'now you talk', zoom: [1.08, 1.0]}),
   s(40, 41, 'img', {src: 'place_car_redlight', user: HOST, cap: 'to the car', zoom: [1.0, 1.08]}),

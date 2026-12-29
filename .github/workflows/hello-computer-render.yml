@@ -49,6 +49,7 @@ jobs:
           done
           ls -la renders renders/preview || true
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: hello-computer-renders
           path: |
